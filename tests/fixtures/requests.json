@@ -1,0 +1,7 @@
+[
+  { "id": 1, "text": "Add AI to our app.", "expected": { "confirmed": 0, "unclear": 1, "missing": 6, "questions": 7, "risk": 97 } },
+  { "id": 2, "text": "Build a modern website quickly.", "expected": { "confirmed": 1, "unclear": 2, "missing": 4, "questions": 6, "risk": 80 } },
+  { "id": 3, "text": "Make my site look better and faster.", "expected": { "confirmed": 2, "unclear": 2, "missing": 3, "questions": 5, "risk": 67 } },
+  { "id": 4, "text": "We need an online store for our bakery, launch by 15 March, budget ₹50,000.", "expected": { "confirmed": 3, "unclear": 2, "missing": 2, "questions": 4, "risk": 37 } },
+  { "id": 5, "text": "Redesign our landing page to the attached brand guide: 3 sections, 5 working days, ₹20,000.", "expected": { "confirmed": 5, "unclear": 1, "missing": 1, "questions": 2, "risk": 20 } }
+]
