@@ -82,18 +82,18 @@ Given a client's pasted request, BriefReady:
 
 ### MUST (core)
 
-- [ ] Paste a request and extract points with source quotes
-- [ ] Confirmed / Unclear / Missing labels for the seven decisions
-- [ ] Quote validator (drops anything not found in the request)
-- [ ] Risk score with Low / Medium / High bands
-- [ ] Prioritised client questions with one-click copy (all, or P1 only)
-- [ ] Editable brief and checklist (confirmed items only)
+- [x] Paste a request and extract points with source quotes
+- [x] Confirmed / Unclear / Missing labels for the seven decisions
+- [x] Quote validator (drops anything not found in the request)
+- [x] Risk score with Low / Medium / High bands
+- [x] Prioritised client questions with one-click copy (all, or P1 only)
+- [x] Editable brief and checklist (confirmed items only)
 
 ### SHOULD
 
-- [ ] Two readings: builder vs client
-- [ ] Reply loop with change log (audit trail, undo)
-- [ ] Download the brief as Markdown or text
+- [x] Two readings: builder vs client
+- [x] Reply loop with change log (audit trail, undo)
+- [x] Download the brief as Markdown or text
 
 ### LATER
 

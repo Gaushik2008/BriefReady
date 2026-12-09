@@ -12,3 +12,8 @@ Every AI-assisted change is logged with the date, tool, a summary of the prompt,
 | 2026-12-09 | Claude (Anthropic) | Phase 1 step 5: labeller (merge rules + LLM, validate, label, fill Missing) and risk score; questionOrder now includes Type; tests on the five fixtures | Gaushik Kumar G |
 | 2026-12-09 | Claude (Anthropic) | Phase 2 step 1: paste-input screen with data warning, analyse pipeline with rules-only fallback, summary result; tests | Gaushik Kumar G |
 | 2026-12-09 | Claude (Anthropic) | Phase 2 step 2: decision table (status badges, client quotes, approximate-match marker, dropped count) and tests | Gaushik Kumar G |
+| 2026-12-10 | Claude (Anthropic) | Phase 2 step 3: editable brief and checklist (confirmed only), manual lines, restore client words; tests | Gaushik Kumar G |
+| 2026-12-10 | Claude (Anthropic) | Phase 2 steps 4-5: prioritised client questions with copy all / P1 only; tests | Gaushik Kumar G |
+| 2026-12-10 | Claude (Anthropic) | Phase 3 step 2: two readings (builder vs client) from a fixed table, shown only for unclear or missing decisions; tests | Gaushik Kumar G |
+| 2026-12-10 | Claude (Anthropic) | Phase 3 steps 3-4: reply loop, audit trail, per-change undo and redo, brief merge; tests | Gaushik Kumar G |
+| 2026-12-10 | Claude (Anthropic) | Phase 3 step 5: download brief as Markdown or text with audit trail; tests | Gaushik Kumar G |

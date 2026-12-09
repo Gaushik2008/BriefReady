@@ -5,6 +5,8 @@ import BriefEditor from './components/BriefEditor.jsx';
 import QuestionList from './components/QuestionList.jsx';
 import Readings from './components/Readings.jsx';
 import ReplyLoop from './components/ReplyLoop.jsx';
+import DownloadBrief from './components/DownloadBrief.jsx';
+import { buildExport } from './engine/exportBrief.js';
 import { analyse } from './engine/analyse.js';
 import { createBrief, mergeBrief } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
@@ -96,6 +98,19 @@ export default function App() {
       {loop && <QuestionList questions={buildQuestions(rows)} />}
       {loop && <ReplyLoop trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} />}
       {loop && <BriefEditor brief={brief} onChange={setBrief} />}
+      {loop && (
+        <DownloadBrief
+          data={buildExport({
+            request: result?.text ?? '',
+            rows,
+            risk,
+            brief,
+            questions: buildQuestions(rows),
+            trail,
+            generatedAt: new Date().toISOString().slice(0, 10),
+          })}
+        />
+      )}
     </main>
   );
 }
