@@ -1,0 +1,46 @@
+// Phase 1, step 2: deterministic rules (README section 8, stage 1).
+// Catches explicit amounts, dates, durations and page counts. Same answer every time.
+// Every item carries an exact substring of the pasted text as its quote.
+
+const MONTH =
+  '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const ORD = '(?:st|nd|rd|th)?';
+const NUMWORD = '(?:one|two|three|four|five|six|seven|eight|nine|ten)';
+
+const DATE_LEAD = '(?:(?:launch|live|go\\s+live|ready|done|due|delivered?)\\s+)?(?:(?:by|before|on|until|till)\\s+)?';
+const DATE_CORE =
+  `(?:\\d{1,2}${ORD}\\s+(?:of\\s+)?${MONTH}\\b|\\b${MONTH}\\s+\\d{1,2}${ORD}\\b|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{2,4})(?:,?\\s+\\d{4})?`;
+
+const AMOUNT_SUFFIX = '(?:\\s?(?:k|lakhs?|lacs?|crores?|m)\\b)?';
+const MONEY_PRE = `(?:\u20B9|rs\\.?|inr|usd|\\$|\u20AC|\u00A3)\\s?\\d+(?:,\\d+)*(?:\\.\\d+)?${AMOUNT_SUFFIX}`;
+const MONEY_POST = '\\d+(?:,\\d+)*(?:\\.\\d+)?\\s?(?:rupees|rs|inr|usd|dollars|euros|lakhs?|lacs?|crores?)\\b';
+const BUDGET_LEAD = '(?:budget\\s*(?:of|is|around|about|approx\\.?|:)?\\s*)?';
+
+const RULES = [
+  { decision: 'budget', re: new RegExp(`${BUDGET_LEAD}(?:${MONEY_PRE}|${MONEY_POST})`, 'giu') },
+  { decision: 'deadline', re: new RegExp(`${DATE_LEAD}${DATE_CORE}`, 'giu') },
+  {
+    decision: 'deadline',
+    re: new RegExp(`(?:\\b(?:in|within)\\s+)?\\b(?:\\d+|${NUMWORD})\\s+(?:working\\s+|business\\s+)?(?:days?|weeks?|months?|hours?)\\b`, 'giu'),
+  },
+  {
+    decision: 'scope',
+    re: new RegExp(`\\b(?:\\d+|${NUMWORD})(?:\\s|-)(?:static\\s+|landing\\s+|product\\s+)?(?:pages?|sections?|screens?)\\b`, 'giu'),
+  },
+];
+
+export function extractRules(text) {
+  const found = [];
+  for (const { decision, re } of RULES) {
+    for (const m of text.matchAll(re)) {
+      const quote = m[0].trim();
+      if (!quote) continue;
+      found.push({ decision, status: 'confirmed', quote, source: 'rules', index: m.index });
+    }
+  }
+  // Drop a match fully inside another match of a different rule (e.g. a day count inside a date phrase).
+  const kept = found.filter(
+    (a) => !found.some((b) => b !== a && b.index <= a.index && b.index + b.quote.length >= a.index + a.quote.length && (b.quote.length > a.quote.length || (b.quote.length === a.quote.length && b.index < a.index))),
+  );
+  return kept.sort((a, b) => a.index - b.index);
+}
