@@ -26,9 +26,10 @@ describe('checklist: seven decisions', () => {
     expect(() => getDecision('colour')).toThrow();
   });
 
-  it('orders questions P1, P2, P3 and skips confirmed and Type', () => {
+  it('orders questions P1, P2, P3 then Type, and skips confirmed', () => {
     const st = { type: 'confirmed', style: 'unclear', deadline: 'unclear' }; // rest missing
     expect(questionOrder(st).map((d) => d.id)).toEqual(['deadline', 'scope', 'budget', 'content', 'audience', 'style']);
-    expect(questionOrder({ deadline: 'confirmed', scope: 'confirmed', budget: 'confirmed' }).map((d) => d.id)).toEqual(['content', 'audience', 'style']);
+    const st2 = { deadline: 'confirmed', scope: 'confirmed', budget: 'confirmed' };
+    expect(questionOrder(st2).map((d) => d.id)).toEqual(['content', 'audience', 'style', 'type']);
   });
 });

@@ -34,9 +34,8 @@ export function emptyChecklist() {
   }));
 }
 
-// Decisions that get a client question, in P1 > P2 > P3 order. Type has no priority (no question).
+// One client question per Unclear or Missing decision, ordered P1 > P2 > P3, then Type (no priority) last.
 export function questionOrder(statuses) {
-  return DECISIONS.filter((d) => d.priority && (statuses[d.id] ?? 'missing') !== 'confirmed').sort(
-    (a, b) => PRIORITY_ORDER.indexOf(a.priority) - PRIORITY_ORDER.indexOf(b.priority),
-  );
+  const rank = (d) => (d.priority ? PRIORITY_ORDER.indexOf(d.priority) : PRIORITY_ORDER.length);
+  return DECISIONS.filter((d) => (statuses[d.id] ?? 'missing') !== 'confirmed').sort((a, b) => rank(a) - rank(b));
 }
