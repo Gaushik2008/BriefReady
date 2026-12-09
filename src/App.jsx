@@ -1,20 +1,26 @@
 import { useState } from 'react';
 import RequestInput from './components/RequestInput.jsx';
 import DecisionTable from './components/DecisionTable.jsx';
+import BriefEditor from './components/BriefEditor.jsx';
+import { createBrief } from './engine/brief.js';
 import { analyse } from './engine/analyse.js';
 
 export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
+  const [brief, setBrief] = useState([]);
 
   async function run(text) {
     setBusy(true);
     setError(null);
     try {
-      setResult(await analyse(text));
+      const r = await analyse(text);
+      setResult(r);
+      setBrief(createBrief(r.rows));
     } catch (e) {
       setResult(null);
+      setBrief([]);
       setError(e.message || 'Something went wrong. Try again.');
     } finally {
       setBusy(false);
@@ -46,6 +52,7 @@ export default function App() {
       )}
 
       {result && <DecisionTable rows={result.rows} droppedCount={result.droppedCount} />}
+      {result && <BriefEditor brief={brief} onChange={setBrief} />}
     </main>
   );
 }
