@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import RequestInput from './components/RequestInput.jsx';
+import DecisionTable from './components/DecisionTable.jsx';
 import { analyse } from './engine/analyse.js';
 
 export default function App() {
@@ -41,9 +42,10 @@ export default function App() {
           <p className="mt-1 text-slate-900">
             Risk score <strong>{result.risk.score} / 100, {result.risk.band}</strong>: {result.risk.advice.toLowerCase()}.
           </p>
-          {result.droppedCount > 0 && <p className="mt-1 text-sm text-stone-600">{result.droppedCount} items dropped (no matching quote).</p>}
         </section>
       )}
+
+      {result && <DecisionTable rows={result.rows} droppedCount={result.droppedCount} />}
     </main>
   );
 }
