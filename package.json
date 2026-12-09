@@ -1,0 +1,10 @@
+{
+  "name": "briefready",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Paste a client's project request. Get a draft brief that separates what was stated from what is vague or missing.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
