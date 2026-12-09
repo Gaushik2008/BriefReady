@@ -3,6 +3,8 @@ import RequestInput from './components/RequestInput.jsx';
 import DecisionTable from './components/DecisionTable.jsx';
 import BriefEditor from './components/BriefEditor.jsx';
 import QuestionList from './components/QuestionList.jsx';
+import Readings from './components/Readings.jsx';
+import { buildReadings } from './engine/readings.js';
 import { createBrief } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { analyse } from './engine/analyse.js';
@@ -54,6 +56,7 @@ export default function App() {
       )}
 
       {result && <DecisionTable rows={result.rows} droppedCount={result.droppedCount} />}
+      {result && <Readings readings={buildReadings(result.rows)} />}
       {result && <QuestionList questions={buildQuestions(result.rows)} />}
       {result && <BriefEditor brief={brief} onChange={setBrief} />}
     </main>
