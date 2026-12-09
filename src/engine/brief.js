@@ -40,3 +40,14 @@ export function removeManualItem(brief, id) {
 export function restoreItem(brief, id) {
   return brief.map((it) => (it.id === id && !it.manual ? { ...it, text: it.original, edited: false } : it));
 }
+
+// Rebuild the brief from fresh rows (after a reply or an undo) without losing the user's work:
+// edits and ticks survive when the client's words for that line did not change; manual lines always stay.
+export function mergeBrief(oldBrief, rows) {
+  const fresh = createBrief(rows);
+  const merged = fresh.map((f) => {
+    const old = oldBrief.find((o) => !o.manual && o.id === f.id);
+    return old && old.original === f.original ? { ...f, text: old.text, edited: old.edited, done: old.done } : f;
+  });
+  return [...merged, ...oldBrief.filter((o) => o.manual)];
+}
