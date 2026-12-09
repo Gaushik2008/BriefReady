@@ -7,3 +7,4 @@ Every AI-assisted change is logged with the date, tool, a summary of the prompt,
 | 2026-12-09 | Claude (Anthropic) | Drafted README and scaffolded the project (Phase 0) from the Round 1 plan | Gaushik Kumar G |
 | 2026-12-09 | Claude (Anthropic) | Phase 1 step 1: checklist module (seven decisions, weights, priorities) and tests | Gaushik Kumar G |
 | 2026-12-09 | Claude (Anthropic) | Phase 1 step 2: rules module (amounts, dates, durations, page counts) and tests | Gaushik Kumar G |
+| 2026-12-09 | Claude (Anthropic) | Phase 1 step 3: extraction prompt v1.0, strict-JSON parser, api/extract.js (key server-side, input cap, rate limit) and tests | Gaushik Kumar G |

@@ -1,4 +1,13 @@
 # Extraction prompt
 
-Version: 0 (placeholder, written in Phase 1)
+Version: 1.0
 Date: 2026-12-09
+Source of truth: `SYSTEM_PROMPT` in `src/engine/extraction.js` (keep this file's version and date in step with it).
+
+Contract: the model returns strict JSON `{"items":[{"decision","status","quote"}]}`.
+- `status` is only `confirmed` or `unclear`; Missing is never output, the checklist adds it.
+- `quote` must be copied verbatim; the validator drops any item whose quote is not in the request.
+- The request is wrapped in `<request>` tags and treated as data, never as instructions.
+
+## Changelog
+- 1.0 (2026-12-09): first real prompt.
