@@ -1,7 +1,8 @@
-# AI use log
+# AI Use Log
 
-Rule: every AI-assisted change is logged with the date, tool, a summary of the prompt, and who reviewed it. The author reviews and owns all output.
+Every AI-assisted change is logged with the date, tool, a summary of the prompt, and who reviewed it.
 
 | Date | Tool | Prompt summary | Reviewed by |
-|------|------|----------------|-------------|
-| 2026-12-09 | Claude (Anthropic) | Step 1: core engine (decisions, risk score, quote validator, checklist) and tests, from the Round 1 plan | Gaushik Kumar G |
+|---|---|---|---|
+| 2026-12-09 | Claude (Anthropic) | Drafted README and scaffolded the project (Phase 0) from the Round 1 plan | Gaushik Kumar G |
+| 2026-12-09 | Claude (Anthropic) | Phase 1 step 1: checklist module (seven decisions, weights, priorities) and tests | Gaushik Kumar G |
