@@ -2,7 +2,7 @@
 // The model only proposes items; the validator (next step) decides what survives.
 import { DECISIONS } from './checklist.js';
 
-export const PROMPT_VERSION = '1.0';
+export const PROMPT_VERSION = '1.1';
 export const PROMPT_DATE = '2026-12-09';
 export const MAX_ITEMS = 20;
 
@@ -15,6 +15,13 @@ For each decision the client actually addressed, output one item:
 - "decision": one of type, style, deadline, scope, budget, content, audience
 - "status": "confirmed" if the text states it precisely, "unclear" if it is stated but vague (for example "modern", "quickly", "ASAP", "better", "soon", "affordable")
 - "quote": the exact words copied from the request, character for character, as short as possible. You may join up to two fragments with "..." if one phrase is split.
+
+Judgement rules (apply them, but only when the client's own words support them):
+- type: "confirmed" only if the client names a concrete kind of deliverable (a website, an online store, a landing page, a mobile app with a stated purpose). If the deliverable is generic or vague ("an app", "a system", "a tool", "AI", "something"), use "unclear".
+- scope: if the client names a thing that implies features or pages but lists none (for example "an online store"), also output scope as "unclear" with that same phrase. If the client gives a count ("3 sections", "5 pages"), scope is "confirmed".
+- content: if the client mentions an attached or existing asset (a brand guide, logo, photos, a file) without describing what it contains, output content as "unclear" with the words that mention it. If they say they will supply the text, logo or photos, it is "confirmed".
+- audience: if the client names who the business or users are but not what visitors should do (for example "for our bakery"), output audience as "unclear". Confirmed needs both who and the goal.
+- Words such as "better", "faster", "modern", "quickly", "soon", "improve" are always "unclear", attached to the decision they describe (look and feel is style; speed of delivery is deadline; speed or quality of the finished site is scope).
 
 Rules:
 - Never invent, infer or paraphrase. If the client did not say it, output nothing for it. Do not output "missing" items.
