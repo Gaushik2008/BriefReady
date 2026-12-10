@@ -209,6 +209,7 @@ The validator must avoid false drops while still blocking invented requirements.
 | Inflection ("pay" vs "payments") | Words are compared by stem so a changed ending still matches. The brief always shows the original words from the request. |
 | Split phrase ("launch … by 15 March") | A quote may be up to **two fragments joined by "…"**. Each must match, in order. |
 | Invented requirement ("needs a booking system") | No fragment found, so the item is dropped. "2 items dropped" is shown; the user can add one by hand. |
+| Numbers and dates ("8 sections" vs "3 sections") | Any fragment containing a digit must match exactly. One changed digit is a different fact, not a typo, so it is never fuzzy-matched. |
 
 ## 9. Reply Loop and Audit Trail
 

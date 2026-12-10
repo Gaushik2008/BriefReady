@@ -55,6 +55,8 @@ function findFragment(textTokens, fragment, from) {
     if (qs.every((w, k) => ts[i + k] === w)) return { end: i + q.length, kind: 'exact' };
   }
   const target = q.join(' ');
+  // Numbers and dates never fuzzy-match: one changed digit is a different fact, not a typo.
+  if (/\d/.test(target)) return null;
   let best = null;
   for (const n of new Set([q.length, q.length + 1, q.length - 1])) {
     if (n < 1) continue;
