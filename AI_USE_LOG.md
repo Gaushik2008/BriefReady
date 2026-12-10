@@ -19,3 +19,4 @@ Every AI-assisted change is logged with the date, tool, a summary of the prompt,
 | 2026-12-10 | Claude (Anthropic) | Phase 3 step 5: download brief as Markdown or text with audit trail; tests | Gaushik Kumar G |
 | 2026-12-10 | Claude (Anthropic) | Phase 4 step 3: validator stress test (genuine quotes vs invented and near-miss quotes); fixed one-digit fuzzy leak so digit-bearing quotes match exactly | Gaushik Kumar G |
 | 2026-12-11 | Claude (Anthropic) | Phase 4 step 6: accessibility and error states (skip link, focus to results, visible focus, reduced motion, reply error beside its box, named tick and undo controls); tests | Gaushik Kumar G |
+| 2026-12-09 | Claude (Anthropic) | Live-check script for the five fixtures; parser now ignores <think> blocks and prose around JSON; max_tokens 2000 for the reasoning model. Provider NVIDIA NIM, model nvidia/nemotron-3-ultra-550b-a55b (chosen by author) | Gaushik Kumar G |

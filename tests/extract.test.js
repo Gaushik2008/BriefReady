@@ -64,3 +64,13 @@ describe('api/extract', () => {
     expect((await call(createHandler({ fetchImpl: llm('not json'), env }), { body: { text: 'hi' } })).code).toBe(502);
   });
 });
+
+describe('parseModelJson with reasoning-model output', () => {
+  it('ignores <think> blocks and prose around the JSON', () => {
+    const raw = '<think>The client said modern...</think>Here is the result:\n{"items":[{"decision":"style","status":"unclear","quote":"modern"}]}\nHope that helps.';
+    expect(parseModelJson(raw)).toEqual([{ decision: 'style', status: 'unclear', quote: 'modern', source: 'llm' }]);
+  });
+  it('still rejects text with no JSON object', () => {
+    expect(() => parseModelJson('<think>hmm</think> nothing here')).toThrow();
+  });
+});

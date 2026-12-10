@@ -34,10 +34,19 @@ const IDS = new Set(DECISIONS.map((d) => d.id));
 // Parse the model's reply as strict JSON. Throws if it is not JSON at all.
 // Items with an unknown decision, a status other than confirmed/unclear, or no quote are dropped.
 export function parseModelJson(raw) {
-  let s = String(raw ?? '').trim();
+  let s = String(raw ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
   const fence = s.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
   if (fence) s = fence[1];
-  const data = JSON.parse(s);
+  let data;
+  try {
+    data = JSON.parse(s);
+  } catch (e) {
+    // Reasoning models may add prose around the JSON; take the outermost object, still strictly validated below.
+    const a = s.indexOf('{');
+    const b = s.lastIndexOf('}');
+    if (a === -1 || b <= a) throw e;
+    data = JSON.parse(s.slice(a, b + 1));
+  }
   const list = Array.isArray(data) ? data : data?.items;
   if (!Array.isArray(list)) throw new Error('Model reply has no items array');
   const items = [];

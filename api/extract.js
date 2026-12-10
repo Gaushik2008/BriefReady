@@ -45,7 +45,7 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
       const upstream = await fetchImpl(NIM_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model, messages: buildMessages(text), temperature: 0, max_tokens: 800 }),
+        body: JSON.stringify({ model, messages: buildMessages(text), temperature: 0, max_tokens: 2000 }),
       });
       if (!upstream.ok) return res.status(502).json({ error: 'The extraction service failed. Try again.' });
       const data = await upstream.json();
