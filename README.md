@@ -4,7 +4,7 @@
 
 Paste a client's project request and get a draft brief that separates what was **stated** from what is **vague** or **missing**, with every stated point tied to the client's own words.
 
-**Team:** SoloLeveling · **Lead & developer:** Gaushik Kumar G · **Status:** Round 1 (The Plan), implementation in progress
+**Team:** SoloLeveling · **Lead & developer:** Gaushik Kumar G · **Status:** Phases 0 to 3 built and tested; Phase 4 (real-user testing, deploy) pending
 
 ---
 
@@ -296,7 +296,7 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 
 ## 14. Getting Started
 
-> The commands below describe the intended setup for the planned stack. Adjust them to the actual `package.json` once the scaffold lands.
+> Without `NVIDIA_API_KEY` and `LLM_MODEL` the app still runs, using the deterministic rules only, and says so on screen. Run `npm test` before every push.
 
 ```bash
 # 1. Clone
@@ -361,7 +361,7 @@ BriefReady/
 
 Work through the phases **in order**. Each phase has a clear output and a "done when" check, and later phases depend on earlier ones. The percentages are the planned share of build time.
 
-### Phase 0: Setup (before Phase 1)
+### Phase 0: Setup (before Phase 1) ✅ done
 
 1. Scaffold React + Vite + Tailwind; add the `api/` serverless function folder.
 2. Pin dependency versions in `package.json`; add `.env.example`; make sure `.env` is git-ignored.
@@ -370,7 +370,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 
 **Done when:** `npx vercel dev` serves a blank page and a health-check API route.
 
-### Phase 1: Parsing, rules, labels, quote check (30%)
+### Phase 1: Parsing, rules, labels, quote check (30%) ✅ done
 
 1. **Checklist module:** define the seven decisions, weights and priorities.
 2. **Rules module:** detect explicit numbers, dates, currencies and page counts.
@@ -380,7 +380,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 
 **Done when:** all five reference requests produce the expected C · U · M counts and no invented items pass the validator.
 
-### Phase 2: Brief, checklist, questions (30%)
+### Phase 2: Brief, checklist, questions (30%) ✅ done
 
 1. Build the paste-input screen with the "do not paste passwords or personal data" warning.
 2. Build the decision table showing status and source quote for each decision.
@@ -390,7 +390,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 
 **Done when:** a pasted request yields an editable brief and a copy-ready question list.
 
-### Phase 3: Two readings, risk score, reply loop (25%)
+### Phase 3: Two readings, risk score, reply loop (25%) ✅ done
 
 1. Implement the risk score and bands exactly as in [section 7](#7-risk-score-engine); unit test against the worked example (80) and the five fixtures (97, 80, 67, 37, 20).
 2. Add the two readings (builder vs client) view.
@@ -400,7 +400,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 
 **Done when:** the reply-loop example moves the score from 80 to 40 and the audit trail matches section 9.
 
-### Phase 4: Testing on real requests, polish (15%)
+### Phase 4: Testing on real requests, polish (15%) 🔄 in progress (needs real users and deploy keys)
 
 1. Run the five test requests and compare with reviewer labels.
 2. Run usability tests (see [section 17](#17-testing-and-success-targets)).
@@ -408,6 +408,10 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 4. Calibrate risk weights against freelancers' own "would you quote?" answers.
 5. Rewrite any question testers rate unclear.
 6. Accessibility, error states, empty states, final copy review, deploy to Vercel.
+
+**Done so far:** validator stress test (no false drops, no invented or one-digit near-miss quotes), accessibility pass (skip link, focus management, visible focus, named controls), reply errors shown beside the reply box.
+
+**Still open:** items 1, 2, 4 and 5 need real freelancers (reviewer comparison, usability tests, weight calibration, question wording); item 6 needs a Vercel deploy with the two environment variables set.
 
 **Done when:** all targets in section 17 are met.
 
