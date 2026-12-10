@@ -95,3 +95,20 @@ describe('ReplyLoop component', () => {
     expect(out).toContain('Risk score: 80');
   });
 });
+
+describe('accessibility and error states', () => {
+  it('ReplyLoop shows its own error as an alert next to the box', () => {
+    const out = renderToStaticMarkup(<ReplyLoop trail={[]} error="Reply is too long." onReply={() => {}} onToggle={() => {}} busy={false} />);
+    expect(out).toContain('role="alert"');
+    expect(out).toContain('Reply is too long.');
+  });
+  it('ReplyLoop shows no alert when there is no error', () => {
+    const out = renderToStaticMarkup(<ReplyLoop trail={[]} onReply={() => {}} onToggle={() => {}} busy={false} />);
+    expect(out).not.toContain('role="alert"');
+  });
+  it('undo buttons name the change they undo', () => {
+    const loop1 = applyReply(createLoop(first.rows), reply, replyRows);
+    const out = renderToStaticMarkup(<ReplyLoop trail={auditTrail(loop1)} onReply={() => {}} onToggle={() => {}} busy={false} />);
+    expect(out).toContain('aria-label="Undo: Reply 1');
+  });
+});

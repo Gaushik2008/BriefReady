@@ -59,3 +59,11 @@ describe('BriefEditor', () => {
     expect(out).toContain('Nothing is confirmed yet');
   });
 });
+
+describe('BriefEditor accessibility', () => {
+  it('gives each tick a distinct accessible name', () => {
+    const out = renderToStaticMarkup(<BriefEditor brief={createBrief(rows)} onChange={() => {}} />);
+    expect(out).toContain('aria-label="Mark Budget as checked"');
+    expect(out).toContain('aria-label="Mark Deadline as checked"');
+  });
+});

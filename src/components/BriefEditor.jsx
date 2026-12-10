@@ -15,7 +15,7 @@ export function BriefList({ brief, onChange }) {
               {it.edited && <span className="ml-2 text-xs font-normal text-stone-500">(edited)</span>}
             </label>
             <label className="flex items-center gap-1 text-xs text-stone-600">
-              <input type="checkbox" checked={it.done} onChange={() => onChange(toggleDone(brief, it.id))} />
+              <input type="checkbox" aria-label={`Mark ${it.label} as checked`} checked={it.done} onChange={() => onChange(toggleDone(brief, it.id))} />
               Checked
             </label>
           </div>
