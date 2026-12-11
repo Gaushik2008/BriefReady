@@ -37,9 +37,12 @@ export default function QuestionList({ questions }) {
           <ol className="mt-3 space-y-3">
             {questions.map((q) => (
               <li key={q.id} className="flex items-start justify-between gap-3">
-                <p className="text-ink">
-                  <strong>{q.label}:</strong> {q.text}
-                </p>
+                <div>
+                  <p className="text-ink">
+                    <strong>{q.label}:</strong> {q.text}
+                  </p>
+                  {q.why && <p className="mt-0.5 text-xs text-stone-600">Why it matters: {q.why}</p>}
+                </div>
                 {q.priority && (
                   <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-bold ${PILL[q.priority]}`}>{q.priority}</span>
                 )}

@@ -1,0 +1,118 @@
+// The master-prompt scenarios, run through the real pipeline: analyse (rules, fallback or mocked AI) -> type -> topics -> questions.
+import { describe, it, expect, vi } from 'vitest';
+import { analyse } from '../src/engine/analyse.js';
+import { detectProjectType, coverTopics, topicQuestions } from '../src/engine/projectTypes.js';
+import { buildQuestions } from '../src/engine/questions.js';
+
+const down = () => vi.fn(async () => ({ ok: false, status: 502, json: async () => ({}) }));
+const ai = (items) => vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ items }) }));
+
+async function run(text, items) {
+  const r = await analyse(text, { fetchImpl: items ? ai(items) : down() });
+  const type = detectProjectType(r.text);
+  const topics = type ? coverTopics(r.text, type.id) : [];
+  const questions = buildQuestions(r.rows, topicQuestions(topics));
+  return { ...r, type, topics, questions };
+}
+const row = (r, id) => r.rows.find((x) => x.id === id);
+const never = (r) => r.rows.filter((x) => x.status !== 'missing').every((x) => r.text.toLowerCase().includes(x.quote.toLowerCase()));
+
+describe('Scenario 1: extremely vague request', () => {
+  const text = 'Build a modern website for my business. Make it attractive and finish it quickly.';
+  it('with the AI down: nothing confirmed, vague words flagged, everything else missing, High risk', async () => {
+    const r = await run(text);
+    expect(r.counts.confirmed).toBe(0);
+    expect(row(r, 'style')).toMatchObject({ status: 'unclear', quote: 'modern' });
+    expect(row(r, 'deadline')).toMatchObject({ status: 'unclear', quote: 'quickly' });
+    for (const id of ['scope', 'budget', 'content', 'audience']) expect(row(r, id).status).toBe('missing');
+    expect(r.risk.band).toBe('High');
+  });
+  it('with the AI: at most the type is confirmed, and no requirement is fabricated', async () => {
+    const r = await run(text, [{ decision: 'type', status: 'confirmed', quote: 'website', source: 'llm' }]);
+    expect(r.counts.confirmed).toBe(1);
+    expect(r.risk.score).toBeGreaterThanOrEqual(61);
+    expect(never(r)).toBe(true);
+  });
+  it('asks about pages and features, design, content and deadline', async () => {
+    const r = await run(text);
+    const ids = r.questions.map((q) => q.id);
+    expect(ids).toEqual(expect.arrayContaining(['deadline', 'scope', 'budget', 'content', 'style']));
+    expect(r.questions.find((q) => q.id === 'scope').text).toMatch(/pages and features/);
+  });
+});
+
+describe('Scenario 2: detailed portfolio request', () => {
+  const text = 'I need a five-page portfolio website with Home, About, Services, Projects and Contact pages. Use a dark theme. Add a contact form and WhatsApp button. Deliver it within three weeks. My budget is ₹15,000.';
+  const items = [{ decision: 'type', status: 'confirmed', quote: 'portfolio website', source: 'llm' }];
+  it('confirms type, theme, scope, timeline and budget; leaves content and audience open', async () => {
+    const r = await run(text, items);
+    for (const id of ['type', 'style', 'deadline', 'scope', 'budget']) expect(row(r, id).status).toBe('confirmed');
+    expect(row(r, 'style').quote).toBe('dark theme');
+    expect(row(r, 'deadline').quote).toBe('within three weeks');
+    expect(row(r, 'budget').quote).toMatch(/15,000/);
+    expect(row(r, 'content').status).toBe('missing');
+    expect(row(r, 'audience').status).toBe('missing');
+    expect(never(r)).toBe(true);
+  });
+  it('extracts the five pages, the theme and both contact options as grounded topics', async () => {
+    const r = await run(text, items);
+    expect(r.type.id).toBe('portfolio');
+    const t = Object.fromEntries(r.topics.map((x) => [x.id, x]));
+    expect(t.pages).toMatchObject({ status: 'confirmed', quote: 'Home, About, Services, Projects and Contact' });
+    expect(t.theme).toMatchObject({ status: 'confirmed', quote: 'dark theme' });
+    expect(t.contact.status).toBe('confirmed');
+    expect(t.contact.quote).toMatch(/contact form/i);
+    expect(t.contact.quote).toMatch(/WhatsApp button/i);
+  });
+  it('does not ask about anything already specified', async () => {
+    const r = await run(text, items);
+    const ids = r.questions.map((q) => q.id);
+    for (const id of ['deadline', 'scope', 'budget', 'style', 'type', 'topic-pages', 'topic-theme', 'topic-contact']) expect(ids).not.toContain(id);
+    expect(ids).toEqual(expect.arrayContaining(['content', 'audience']));
+  });
+  it('does not ask e-commerce questions of a portfolio', async () => {
+    const r = await run(text, items);
+    const all = r.questions.map((q) => q.text).join(' ').toLowerCase();
+    for (const word of ['shipping', 'inventory', 'refund', 'payment gateway', 'cart']) expect(all).not.toContain(word);
+  });
+});
+
+describe('Scenario 3: e-commerce request', () => {
+  const text = 'Build an online store for clothing. Customers should browse products, add items to a cart and pay online.';
+  it('detects an e-commerce project from the client\'s own words', async () => {
+    const r = await run(text);
+    expect(r.type).toMatchObject({ id: 'ecommerce', quote: 'online store' });
+  });
+  it('marks the cart as confirmed and payment as unclear, quoting the client', async () => {
+    const r = await run(text);
+    const t = Object.fromEntries(r.topics.map((x) => [x.id, x]));
+    expect(t.cart).toMatchObject({ status: 'confirmed', quote: 'cart' });
+    expect(t.payment).toMatchObject({ status: 'unclear', quote: 'pay online' });
+  });
+  it('asks about product management, payment, shipping, inventory and orders', async () => {
+    const r = await run(text);
+    const ids = r.questions.map((q) => q.id);
+    for (const id of ['topic-products', 'topic-payment', 'topic-shipping', 'topic-inventory', 'topic-orders']) expect(ids).toContain(id);
+    expect(ids).not.toContain('topic-cart');
+    expect(r.questions.find((q) => q.id === 'topic-payment').text).toMatch(/^You mentioned "pay online"\./);
+  });
+  it('orders the project-specific P1 questions ahead of P2 ones', async () => {
+    const r = await run(text);
+    const pos = (id) => r.questions.findIndex((q) => q.id === id);
+    expect(pos('topic-payment')).toBeLessThan(pos('topic-inventory'));
+    expect(pos('topic-shipping')).toBeLessThan(pos('topic-orders'));
+  });
+  it('every question explains why it matters', async () => {
+    const r = await run(text);
+    for (const q of r.questions.filter((x) => x.id !== 'type')) expect(q.why).toBeTruthy();
+  });
+});
+
+describe('no-AI fallback keeps the type consistent with the detected project type', () => {
+  it('confirms Type from "online store" but not from a bare "website"', async () => {
+    const store = await run('Build an online store for clothing. Customers should browse products, add items to a cart and pay online.');
+    expect(row(store, 'type')).toMatchObject({ status: 'confirmed', quote: 'online store' });
+    const site = await run('Build a modern website for my business. Make it attractive and finish it quickly.');
+    expect(row(site, 'type').status).toBe('missing');
+  });
+});

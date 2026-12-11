@@ -11,24 +11,38 @@ const TEXT = {
   type: 'What kind of project is this: for example a website, an online store, an app?',
 };
 
+const WHY = {
+  deadline: 'The deadline decides how much can be built and what it costs.',
+  scope: 'Scope is the main driver of effort; unlisted features become unpaid extras.',
+  budget: 'It tells me whether the project is viable before I quote.',
+  content: 'Unclear ownership of text and images is the most common cause of delays.',
+  audience: 'Who uses it and what they should do shapes the whole structure.',
+  type: 'Everything else depends on what is being built.',
+  style: 'Words like "modern" mean different things to different people.',
+};
+
 function styleQuestion(quote) {
   const lead = quote ? `You said "${quote}": ` : '';
   return `${lead}can you share two or three sites you like, or one you dislike?`;
 }
 
-export function buildQuestions(rows) {
+// Core questions (one per Unclear or Missing decision) plus optional type-specific `extra` questions.
+// Order: P1, then P2, then P3, then unprioritised; core questions come first within the same priority.
+export function buildQuestions(rows, extra = []) {
   const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
-  const rank = (d) => (d.priority ? PRIORITY_ORDER.indexOf(d.priority) : PRIORITY_ORDER.length);
-  return DECISIONS.filter((d) => (byId[d.id]?.status ?? 'missing') !== 'confirmed')
-    .map((d, order) => ({ d, order }))
-    .sort((a, b) => rank(a.d) - rank(b.d) || a.order - b.order)
-    .map(({ d }) => ({
-      id: d.id,
-      label: d.label,
-      priority: d.priority,
-      status: byId[d.id]?.status ?? 'missing',
-      text: d.id === 'style' ? styleQuestion(byId.style?.quote) : TEXT[d.id],
-    }));
+  const rank = (p) => (p ? PRIORITY_ORDER.indexOf(p) : PRIORITY_ORDER.length);
+  const core = DECISIONS.filter((d) => (byId[d.id]?.status ?? 'missing') !== 'confirmed').map((d) => ({
+    id: d.id,
+    label: d.label,
+    priority: d.priority,
+    status: byId[d.id]?.status ?? 'missing',
+    text: d.id === 'style' ? styleQuestion(byId.style?.quote) : TEXT[d.id],
+    why: WHY[d.id] ?? null,
+  }));
+  return [...core, ...extra]
+    .map((q, order) => ({ q, order }))
+    .sort((a, b) => rank(a.q.priority) - rank(b.q.priority) || a.order - b.order)
+    .map(({ q }) => q);
 }
 
 // Plain text the user can paste into email or WhatsApp as it is.

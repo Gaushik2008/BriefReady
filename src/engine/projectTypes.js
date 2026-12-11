@@ -1,0 +1,448 @@
+// Project-type intelligence: detect what kind of project this is, then check a type-specific list of topics.
+// Everything is deterministic and grounded: a topic counts as covered only if the client's own words match,
+// and the matched words are shown as the quote. A topic the client did not mention is Missing, never assumed.
+// The seven core decisions (and the risk score) are separate; topics are an additional, transparent checklist.
+
+export const MAX_TOPIC_QUESTIONS = 7;
+
+const NUM = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)';
+const PAGE_NAME = '(?:home|about(?: us| me)?|services?|projects?|work|portfolio|gallery|blog|pricing|faq|contact(?: us)?)';
+const PAGE_LIST = new RegExp(`\\b${PAGE_NAME}(?:\\s*(?:,|and|&)\\s*${PAGE_NAME})+`, 'i');
+
+// Topics that apply to most web projects. Asked last, so they are the first to be cut by the cap.
+const COMMON_TOPICS = [
+  {
+    id: 'acceptance',
+    label: 'Acceptance criteria',
+    priority: 'P2',
+    mention: /\b(acceptance|sign[- ]?off|approval|approve|definition of done|testing|tested)\b/i,
+    question: 'How will you decide the work is finished and accepted: a checklist, a demo, a review round?',
+    why: 'Without agreed acceptance criteria, "done" becomes a matter of opinion and invites extra revisions.',
+  },
+  {
+    id: 'hosting',
+    label: 'Hosting and domain',
+    priority: 'P3',
+    mention: /\b(hosting|domain|vercel|netlify|godaddy|hostinger|server)\b/i,
+    question: 'Do you already have a domain and hosting, or should I set them up?',
+    why: 'Changes the launch tasks and the ongoing cost.',
+  },
+  {
+    id: 'maintenance',
+    label: 'Maintenance and support',
+    priority: 'P3',
+    mention: /\b(maintenance|maintain|support|after launch|handover|training|updates after)\b/i,
+    question: 'Who will maintain the site after launch, and do you want a support period included?',
+    why: 'Support after launch is real work; agreeing it now prevents unpaid follow-up.',
+  },
+];
+
+export const PROJECT_TYPES = [
+  {
+    id: 'ecommerce',
+    label: 'E-commerce store',
+    detect: /\b(online (?:store|shop)|e-?commerce|web ?shop|shopping cart|(?:store|shop) for)\b/i,
+    topics: [
+      {
+        id: 'products',
+        label: 'Product management',
+        priority: 'P1',
+        mention: /\b(?:add|upload|manage|edit|update)\w*\s+(?:\w+\s+){0,3}products?\b|\b(?:admin|dashboard|catalog(?:ue)? management|cms)\b/i,
+        question: 'Who will add and update products, and about how many products will the store launch with?',
+        why: 'Decides whether an admin area is needed and how much data entry is in scope.',
+        accept: 'The owner can add, edit and remove a product (name, price, images, description) without a developer.',
+      },
+      {
+        id: 'cart',
+        label: 'Shopping cart',
+        priority: 'P2',
+        mention: /\b(cart|basket)\b/i,
+        ask: false,
+        accept: 'A customer can add, remove and change quantities in the cart, and the total updates.',
+      },
+      {
+        id: 'payment',
+        label: 'Payments',
+        priority: 'P1',
+        mention: /\b(pay online|buy online|payments?|pay|checkout)\b/i,
+        specific: /\b(razorpay|stripe|paypal|paytm|phonepe|upi|cash on delivery|cod|payment gateway)\b/i,
+        question: 'Which payment methods and gateway should customers use (for example UPI, cards, cash on delivery; Razorpay, Stripe)?',
+        why: 'Each gateway has different fees, setup effort and approval time.',
+        accept: 'A customer can pay with the agreed methods and the order is marked paid only after the gateway confirms it.',
+      },
+      {
+        id: 'shipping',
+        label: 'Shipping and delivery',
+        priority: 'P1',
+        mention: /\b(shipping|courier|shiprocket|delivery charges?|free delivery|home delivery|ships? (?:to|across))\b/i,
+        question: 'Where will you ship, how will shipping be charged, and which courier or service will you use?',
+        why: 'Shipping rules change checkout logic and may need a courier integration.',
+        accept: 'Shipping cost is calculated at checkout according to the agreed rules.',
+      },
+      {
+        id: 'inventory',
+        label: 'Inventory and variants',
+        priority: 'P2',
+        mention: /\b(inventory|stock|sizes?|variants?|colou?rs? options?)\b/i,
+        specific: /\b(track(?:ing)?|sync|low[- ]stock|out of stock|quantity|quantities)\b/i,
+        question: 'Do you need stock tracking, and do products have sizes or colours that need separate stock counts?',
+        why: 'Variants and live stock counts multiply the work on products, cart and orders.',
+        accept: 'A product that is out of stock cannot be ordered.',
+      },
+      {
+        id: 'orders',
+        label: 'Order management',
+        priority: 'P2',
+        mention: /\b(orders?|order (?:tracking|status|management)|invoices?|order confirmation)\b/i,
+        question: 'How will you receive and manage orders: email alerts, an order dashboard, invoices?',
+        why: 'Decides whether an order back-office has to be built.',
+        accept: 'Every paid order appears where the owner can see it and triggers the agreed notification.',
+      },
+      {
+        id: 'refunds',
+        label: 'Refunds and returns',
+        priority: 'P2',
+        mention: /\b(refunds?|returns?|exchanges?|cancell?ations?)\b/i,
+        question: 'What is your refund and return policy, and should customers start a return on the site?',
+        why: 'Self-service returns are a feature of their own; a written policy page is much smaller.',
+      },
+      {
+        id: 'accounts',
+        label: 'Customer accounts',
+        priority: 'P2',
+        mention: /\b(log ?in|sign ?up|accounts?|guest checkout|register)\b/i,
+        question: 'Do customers need an account, or can they check out as guests?',
+        why: 'Accounts add login, password reset and saved-order features.',
+      },
+    ],
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile app',
+    detect: /\b(mobile app|android app|ios app|iphone app|app for (?:android|ios)|play store|app store)\b/i,
+    topics: [
+      {
+        id: 'platforms',
+        label: 'Platforms',
+        priority: 'P1',
+        mention: /\b(android|ios|iphone|ipad|both platforms|cross[- ]platform)\b/i,
+        question: 'Which platforms must the app run on: Android, iOS or both?',
+        why: 'Supporting both platforms can double the effort unless a cross-platform approach is agreed.',
+      },
+      {
+        id: 'screens',
+        label: 'Screens and flows',
+        priority: 'P1',
+        mention: new RegExp(`\\b${NUM}\\s+screens?\\b|\\b(?:screens?|flows?)\\b`, 'i'),
+        specific: new RegExp(`\\b${NUM}\\s+screens?\\b`, 'i'),
+        question: 'Which screens and user flows does the first version need?',
+        why: 'Screen count is the main driver of effort for an app.',
+      },
+      {
+        id: 'backend',
+        label: 'Backend and accounts',
+        priority: 'P1',
+        mention: /\b(backend|server|database|api|login|accounts?|sync)\b/i,
+        question: 'Does the app need a server, user accounts or data sync, or does everything stay on the phone?',
+        why: 'A backend adds hosting, security and ongoing cost.',
+      },
+      {
+        id: 'store',
+        label: 'Store publishing',
+        priority: 'P3',
+        mention: /\b(play store|app store|publish(?:ing)?|developer account)\b/i,
+        question: 'Who will own the store accounts and handle publishing to the Play Store or App Store?',
+        why: 'Store accounts and review take time and money outside the build.',
+      },
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI feature or application',
+    detect: /\b(ai|chat ?bot|llm|gpt|machine learning|recommendation engine)\b/i,
+    topics: [
+      {
+        id: 'ai-goal',
+        label: 'What the AI should do',
+        priority: 'P1',
+        mention: /\b(summari[sz]e|classify|generate|answer|recommend|chat ?bot|detect|predict|translate|search)\b/i,
+        question: 'What exactly should the AI do for the user (answer questions, summarise, recommend, generate content)?',
+        why: '"Add AI" can mean anything from a chatbot to a custom model; the scope and cost differ enormously.',
+      },
+      {
+        id: 'ai-data',
+        label: 'Data and knowledge sources',
+        priority: 'P1',
+        mention: /\b(data|documents?|pdfs?|knowledge base|database|faq|our content)\b/i,
+        question: 'What data or documents should the AI use, and where do they live today?',
+        why: 'Answer quality depends on the data, and access to it may need extra work.',
+      },
+      {
+        id: 'ai-quality',
+        label: 'Accuracy expectations',
+        priority: 'P2',
+        mention: /\b(accura(?:cy|te)|correct|hallucinat\w+|human review|fallback)\b/i,
+        question: 'How accurate must the answers be, and what should happen when the AI is unsure or wrong?',
+        why: 'Sets the testing effort and whether human review is required.',
+      },
+      {
+        id: 'ai-cost',
+        label: 'Model, privacy and running cost',
+        priority: 'P2',
+        mention: /\b(openai|gemini|claude|llama|privacy|confidential|on[- ]prem(?:ise)?|api cost|per request)\b/i,
+        question: 'Are there privacy limits on what may be sent to an AI provider, and who pays the per-use running cost?',
+        why: 'Provider choice and ongoing usage cost affect both design and budget.',
+      },
+    ],
+  },
+  {
+    id: 'saas',
+    label: 'Web app, SaaS or dashboard',
+    detect: /\b(saas|dashboard|admin panel|web app(?:lication)?|crm|portal)\b/i,
+    topics: [
+      {
+        id: 'roles',
+        label: 'Users and roles',
+        priority: 'P1',
+        mention: /\b(admin|roles?|permissions?|users?|team members?|customers?)\b/i,
+        specific: /\b(roles?|permissions?|admin and|admin or)\b/i,
+        question: 'Who will use it, and do different kinds of users need different permissions?',
+        why: 'Roles and permissions touch almost every screen.',
+      },
+      {
+        id: 'auth',
+        label: 'Login and accounts',
+        priority: 'P1',
+        mention: /\b(log ?in|sign ?up|authentication|sso|google login|accounts?|password)\b/i,
+        question: 'How should people sign in (email and password, Google, single sign-on)?',
+        why: 'Authentication choices affect security work and third-party setup.',
+      },
+      {
+        id: 'data',
+        label: 'Data and reports',
+        priority: 'P1',
+        mention: /\b(data|reports?|charts?|analytics|export|csv|import)\b/i,
+        question: 'What data will it show or store, and do you need charts, reports or exports?',
+        why: 'Data volume and reporting needs decide the database and the effort.',
+      },
+      {
+        id: 'saas-billing',
+        label: 'Billing',
+        priority: 'P2',
+        mention: /\b(billing|subscriptions?|pricing plans?|invoices?|stripe|razorpay)\b/i,
+        question: 'Will it charge users (subscriptions, one-off payments), and through which provider?',
+        why: 'Billing is a large feature with legal and tax implications.',
+      },
+    ],
+  },
+  {
+    id: 'integration',
+    label: 'API or third-party integration',
+    detect: /\b(api integration|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with))\b/i,
+    topics: [
+      {
+        id: 'int-systems',
+        label: 'Systems to connect',
+        priority: 'P1',
+        mention: /\b(salesforce|hubspot|zoho|stripe|razorpay|shopify|woocommerce|sheets?|slack|whatsapp|tally|sap|zapier|api)\b/i,
+        specific: /\b(salesforce|hubspot|zoho|stripe|razorpay|shopify|woocommerce|google sheets|slack|whatsapp|tally|sap|zapier)\b/i,
+        question: 'Which exact systems or services must be connected, and do you have API access or documentation for them?',
+        why: 'Each integration has its own limits, costs and approval steps.',
+      },
+      {
+        id: 'int-flow',
+        label: 'Data flow',
+        priority: 'P1',
+        mention: /\b(sync|import|export|push|pull|two[- ]way|one[- ]way|real[- ]time|nightly|daily)\b/i,
+        question: 'Which data moves in which direction, and how quickly must it arrive?',
+        why: 'Two-way and real-time sync are far harder than one-way batch transfers.',
+      },
+      {
+        id: 'int-failure',
+        label: 'Error handling',
+        priority: 'P2',
+        mention: /\b(retry|errors?|fails?|failure|alerts?|logs?)\b/i,
+        question: 'What should happen when the other system is down or rejects data?',
+        why: 'Failure handling is often most of the real work in an integration.',
+      },
+    ],
+  },
+  {
+    id: 'portfolio',
+    label: 'Portfolio website',
+    detect: /\bportfolio\b/i,
+    topics: [
+      {
+        id: 'pages',
+        label: 'Pages',
+        priority: 'P1',
+        ask: false, // the core "Scope" question already asks for pages
+        mention: /\b(pages?|sections?)\b/i,
+        specific: PAGE_LIST,
+        accept: 'Every listed page exists and is reachable from the navigation on desktop and mobile.',
+      },
+      {
+        id: 'theme',
+        label: 'Look and theme',
+        priority: 'P3',
+        ask: false, // the core "Style" question already asks
+        mention: /\b(theme|colou?rs?|brand|logo|fonts?|minimal(?:ist)?)\b/i,
+        specific: /\b(?:dark|light)\s+(?:theme|mode|design|background)\b/i,
+        accept: 'Every page uses the agreed theme consistently on desktop and mobile.',
+      },
+      {
+        id: 'contact',
+        label: 'Contact options',
+        priority: 'P2',
+        mention: /\b(contact form|whatsapp(?: button| chat)?|call button|click[- ]to[- ]call|email link|phone number)\b/i,
+        question: 'How should visitors contact you: a form, a WhatsApp button, email, phone? Where should form messages go?',
+        why: 'A form needs a place to deliver messages and spam protection; a WhatsApp link does not.',
+        accept: 'Submitting the contact form delivers the message to the owner and shows a confirmation; the WhatsApp button opens a chat with the agreed number.',
+      },
+      {
+        id: 'projects-content',
+        label: 'Project case studies',
+        priority: 'P2',
+        mention: /\b(case stud(?:y|ies)|project (?:details|descriptions?|images|screenshots)|testimonials?)\b/i,
+        question: 'How many projects will be shown, and will you supply the descriptions and images for each?',
+        why: 'The number of projects and who writes the content is the main hidden cost of a portfolio.',
+      },
+    ],
+  },
+  {
+    id: 'landing',
+    label: 'Landing page',
+    detect: /\blanding page\b/i,
+    topics: [
+      {
+        id: 'cta',
+        label: 'Goal and call to action',
+        priority: 'P1',
+        mention: /\b(sign ?up|book(?:ing)?|buy|download|subscribe|call to action|cta|lead|enquir(?:y|ies)|contact form)\b/i,
+        question: 'What single action should a visitor take on the page (sign up, book a call, buy)?',
+        why: 'A landing page is built around one goal; without it the layout cannot be decided.',
+      },
+      {
+        id: 'sections',
+        label: 'Sections',
+        priority: 'P1',
+        ask: false, // the core "Scope" question already asks
+        mention: /\b(sections?|hero|testimonials?|pricing|faq|features)\b/i,
+        specific: new RegExp(`\\b${NUM}\\s+sections?\\b`, 'i'),
+        accept: 'The page contains the agreed sections in the agreed order.',
+      },
+      {
+        id: 'tracking',
+        label: 'Analytics and forms',
+        priority: 'P3',
+        mention: /\b(analytics|pixel|tracking|google tag|crm|mailchimp|newsletter)\b/i,
+        question: 'Do you need analytics, ad pixels or a connection to a CRM or email tool?',
+        why: 'Each tracking or CRM connection is a separate set-up and test.',
+      },
+    ],
+  },
+  {
+    id: 'website',
+    label: 'Business website',
+    detect: /\b(web ?site|web page|business site|company site)\b/i,
+    topics: [
+      {
+        id: 'pages',
+        label: 'Pages',
+        priority: 'P1',
+        ask: false,
+        mention: /\b(pages?|sections?)\b/i,
+        specific: PAGE_LIST,
+        accept: 'Every listed page exists and is reachable from the navigation on desktop and mobile.',
+      },
+      {
+        id: 'contact',
+        label: 'Contact options',
+        priority: 'P2',
+        mention: /\b(contact form|whatsapp(?: button| chat)?|call button|click[- ]to[- ]call|email link|phone number)\b/i,
+        question: 'How should visitors contact you: a form, a WhatsApp button, email, phone?',
+        why: 'A form needs a place to deliver messages and spam protection; a WhatsApp link does not.',
+        accept: 'Submitting the contact form delivers the message to the owner and shows a confirmation.',
+      },
+      {
+        id: 'features',
+        label: 'Special features',
+        priority: 'P2',
+        mention: /\b(blog|booking|appointments?|gallery|newsletter|login|payments?|multi-?language|search|chat)\b/i,
+        question: 'Besides ordinary pages, does the site need anything special, such as a blog, booking, payments or logins?',
+        why: 'Features like booking, payments and logins are where website budgets usually grow.',
+      },
+    ],
+  },
+];
+
+function distinctMatches(re, text, limit = 2) {
+  const flags = re.flags.includes('g') ? re.flags : `${re.flags}g`;
+  const found = [];
+  const seen = new Set();
+  for (const m of text.matchAll(new RegExp(re.source, flags))) {
+    const key = m[0].toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    found.push(m[0]);
+    if (found.length >= limit) break;
+  }
+  return found;
+}
+
+// The first matching type wins; order in PROJECT_TYPES goes from most to least specific.
+export function detectProjectType(text) {
+  for (const t of PROJECT_TYPES) {
+    const m = t.detect.exec(text);
+    if (m) return { id: t.id, label: t.label, quote: m[0] };
+  }
+  return null;
+}
+
+export function coverTopics(text, typeId) {
+  const type = PROJECT_TYPES.find((t) => t.id === typeId);
+  if (!type) return [];
+  return [...type.topics, ...COMMON_TOPICS].map((t) => {
+    const spec = t.specific ? distinctMatches(t.specific, text) : [];
+    const ment = t.mention ? distinctMatches(t.mention, text) : [];
+    let status = 'missing';
+    let quote = null;
+    if (spec.length) {
+      status = 'confirmed';
+      quote = spec.join(' … ');
+    } else if (ment.length) {
+      status = t.specific ? 'unclear' : 'confirmed';
+      quote = ment.join(' … ');
+    }
+    return {
+      id: t.id,
+      label: t.label,
+      priority: t.priority,
+      ask: t.ask !== false && Boolean(t.question),
+      status,
+      quote,
+      question: t.question ?? null,
+      why: t.why ?? null,
+      accept: t.accept ?? null,
+    };
+  });
+}
+
+const RANK = { P1: 0, P2: 1, P3: 2 };
+
+// Extra client questions from the type checklist: open topics only, ordered by priority, capped.
+export function topicQuestions(topics) {
+  return topics
+    .filter((t) => t.ask && t.status !== 'confirmed')
+    .map((t, order) => ({ t, order }))
+    .sort((a, b) => RANK[a.t.priority] - RANK[b.t.priority] || a.order - b.order)
+    .slice(0, MAX_TOPIC_QUESTIONS)
+    .map(({ t }) => ({
+      id: `topic-${t.id}`,
+      label: t.label,
+      priority: t.priority,
+      status: t.status,
+      text: t.status === 'unclear' && t.quote ? `You mentioned "${t.quote}". ${t.question}` : t.question,
+      why: t.why,
+    }));
+}

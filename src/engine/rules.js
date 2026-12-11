@@ -17,6 +17,7 @@ const MONEY_POST = '\\d+(?:,\\d+)*(?:\\.\\d+)?\\s?(?:rupees|rs|inr|usd|dollars|e
 const BUDGET_LEAD = '(?:budget\\s*(?:of|is|around|about|approx\\.?|:)?\\s*)?';
 
 const RULES = [
+  { decision: 'style', re: /\b(?:dark|light)\s+(?:theme|mode)\b/giu },
   { decision: 'budget', re: new RegExp(`${BUDGET_LEAD}(?:${MONEY_PRE}|${MONEY_POST})`, 'giu') },
   { decision: 'deadline', re: new RegExp(`${DATE_LEAD}${DATE_CORE}`, 'giu') },
   {

@@ -6,6 +6,10 @@ import DecisionTable from './components/DecisionTable.jsx';
 import BriefEditor from './components/BriefEditor.jsx';
 import QuestionList from './components/QuestionList.jsx';
 import Readings from './components/Readings.jsx';
+import ProjectChecklist from './components/ProjectChecklist.jsx';
+import RiskFactors from './components/RiskFactors.jsx';
+import { detectProjectType, coverTopics, topicQuestions } from './engine/projectTypes.js';
+import { completeness, riskFactors } from './engine/evidence.js';
 import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
@@ -35,6 +39,13 @@ export default function App() {
   const rows = useMemo(() => (loop ? currentRows(loop) : []), [loop]);
   const { counts, risk } = useMemo(() => (loop ? summarise(rows) : {}), [loop, rows]);
   const trail = useMemo(() => (loop ? auditTrail(loop) : []), [loop]);
+  // The project type comes from the original request; topics are checked against everything the client has said.
+  const allText = useMemo(() => [result?.text ?? '', ...(loop?.replies ?? []).map((r) => r.text)].join('\n'), [result, loop]);
+  const type = useMemo(() => (result ? detectProjectType(result.text) : null), [result]);
+  const topics = useMemo(() => (type ? coverTopics(allText, type.id) : []), [type, allText]);
+  const questions = useMemo(() => buildQuestions(rows, topicQuestions(topics)), [rows, topics]);
+  const factors = useMemo(() => riskFactors(rows), [rows]);
+  const readiness = useMemo(() => completeness(rows), [rows]);
 
   // After the first analysis, move focus to the results so keyboard and screen-reader users land on them.
   useEffect(() => {
@@ -110,8 +121,10 @@ export default function App() {
       )}
 
       {loop && <DecisionTable rows={rows} droppedCount={result?.droppedCount ?? 0} />}
+      {loop && <RiskFactors factors={factors} readiness={readiness} />}
+      {loop && <ProjectChecklist type={type} topics={topics} />}
       {loop && <Readings readings={buildReadings(rows)} />}
-      {loop && <QuestionList questions={buildQuestions(rows)} />}
+      {loop && <QuestionList questions={questions} />}
       {loop && <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} />}
       {loop && <BriefEditor brief={brief} onChange={setBrief} />}
       {loop && (
@@ -121,7 +134,7 @@ export default function App() {
             rows,
             risk,
             brief,
-            questions: buildQuestions(rows),
+            questions,
             trail,
             generatedAt: new Date().toISOString().slice(0, 10),
           })}

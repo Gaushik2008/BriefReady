@@ -4,9 +4,13 @@ const BADGE = {
   missing: { text: 'Missing', cls: 'bg-red-700 text-white' },
 };
 
+import { useState } from 'react';
+import { evidenceLabel, explainRow } from '../engine/evidence.js';
+
 // Shows each of the seven decisions with its status and the client's own words.
 // Output is rendered as plain text (React escapes it); quotes are never treated as HTML.
 export default function DecisionTable({ rows, droppedCount = 0 }) {
+  const [open, setOpen] = useState(null);
   return (
     <section className="panel" aria-labelledby="decisions-title">
       <h2 id="decisions-title" className="text-lg font-semibold text-ink">The seven decisions</h2>
@@ -22,24 +26,7 @@ export default function DecisionTable({ rows, droppedCount = 0 }) {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.id} className="border-b border-stone-200 align-top">
-                <th scope="row" className="py-2 pr-3 font-semibold text-ink">{r.label}</th>
-                <td className="py-2 pr-3">
-                  <span className={`inline-block rounded px-2 py-0.5 text-xs font-bold uppercase ${BADGE[r.status].cls}`}>
-                    {BADGE[r.status].text}
-                  </span>
-                </td>
-                <td className="py-2 text-ink">
-                  {r.quote ? (
-                    <>
-                      <q>{r.quote}</q>
-                      {r.match === 'approximate' && <span className="ml-2 text-xs text-stone-600">(approximate match)</span>}
-                    </>
-                  ) : (
-                    <em className="text-stone-600">{r.text}</em>
-                  )}
-                </td>
-              </tr>
+              <Row key={r.id} r={r} open={open === r.id} onToggle={() => setOpen(open === r.id ? null : r.id)} />
             ))}
           </tbody>
         </table>
@@ -50,5 +37,49 @@ export default function DecisionTable({ rows, droppedCount = 0 }) {
         </p>
       )}
     </section>
+  );
+}
+
+function Row({ r, open, onToggle }) {
+  const info = explainRow(r);
+  return (
+    <>
+      <tr className="border-b border-stone-200 align-top">
+        <th scope="row" className="py-2 pr-3 font-semibold text-ink">{r.label}</th>
+        <td className="py-2 pr-3">
+          <span className={`inline-block rounded px-2 py-0.5 text-xs font-bold uppercase ${BADGE[r.status].cls}`}>
+            {BADGE[r.status].text}
+          </span>
+          <span className="mt-1 block text-xs text-stone-600">{evidenceLabel(r)}</span>
+        </td>
+        <td className="py-2 text-ink">
+          {r.quote ? (
+            <>
+              <q>{r.quote}</q>
+              {r.match === 'approximate' && <span className="ml-2 text-xs text-stone-600">(approximate match)</span>}
+            </>
+          ) : (
+            <em className="text-stone-600">{r.text}</em>
+          )}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={`why-${r.id}`}
+            onClick={onToggle}
+            className="ml-3 text-xs text-orange-800 underline"
+          >
+            {open ? 'Hide evidence' : 'Why?'}
+          </button>
+        </td>
+      </tr>
+      {open && (
+        <tr id={`why-${r.id}`} className="border-b border-stone-200 bg-stone-50">
+          <td colSpan={3} className="px-3 py-3 text-sm text-ink">
+            <p><strong>{info.label}.</strong> {info.summary}</p>
+            {info.why && <p className="mt-1 text-stone-700">Why it matters: {info.why}</p>}
+          </td>
+        </tr>
+      )}
+    </>
   );
 }
