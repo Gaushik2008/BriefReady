@@ -1,17 +1,24 @@
-// Phase 3, steps 3 and 4: reply loop, audit trail and undo (README section 9).
+// Reply loop, audit trail, undo, contradictions and new-scope flags (README section 9).
 //
 // Rules:
-//  - A decision changes only if the reply gives a quote for it (the same validator already ran
-//    on the reply text when `replyRows` were built), and the status or quote actually differs.
+//  - A decision changes only if the reply gives a quote for it (the validator already ran on the
+//    reply text when `replyRows` were built), and the status or quote actually differs.
 //  - Decisions the reply does not mention keep their old status and quote.
-//  - Every change is recorded and can be undone (and redone) on its own.
-//  - Nothing here touches a server; the state lives in page memory.
+//  - A Confirmed value is never silently replaced. If the reply gives a different Confirmed value:
+//      * with a clear change marker ("actually", "instead", "changed"...) it is applied and recorded as a change;
+//      * otherwise it becomes a pending conflict the user must accept or keep.
+//    The original request, every reply and every earlier value stay available.
+//  - Features the reply introduces that nobody mentioned before are flagged as new scope.
+//  - Every change can be undone (and redone) on its own. Nothing here touches a server.
 import { computeRisk } from './risk.js';
+import { detectNewScope } from './scopeCreep.js';
 
 const WORD = { confirmed: 'Confirmed', unclear: 'Unclear', missing: 'Missing' };
+const CHANGE_MARKERS = /\b(actually|instead|rather|changed?|change of plan|revis(?:ed|ion)|updated?|no longer|correction|scratch that)\b/i;
+const norm = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-export function createLoop(rows) {
-  return { base: rows.map((r) => ({ ...r })), replies: [], changes: [] };
+export function createLoop(rows, original = '') {
+  return { base: rows.map((r) => ({ ...r })), original, replies: [], changes: [], conflicts: [] };
 }
 
 function applyChanges(base, changes, upToReply = Infinity) {
@@ -36,27 +43,60 @@ export function statusesOf(rows) {
 export function applyReply(loop, replyText, replyRows) {
   const n = loop.replies.length + 1;
   const now = currentRows(loop);
+  const authoritative = CHANGE_MARKERS.test(replyText);
   const changes = [];
+  const conflicts = [];
+
   for (const rr of replyRows) {
     if (rr.status === 'missing' || !rr.quote) continue;
     const before = now.find((r) => r.id === rr.id);
     if (!before) continue;
     if (before.status === rr.status && before.quote === rr.quote) continue;
+
+    const conflict = before.status === 'confirmed' && rr.status === 'confirmed' && before.quote && norm(before.quote) !== norm(rr.quote);
+    if (conflict && !authoritative) {
+      conflicts.push({ id: `r${n}-${rr.id}-conflict`, reply: n, decision: rr.id, label: before.label, previous: before.quote, incoming: rr.quote, resolved: null });
+      continue;
+    }
     changes.push({
       id: `r${n}-${rr.id}`,
       reply: n,
       decision: rr.id,
       label: before.label,
+      kind: conflict ? 'changed' : 'resolved',
       before: { ...before },
       after: { ...before, status: rr.status, quote: rr.quote, match: rr.match, source: 'reply' },
       undone: false,
     });
   }
+
+  const earlier = [loop.original ?? '', ...loop.replies.map((r) => r.text)];
   return {
     ...loop,
-    replies: [...loop.replies, { n, text: replyText }],
+    replies: [...loop.replies, { n, text: replyText, newScope: detectNewScope(replyText, earlier) }],
     changes: [...loop.changes, ...changes],
+    conflicts: [...(loop.conflicts ?? []), ...conflicts],
   };
+}
+
+// The user decides a pending conflict: 'accept' applies the new value, 'keep' leaves the original.
+export function resolveConflict(loop, conflictId, choice) {
+  const c = (loop.conflicts ?? []).find((x) => x.id === conflictId);
+  if (!c || c.resolved) return loop;
+  const conflicts = loop.conflicts.map((x) => (x.id === conflictId ? { ...x, resolved: choice } : x));
+  if (choice !== 'accept') return { ...loop, conflicts };
+  const before = currentRows(loop).find((r) => r.id === c.decision);
+  const change = {
+    id: `${c.id}-accepted`,
+    reply: c.reply,
+    decision: c.decision,
+    label: c.label,
+    kind: 'changed',
+    before: { ...before },
+    after: { ...before, status: 'confirmed', quote: c.incoming, source: 'reply' },
+    undone: false,
+  };
+  return { ...loop, conflicts, changes: [...loop.changes, change] };
 }
 
 export function toggleChange(loop, changeId) {
@@ -73,13 +113,30 @@ export function auditTrail(loop) {
         kind: 'change',
         changeId: c.id,
         undone: c.undone,
-        text: `Reply ${rep.n} · ${c.label}: ${WORD[c.before.status]} → ${WORD[c.after.status]}`,
-        quote: c.after.quote,
+        text:
+          c.kind === 'changed'
+            ? `Reply ${rep.n} · ${c.label} changed from "${c.before.quote}" to "${c.after.quote}"`
+            : `Reply ${rep.n} · ${c.label}: ${WORD[c.before.status]} → ${WORD[c.after.status]}`,
+        quote: c.kind === 'changed' ? null : c.after.quote,
       });
     }
+    for (const k of (loop.conflicts ?? []).filter((x) => x.reply === rep.n)) {
+      trail.push({
+        kind: 'conflict',
+        conflictId: k.id,
+        resolved: k.resolved,
+        text: `Reply ${rep.n} · Conflict on ${k.label}: "${k.previous}" earlier, "${k.incoming}" now`,
+      });
+    }
+    for (const s of rep.newScope ?? []) {
+      trail.push({ kind: 'scope', text: `Reply ${rep.n} · New scope: ${s.label}`, quote: s.quote, why: s.why });
+    }
     if (mine.length === 0) trail.push({ kind: 'note', text: `Reply ${rep.n} · No decision changed` });
+    const after = applyChanges(loop.base, loop.changes, rep.n);
+    const open = after.filter((r) => r.status !== 'confirmed').map((r) => r.label);
+    if (open.length) trail.push({ kind: 'note', text: `Reply ${rep.n} · Still open: ${open.join(', ')}` });
     const from = computeRisk(statusesOf(applyChanges(loop.base, loop.changes, rep.n - 1))).score;
-    const to = computeRisk(statusesOf(applyChanges(loop.base, loop.changes, rep.n))).score;
+    const to = computeRisk(statusesOf(after)).score;
     trail.push({ kind: 'risk', text: `Reply ${rep.n} · Risk score: ${from} → ${to}` });
   }
   return trail;

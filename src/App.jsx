@@ -17,7 +17,7 @@ import { analyse } from './engine/analyse.js';
 import { createBrief, mergeBrief } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
-import { applyReply, auditTrail, createLoop, currentRows, statusesOf, toggleChange } from './engine/replyLoop.js';
+import { applyReply, auditTrail, createLoop, currentRows, resolveConflict, statusesOf, toggleChange } from './engine/replyLoop.js';
 import { computeRisk } from './engine/risk.js';
 
 function summarise(rows) {
@@ -68,7 +68,7 @@ export default function App() {
     try {
       const r = await analyse(text);
       setResult(r);
-      setLoop(createLoop(r.rows));
+      setLoop(createLoop(r.rows, r.text));
       setBrief(createBrief(r.rows));
     } catch (e) {
       setResult(null);
@@ -125,7 +125,7 @@ export default function App() {
       {loop && <ProjectChecklist type={type} topics={topics} />}
       {loop && <Readings readings={buildReadings(rows)} />}
       {loop && <QuestionList questions={questions} />}
-      {loop && <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} />}
+      {loop && <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />}
       {loop && <BriefEditor brief={brief} onChange={setBrief} />}
       {loop && (
         <DownloadBrief
