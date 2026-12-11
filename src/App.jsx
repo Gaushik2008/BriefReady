@@ -18,6 +18,9 @@ import { createBrief, mergeBrief } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
 import { applyReply, auditTrail, createLoop, currentRows, resolveConflict, statusesOf, toggleChange } from './engine/replyLoop.js';
+import { buildScopeBoundaries } from './engine/scopeBoundaries.js';
+import { acceptanceCriteria } from './engine/acceptance.js';
+import ScopePanel from './components/ScopePanel.jsx';
 import { computeRisk } from './engine/risk.js';
 
 function summarise(rows) {
@@ -35,6 +38,7 @@ export default function App() {
   const [replyError, setReplyError] = useState(null);
   const resultsRef = useRef(null);
   const firstResult = useRef(false);
+  const inFlight = useRef(false);
 
   const rows = useMemo(() => (loop ? currentRows(loop) : []), [loop]);
   const { counts, risk } = useMemo(() => (loop ? summarise(rows) : {}), [loop, rows]);
@@ -45,6 +49,11 @@ export default function App() {
   const topics = useMemo(() => (type ? coverTopics(allText, type.id) : []), [type, allText]);
   const questions = useMemo(() => buildQuestions(rows, topicQuestions(topics)), [rows, topics]);
   const factors = useMemo(() => riskFactors(rows), [rows]);
+  const boundaries = useMemo(
+    () => (loop ? buildScopeBoundaries({ rows, texts: [result?.text ?? '', ...loop.replies.map((r) => r.text)], newScope: loop.replies.flatMap((r) => r.newScope ?? []) }) : null),
+    [loop, rows, result],
+  );
+  const criteria = useMemo(() => acceptanceCriteria(rows), [rows]);
   const readiness = useMemo(() => completeness(rows), [rows]);
 
   // After the first analysis, move focus to the results so keyboard and screen-reader users land on them.
@@ -62,6 +71,8 @@ export default function App() {
   }
 
   async function run(text) {
+    if (inFlight.current) return; // ignore a second click while a request is running
+    inFlight.current = true;
     setBusy(true);
     setError(null);
     setReplyError(null);
@@ -76,11 +87,14 @@ export default function App() {
       setBrief([]);
       setError(e.message || 'Something went wrong. Try again.');
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }
 
   async function reply(text) {
+    if (inFlight.current) return false;
+    inFlight.current = true;
     setBusy(true);
     setReplyError(null);
     try {
@@ -91,6 +105,7 @@ export default function App() {
       setReplyError(e.message || 'Could not read the reply. Try again.');
       return false;
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }
@@ -126,6 +141,7 @@ export default function App() {
       {loop && <Readings readings={buildReadings(rows)} />}
       {loop && <QuestionList questions={questions} />}
       {loop && <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />}
+      {loop && boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
       {loop && <BriefEditor brief={brief} onChange={setBrief} />}
       {loop && (
         <DownloadBrief
@@ -136,6 +152,8 @@ export default function App() {
             brief,
             questions,
             trail,
+            boundaries,
+            criteria,
             generatedAt: new Date().toISOString().slice(0, 10),
           })}
         />
