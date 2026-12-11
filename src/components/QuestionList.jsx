@@ -3,7 +3,7 @@ import { formatQuestions } from '../engine/questions.js';
 
 const PILL = {
   P1: 'bg-red-700 text-white',
-  P2: 'bg-orange-700 text-white',
+  P2: 'bg-accent text-white',
   P3: 'bg-slate-600 text-white',
 };
 
@@ -27,8 +27,8 @@ export default function QuestionList({ questions }) {
   }
 
   return (
-    <section className="rounded-lg border border-stone-300 bg-white p-5" aria-labelledby="questions-title">
-      <h2 id="questions-title" className="text-lg font-semibold text-slate-900">Questions to send the client</h2>
+    <section className="panel" aria-labelledby="questions-title">
+      <h2 id="questions-title" className="text-lg font-semibold text-ink">Questions to send the client</h2>
 
       {questions.length === 0 ? (
         <p className="mt-3 text-sm text-stone-600">Every decision is confirmed. No questions needed.</p>
@@ -37,7 +37,7 @@ export default function QuestionList({ questions }) {
           <ol className="mt-3 space-y-3">
             {questions.map((q) => (
               <li key={q.id} className="flex items-start justify-between gap-3">
-                <p className="text-slate-900">
+                <p className="text-ink">
                   <strong>{q.label}:</strong> {q.text}
                 </p>
                 {q.priority && (
@@ -47,7 +47,7 @@ export default function QuestionList({ questions }) {
             ))}
           </ol>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => copy({}, 'all questions')} className="rounded bg-orange-700 px-3 py-1.5 text-sm font-medium text-white">
+            <button type="button" onClick={() => copy({}, 'all questions')} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white">
               Copy all
             </button>
             <button
@@ -60,7 +60,7 @@ export default function QuestionList({ questions }) {
             </button>
             <span role="status" className="text-sm text-stone-600">{note}</span>
           </div>
-          <p className="mt-3 text-xs text-stone-500">
+          <p className="mt-3 text-xs text-stone-600">
             P1 changes price or timeline. P2 changes the content plan. P3 refines the design.
           </p>
         </>

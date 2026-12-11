@@ -3,8 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  body { @apply bg-paper text-ink antialiased; }
+  h1, h2 { @apply font-serif; }
   :focus-visible { outline: 3px solid #c2410c; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
+}
+
+@layer components {
+  .panel { @apply border-t border-stone-300 pt-6; }
 }

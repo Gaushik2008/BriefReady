@@ -3,8 +3,8 @@
 export default function Readings({ readings }) {
   if (readings.length === 0) return null;
   return (
-    <section className="rounded-lg border border-stone-300 bg-white p-5" aria-labelledby="readings-title">
-      <h2 id="readings-title" className="text-lg font-semibold text-slate-900">Two readings of the gaps</h2>
+    <section className="panel" aria-labelledby="readings-title">
+      <h2 id="readings-title" className="text-lg font-semibold text-ink">Two readings of the gaps</h2>
       <p className="mt-1 text-sm text-stone-600">
         Possible interpretations, not what the client said. This is why the gaps are risky to quote on.
       </p>
@@ -21,12 +21,12 @@ export default function Readings({ readings }) {
           <tbody>
             {readings.map((r) => (
               <tr key={r.id} className="border-b border-stone-200 align-top">
-                <th scope="row" className="py-2 pr-3 font-semibold text-slate-900">
+                <th scope="row" className="py-2 pr-3 font-semibold text-ink">
                   {r.label}
-                  {r.said && <span className="block text-xs font-normal text-stone-500">said: <q>{r.said}</q></span>}
+                  {r.said && <span className="block text-xs font-normal text-stone-600">said: <q>{r.said}</q></span>}
                 </th>
-                <td className="py-2 pr-3 text-slate-900">{r.builder}</td>
-                <td className="py-2 text-slate-900">{r.client}</td>
+                <td className="py-2 pr-3 text-ink">{r.builder}</td>
+                <td className="py-2 text-ink">{r.client}</td>
               </tr>
             ))}
           </tbody>
