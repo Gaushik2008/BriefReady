@@ -1,109 +1,71 @@
 import { supportsDecision } from './support.js';
 
-// Quote validator: a quote is kept only if it is found in the pasted text (deck slide 9).
-export const SIMILARITY_THRESHOLD = 0.9;
+const TOKEN = /[+\-−]?\p{Sc}\s*\p{N}+(?:[.,]\p{N}+)*[\p{L}\p{M}%]*|[+\-−]?\p{N}+(?:[.,/:\-]\p{N}+)*[\p{L}\p{M}%]*|[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*|[^\s]/gu;
+const GROUPED = /(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?![\d,])/g;
+const DECISION_TEXT = /[\p{L}\p{N}]/u;
 
-export function normalise(s) {
-  return String(s)
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[\u2018\u2019\u201B]/g, "'")
-    .replace(/[\u201C\u201D\u201F]/g, '"')
-    .replace(/(\d),(?=\d)/g, '$1') // 50,000 -> 50000
-    .replace(/[^\p{L}\p{N}\u20B9$\u20AC%]+/gu, ' ')
-    .trim();
+export function normalise(token) {
+  return token.normalize('NFKC').toLowerCase()
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(GROUPED, (number) => number.replaceAll(',', ''))
+    .replace(/\s+/g, '');
 }
 
-const SUFFIXES = ['ments', 'ment', 'ings', 'ing', 'ed', 's', 'ly'];
-
-export function stem(word) {
-  for (const suf of SUFFIXES) {
-    if (word.length - suf.length >= 3 && word.endsWith(suf)) return word.slice(0, -suf.length);
-  }
-  return word;
+function tokens(text) {
+  return Array.from(text.matchAll(TOKEN), (match) => ({
+    value: normalise(match[0]), start: match.index, end: match.index + match[0].length,
+  }));
 }
 
-function levenshtein(a, b) {
-  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    let diag = prev[0];
-    prev[0] = i;
-    for (let j = 1; j <= b.length; j++) {
-      const tmp = prev[j];
-      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
-      diag = tmp;
+function locate(source, fragment, from) {
+  const target = tokens(fragment);
+  if (!target.some(({ value }) => DECISION_TEXT.test(value))) return -1;
+  for (let index = from; index + target.length <= source.length; index++) {
+    if (target.every(({ value }, offset) => value === source[index + offset].value)) {
+      return index + target.length;
     }
   }
-  return prev[b.length];
+  return -1;
 }
 
-export function similarity(a, b) {
-  const len = Math.max(a.length, b.length);
-  return len === 0 ? 1 : 1 - levenshtein(a, b) / len;
-}
-
-// Find one fragment in the text tokens at or after `from`.
-// Returns { end, kind } (end = index after the last matched token) or null.
-function findFragment(textTokens, fragment, from) {
-  const q = normalise(fragment).split(' ').filter(Boolean);
-  if (q.length === 0) return null;
-  const qs = q.map(stem);
-  const ts = textTokens.map(stem);
-
-  for (let i = from; i + q.length <= textTokens.length; i++) {
-    if (q.every((w, k) => textTokens[i + k] === w)) return { end: i + q.length, kind: 'exact' };
-  }
-  for (let i = from; i + q.length <= ts.length; i++) {
-    if (qs.every((w, k) => ts[i + k] === w)) return { end: i + q.length, kind: 'exact' };
-  }
-  const target = q.join(' ');
-  // Numbers and dates never fuzzy-match: one changed digit is a different fact, not a typo.
-  if (/\d/.test(target)) return null;
-  let best = null;
-  for (const n of new Set([q.length, q.length + 1, q.length - 1])) {
-    if (n < 1) continue;
-    for (let i = from; i + n <= textTokens.length; i++) {
-      const sim = similarity(target, textTokens.slice(i, i + n).join(' '));
-      if (sim >= SIMILARITY_THRESHOLD && (!best || sim > best.sim)) best = { sim, end: i + n };
-    }
-  }
-  return best ? { end: best.end, kind: 'approximate' } : null;
-}
-
-// A quote may be up to two fragments joined by "..." (or an ellipsis); each must match, in order.
-export function validateQuote(quote, text) {
-  if (typeof quote !== 'string' || !quote.trim()) return { valid: false, match: null };
-  const fragments = quote.split(/\s*(?:\u2026|\.{3})\s*/).filter((f) => f.trim());
-  if (fragments.length === 0 || fragments.length > 2) return { valid: false, match: null };
-
-  const tokens = normalise(text).split(' ').filter(Boolean);
+function matchQuote(quote, text, source) {
+  const invalid = { valid: false, match: null };
+  if (typeof quote !== 'string' || quote.length > text.length + 32 || !quote.trim()) return invalid;
+  const exact = quote.trim().replace(/^["“](.+)["”]$/s, '$1');
+  const fragments = locate(source, exact, 0) < 0 ? exact.split(/\s*(?:…|\.{3})\s*/) : [exact];
+  if (fragments.length > 2) return invalid;
   let from = 0;
-  let match = 'exact';
-  for (const f of fragments) {
-    const found = findFragment(tokens, f, from);
-    if (!found) return { valid: false, match: null };
-    if (found.kind === 'approximate') match = 'approximate';
-    from = found.end;
+  let start;
+  for (const fragment of fragments) {
+    const found = locate(source, fragment, from);
+    if (found < 0) return invalid;
+    start ??= source[found - tokens(fragment).length].start;
+    from = found;
   }
-  return { valid: true, match };
+  const end = source[from - 1].end;
+  const original = text.slice(start, end);
+  return { valid: true, match: original === exact ? 'exact' : 'normalised', quote: original, start, end };
 }
 
-// Validate a list of proposed items (from rules and the LLM) against the pasted text.
-// Only Confirmed and Unclear items carry quotes; anything whose quote is not found is dropped and counted.
+export function validateQuote(quote, text) {
+  return matchQuote(quote, text, tokens(text));
+}
+
 export function validateItems(items, text) {
   const kept = [];
   const dropped = [];
+  const source = tokens(text);
   for (const item of items) {
-    const labelled = item.status === 'confirmed' || item.status === 'unclear';
-    const check = labelled ? validateQuote(item.quote, text) : { valid: false, match: null };
-    if (!check.valid) {
+    const labelled = item?.status === 'confirmed' || item?.status === 'unclear';
+    const evidence = labelled ? matchQuote(item.quote, text, source) : null;
+    if (!evidence?.valid) {
       dropped.push({ ...item, reason: 'quote not found in the request' });
       continue;
     }
-    // The quote exists; it must also support the decision it is attached to (AI items only).
-    const support = item.source === 'llm' ? supportsDecision(item.decision, item.quote) : { ok: true };
+    const support = item.source === 'llm' ? supportsDecision(item.decision, evidence.quote) : { ok: true };
     if (!support.ok) dropped.push({ ...item, reason: support.reason });
-    else kept.push({ ...item, match: check.match });
+    else kept.push({ ...item, ...evidence });
   }
   return { kept, dropped, droppedCount: dropped.length };
 }
