@@ -36,6 +36,12 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@media (max-width: 639px) {
+  .decision-table { table-layout: fixed; }
+  .decision-table col:first-child { width: 31%; }
+  .decision-table col:nth-child(2) { width: 5.875rem; }
+}
+
 @media print {
   body * { visibility: hidden; }
   #client-brief, #client-brief * { visibility: visible; }

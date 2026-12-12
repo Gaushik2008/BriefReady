@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 // The client-facing brief as a printable page. "Save as PDF" uses the browser's print dialog, which handles
 // every currency symbol and font correctly and adds no library. Only this block is printed.
 const Q = ({ children }) => <q>{children}</q>;
@@ -55,5 +57,3 @@ export default function ClientBrief({ doc, onMarkdown }) {
     </section>
   );
 }
-import { useState } from 'react';
-

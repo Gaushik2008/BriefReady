@@ -15,8 +15,9 @@ export default function DecisionTable({ rows, droppedCount = 0 }) {
     <section className="panel" aria-labelledby="decisions-title">
       <h2 id="decisions-title" className="text-lg font-semibold text-ink">The seven decisions</h2>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full text-left text-sm">
+        <table className="decision-table w-full text-left text-sm">
           <caption className="sr-only">Each decision, its status and the client's words</caption>
+          <colgroup><col /><col /><col /></colgroup>
           <thead>
             <tr className="border-b border-slate-200 text-slate-600">
               <th scope="col" className="py-2 pr-3 font-medium">Decision</th>
@@ -46,11 +47,11 @@ function Row({ r, open, onToggle }) {
     <>
       <tr className="border-b border-slate-100 align-top">
         <th id={`decision-${r.id}`} scope="row" className="py-3 pr-2 font-semibold text-ink sm:pr-3">{r.label}</th>
-        <td className="py-3 pr-3">
-          <span className={`inline-block rounded px-1.5 py-0.5 text-xs font-bold ${BADGE[r.status].cls}`}>
+        <td className="py-3 pr-2 sm:pr-3">
+          <span className={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-bold ${BADGE[r.status].cls}`}>
             {BADGE[r.status].text}
           </span>
-          <span className="mt-1 block text-xs text-slate-600">{evidenceLabel(r)}</span>
+          <span className="mt-1 hidden text-xs text-slate-600 sm:block">{evidenceLabel(r)}</span>
         </td>
         <td className="py-3 text-ink">
           {r.quote ? (
