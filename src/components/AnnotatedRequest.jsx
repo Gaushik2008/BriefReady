@@ -8,9 +8,9 @@ const WORD = { confirmed: 'stated', unclear: 'vague' };
 
 // The client's own sentence, with what they stated underlined and what is vague marked,
 // and the decisions they never mentioned shown as blanks. Nothing is filled in.
-export default function AnnotatedRequest({ text, rows }) {
+export default function AnnotatedRequest({ text, rows, showBlanks = true }) {
   const segments = annotateRequest(text, rows);
-  const blanks = rows.filter((r) => r.status === 'missing');
+  const blanks = showBlanks ? rows.filter((r) => r.status === 'missing') : [];
 
   return (
     <section className="panel" aria-labelledby="said-title">
@@ -31,7 +31,7 @@ export default function AnnotatedRequest({ text, rows }) {
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-stone-600">
         <span><span className="underline decoration-ok decoration-2 underline-offset-4">Underlined</span> stated</span>
         <span><span className="bg-amber-100 underline decoration-wavy decoration-accent decoration-2 underline-offset-4">Wavy</span> vague</span>
-        <span><span className="border-b border-dashed border-stone-500 px-3" aria-hidden="true" /> not said</span>
+        {showBlanks && <span><span className="border-b border-dashed border-stone-500 px-3" aria-hidden="true" /> not said</span>}
       </p>
 
       {blanks.length > 0 && (

@@ -57,7 +57,7 @@ export default function App() {
   const resultsRef = useRef(null);
   const firstResult = useRef(false);
   const inFlight = useRef(false);
-  const [tab, setTab] = useState('understand');
+  const [tab, setTab] = useState('overview');
   const [editing, setEditing] = useState(false);
 
   const rows = useMemo(() => (loop ? currentRows(loop) : []), [loop]);
@@ -110,7 +110,7 @@ export default function App() {
       setResult(r);
       setLoop(createLoop(r.rows, r.text));
       setBrief(createBrief(r.rows));
-      setTab('understand');
+      setTab('overview');
       setEditing(false);
     } catch (e) {
       setResult(null);
@@ -142,9 +142,11 @@ export default function App() {
   }
 
   const tabs = [
-    { id: 'understand', label: 'Understand' },
-    { id: 'ask', label: 'Ask the client', badge: loop ? questions.length + pendingConflicts.length : null },
+    { id: 'overview', label: 'Overview' },
+    { id: 'questions', label: 'Questions', badge: loop ? questions.length + pendingConflicts.length : null },
     { id: 'brief', label: 'Brief', badge: loop ? `${readiness.percent}%` : null },
+    { id: 'scope', label: 'Scope' },
+    { id: 'details', label: 'Details' },
   ];
   const go = (id) => {
     setTab(id);
@@ -216,7 +218,8 @@ export default function App() {
               <SummaryStrip risk={risk} counts={counts} readiness={readiness} />
               <Tabs tabs={tabs} active={tab} onChange={setTab} label="Workflow" />
 
-              <div role="tabpanel" id="panel-understand" aria-labelledby="tab-understand" hidden={tab !== 'understand'} className="space-y-8 pt-8">
+              {/* Essentials: read it, ask about it, send the brief. */}
+              <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" hidden={tab !== 'overview'} className="space-y-8 pt-8">
                 {conflicts.length > 0 && (
                   <section role="alert" className="rounded border border-red-300 bg-red-50 p-4 text-sm text-red-900" aria-labelledby="conflict-title">
                     <h2 id="conflict-title" className="font-semibold">The request contradicts itself</h2>
@@ -229,28 +232,19 @@ export default function App() {
                     </ul>
                   </section>
                 )}
-                <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
-                  <AnnotatedRequest text={result?.text ?? ''} rows={rows} />
-                  <RiskMeter counts={counts} risk={risk} />
-                </div>
+                <AnnotatedRequest text={result?.text ?? ''} rows={rows} showBlanks={false} />
                 <DecisionTable rows={rows} droppedCount={result?.droppedCount ?? 0} />
-                <RiskFactors factors={factors} />
-                <Readings readings={buildReadings(rows)} />
-                <NextButton to="ask">Next: ask the client</NextButton>
+                <NextButton to="questions">Next: questions for the client</NextButton>
               </div>
 
-              <div role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" hidden={tab !== 'ask'} className="space-y-8 pt-8">
+              <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" hidden={tab !== 'questions'} className="space-y-8 pt-8">
                 <QuestionList questions={questions} />
                 <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />
-                <ProjectChecklist type={type} topics={topics} />
-                <NextButton to="brief">Next: build the brief</NextButton>
+                <NextButton to="brief">Next: the brief</NextButton>
               </div>
 
               <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden={tab !== 'brief'} className="space-y-8 pt-8">
-                <ReadinessPanel readiness={readiness} />
                 {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => downloadText('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
-                {boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
-                <BriefEditor brief={brief} onChange={setBrief} />
                 <DownloadBrief
                   data={buildExport({
                     request: result?.text ?? '',
@@ -264,6 +258,22 @@ export default function App() {
                     generatedAt: new Date().toISOString().slice(0, 10),
                   })}
                 />
+              </div>
+
+              {/* Everything else, one click away. */}
+              <div role="tabpanel" id="panel-scope" aria-labelledby="tab-scope" hidden={tab !== 'scope'} className="space-y-8 pt-8">
+                {boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
+                <BriefEditor brief={brief} onChange={setBrief} />
+              </div>
+
+              <div role="tabpanel" id="panel-details" aria-labelledby="tab-details" hidden={tab !== 'details'} className="space-y-8 pt-8">
+                <div className="grid gap-8 lg:grid-cols-[2fr_3fr]">
+                  <RiskMeter counts={counts} risk={risk} />
+                  <ReadinessPanel readiness={readiness} />
+                </div>
+                <RiskFactors factors={factors} />
+                <Readings readings={buildReadings(rows)} />
+                <ProjectChecklist type={type} topics={topics} />
               </div>
             </>
           )}

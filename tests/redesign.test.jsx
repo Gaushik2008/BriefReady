@@ -48,3 +48,17 @@ describe('App landing state', () => {
     expect(out).not.toContain('aria-label="Summary"');
   });
 });
+
+import AnnotatedRequest from '../src/components/AnnotatedRequest.jsx';
+import { labelRequest } from '../src/engine/labeller.js';
+
+describe('AnnotatedRequest without the blanks list', () => {
+  const text = 'Build a modern website quickly.';
+  const { rows } = labelRequest(text, [{ decision: 'style', status: 'unclear', quote: 'modern', source: 'llm' }]);
+  it('keeps the marked-up sentence but drops the duplicate list of gaps', () => {
+    const slim = renderToStaticMarkup(<AnnotatedRequest text={text} rows={rows} showBlanks={false} />);
+    expect(slim).toContain('modern');
+    expect(slim).not.toContain('not stated');
+    expect(renderToStaticMarkup(<AnnotatedRequest text={text} rows={rows} />)).toContain('not stated');
+  });
+});
