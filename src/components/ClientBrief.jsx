@@ -3,6 +3,15 @@
 const Q = ({ children }) => <q>{children}</q>;
 
 export default function ClientBrief({ doc, onMarkdown }) {
+  const [error, setError] = useState(null);
+  function saveMarkdown() {
+    setError(null);
+    try {
+      onMarkdown();
+    } catch {
+      setError('Could not start the download. Try again or save as PDF.');
+    }
+  }
   const List = ({ items, empty, render }) => (items.length ? <ul className="list-disc pl-5">{items.map(render)}</ul> : <p className="italic text-slate-600">{empty}</p>);
   return (
     <section className="panel" aria-labelledby="client-brief-title">
@@ -11,15 +20,16 @@ export default function ClientBrief({ doc, onMarkdown }) {
           <h2 id="client-brief-title" className="text-lg font-semibold text-ink">Client-ready brief</h2>
           <p className="mt-1 text-sm text-slate-600">The version you can send. Every line quotes the client or says "To be confirmed".</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => window.print()} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white">Save as PDF</button>
-          <button type="button" onClick={onMarkdown} className="rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-ink">Download Markdown</button>
+          <button type="button" onClick={saveMarkdown} className="rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-ink">Download client Markdown</button>
         </div>
       </div>
+      {error && <p role="alert" className="no-print mt-3 text-sm text-red-800">{error}</p>}
 
       <article id="client-brief" className="mt-4 space-y-4 rounded border border-slate-200 bg-white p-6 text-ink">
         <header>
-          <h1 className="font-serif text-3xl font-bold">{doc.title}</h1>
+          <p className="font-serif text-3xl font-bold">{doc.title}</p>
           <p className="text-sm text-slate-600">{doc.generatedAt && `Date: ${doc.generatedAt}`}{doc.preparedBy && ` · Prepared by: ${doc.preparedBy}`}</p>
         </header>
         <div><h3 className="font-bold">1. Project overview</h3><blockquote className="whitespace-pre-line border-l-4 border-slate-200 pl-3 font-serif">{doc.overview.request}</blockquote><p><strong>Project type:</strong> {doc.overview.type}</p></div>
@@ -45,3 +55,5 @@ export default function ClientBrief({ doc, onMarkdown }) {
     </section>
   );
 }
+import { useState } from 'react';
+

@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { MAX_INPUT_CHARS } from '../engine/analyse.js';
 
 // Paste the client's reply, see what changed, undo any single change.
 // Everything is shown as plain text. Nothing is stored on a server.
-export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => {}, busy, error }) {
+export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => {}, busy, error, notice }) {
   const [text, setText] = useState('');
   const empty = text.trim().length === 0;
+  const over = text.length > MAX_INPUT_CHARS;
 
   async function submit() {
     const ok = await onReply(text);
@@ -23,12 +25,16 @@ export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => 
         id="reply"
         rows={4}
         value={text}
+        readOnly={busy}
+        aria-describedby="reply-count"
+        aria-invalid={over || undefined}
         onChange={(e) => setText(e.target.value)}
         className="mt-1 w-full rounded border border-slate-200 p-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent"
       />
+      <p id="reply-count" className={over ? 'text-sm text-red-800' : 'text-sm text-slate-600'}>{over ? 'Over the limit: ' : ''}{text.length} / {MAX_INPUT_CHARS}</p>
       <button
         type="button"
-        disabled={busy || empty}
+        disabled={busy || empty || over}
         onClick={submit}
         className="mt-2 rounded bg-accent px-4 py-2 font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
       >
@@ -36,6 +42,7 @@ export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => 
       </button>
 
       {error && <p role="alert" className="mt-3 rounded border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
+      {notice && <p role="status" className="mt-3 text-sm text-slate-700">{notice}</p>}
 
       {trail.length > 0 && (
         <div className="mt-4">
@@ -56,21 +63,21 @@ export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => 
                 )}
                 {(t.kind === 'future' || t.kind === 'excluded') && <span className="text-slate-600">(<q>{t.quote}</q>)</span>}
                 {t.kind === 'change' && (
-                  <button type="button" aria-label={`${t.undone ? 'Redo' : 'Undo'}: ${t.text}`} onClick={() => onToggle(t.changeId)} className="text-xs text-accent underline">
+                  <button type="button" disabled={busy} aria-label={`${t.undone ? 'Redo' : 'Undo'}: ${t.text}`} onClick={() => onToggle(t.changeId)} className="text-sm text-accent underline">
                     {t.undone ? 'Redo' : 'Undo'}
                   </button>
                 )}
                 {t.kind === 'conflict' && !t.resolved && (
                   <>
-                    <button type="button" aria-label={`Use the new value: ${t.text}`} onClick={() => onResolve(t.conflictId, 'accept')} className="text-xs text-accent underline">
+                    <button type="button" disabled={busy} aria-label={`Use the new value: ${t.text}`} onClick={() => onResolve(t.conflictId, 'accept')} className="text-sm text-accent underline">
                       Use new value
                     </button>
-                    <button type="button" aria-label={`Keep the original value: ${t.text}`} onClick={() => onResolve(t.conflictId, 'keep')} className="text-xs text-accent underline">
+                    <button type="button" disabled={busy} aria-label={`Keep the original value: ${t.text}`} onClick={() => onResolve(t.conflictId, 'keep')} className="text-sm text-accent underline">
                       Keep original
                     </button>
                   </>
                 )}
-                {t.kind === 'conflict' && t.resolved && <span className="text-xs text-slate-600">({t.resolved === 'accept' ? 'new value used' : 'original kept'})</span>}
+                {t.kind === 'conflict' && t.resolved && <span className="text-xs text-slate-600">({{ accept: 'new value used', keep: 'original kept', superseded: 'superseded by a later change' }[t.resolved]})</span>}
               </li>
             ))}
           </ul>

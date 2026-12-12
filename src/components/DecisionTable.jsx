@@ -45,9 +45,9 @@ function Row({ r, open, onToggle }) {
   return (
     <>
       <tr className="border-b border-slate-100 align-top">
-        <th scope="row" className="py-3 pr-3 font-semibold text-ink">{r.label}</th>
+        <th id={`decision-${r.id}`} scope="row" className="py-3 pr-2 font-semibold text-ink sm:pr-3">{r.label}</th>
         <td className="py-3 pr-3">
-          <span className={`inline-block rounded px-2 py-0.5 text-xs font-bold uppercase ${BADGE[r.status].cls}`}>
+          <span className={`inline-block rounded px-1.5 py-0.5 text-xs font-bold ${BADGE[r.status].cls}`}>
             {BADGE[r.status].text}
           </span>
           <span className="mt-1 block text-xs text-slate-600">{evidenceLabel(r)}</span>
@@ -64,22 +64,21 @@ function Row({ r, open, onToggle }) {
           <button
             type="button"
             aria-expanded={open}
+            aria-describedby={`decision-${r.id}`}
             aria-controls={`why-${r.id}`}
             onClick={onToggle}
-            className="ml-3 text-xs text-accent underline"
+            className="block text-sm text-accent underline"
           >
             {open ? 'Hide evidence' : 'Why?'}
           </button>
         </td>
       </tr>
-      {open && (
-        <tr id={`why-${r.id}`} className="border-b border-slate-100 bg-slate-50">
+        <tr id={`why-${r.id}`} hidden={!open} className="border-b border-slate-100 bg-slate-50">
           <td colSpan={3} className="px-3 py-3 text-sm text-ink">
             <p><strong>{info.label}.</strong> {info.summary}</p>
             {info.why && <p className="mt-1 text-slate-700">Why it matters: {info.why}</p>}
           </td>
         </tr>
-      )}
     </>
   );
 }

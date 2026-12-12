@@ -44,6 +44,13 @@ describe('brief (confirmed only)', () => {
     const brief = createBrief(rows);
     expect(removeManualItem(brief, 'type')).toHaveLength(brief.length);
   });
+  it('keeps manual item IDs unique after deleting an earlier line', () => {
+    let brief = addManualItem([], 'Hosting', 'Managed hosting');
+    const removed = brief[0].id;
+    brief = addManualItem(brief, 'Support', 'One week');
+    brief = addManualItem(removeManualItem(brief, removed), 'Content', 'Client provides copy');
+    expect(new Set(brief.map(({ id }) => id)).size).toBe(2);
+  });
 });
 
 describe('BriefEditor', () => {

@@ -29,17 +29,7 @@ import { acceptanceCriteria } from './engine/acceptance.js';
 import ScopePanel from './components/ScopePanel.jsx';
 import { conflictQuestions, internalConflicts } from './engine/conflicts.js';
 import { computeRisk } from './engine/risk.js';
-
-function downloadText(name, content) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
-  const el = document.createElement('a');
-  el.href = url;
-  el.download = name;
-  document.body.appendChild(el);
-  el.click();
-  el.remove();
-  URL.revokeObjectURL(url);
-}
+import { download } from './download.js';
 
 function summarise(rows) {
   const counts = { confirmed: 0, unclear: 0, missing: 0 };
@@ -54,8 +44,9 @@ export default function App() {
   const [loop, setLoop] = useState(null);
   const [brief, setBrief] = useState([]);
   const [replyError, setReplyError] = useState(null);
+  const [replyNotice, setReplyNotice] = useState(null);
   const resultsRef = useRef(null);
-  const firstResult = useRef(false);
+  const inputRef = useRef(null);
   const inFlight = useRef(false);
   const [tab, setTab] = useState('overview');
   const [editing, setEditing] = useState(false);
@@ -67,7 +58,11 @@ export default function App() {
   const allText = useMemo(() => [result?.text ?? '', ...(loop?.replies ?? []).map((r) => r.text)].join('\n'), [result, loop]);
   const type = useMemo(() => (result ? detectProjectType(result.text) : null), [result]);
   const topics = useMemo(() => (type ? coverTopics(allText, type.id) : []), [type, allText]);
-  const conflicts = useMemo(() => (result ? internalConflicts(result.text) : []), [result]);
+  const conflicts = useMemo(
+    () => (result ? internalConflicts(result.text).filter(({ decision }) => !rows.some((row) =>
+      row.id === decision && row.status === 'confirmed' && row.source === 'reply')) : []),
+    [result, rows],
+  );
   const questions = useMemo(() => buildQuestions(rows, [...conflictQuestions(conflicts), ...topicQuestions(topics)]), [rows, topics, conflicts]);
   const factors = useMemo(() => riskFactors(rows), [rows]);
   const boundaries = useMemo(
@@ -87,12 +82,18 @@ export default function App() {
 
   // After the first analysis, move focus to the results so keyboard and screen-reader users land on them.
   useEffect(() => {
-    if (loop && !firstResult.current) {
-      firstResult.current = true;
-      resultsRef.current?.focus();
+    if (result) resultsRef.current?.focus();
+  }, [result]);
+
+  useEffect(() => {
+    if (!result) return;
+    function warn(event) {
+      event.preventDefault();
+      event.returnValue = '';
     }
-    if (!loop) firstResult.current = false;
-  }, [loop]);
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [result]);
 
   function changeLoop(next) {
     setLoop(next);
@@ -100,7 +101,8 @@ export default function App() {
   }
 
   async function run(text) {
-    if (inFlight.current) return; // ignore a second click while a request is running
+    if (inFlight.current) return;
+    if (result && !window.confirm('Replace this analysis and its draft, replies and audit history?')) return;
     inFlight.current = true;
     setBusy(true);
     setError(null);
@@ -110,12 +112,10 @@ export default function App() {
       setResult(r);
       setLoop(createLoop(r.rows, r.text));
       setBrief(createBrief(r.rows));
+      setReplyNotice(null);
       setTab('overview');
       setEditing(false);
     } catch (e) {
-      setResult(null);
-      setLoop(null);
-      setBrief([]);
       setError(e.message || 'Something went wrong. Try again.');
     } finally {
       inFlight.current = false;
@@ -128,9 +128,11 @@ export default function App() {
     inFlight.current = true;
     setBusy(true);
     setReplyError(null);
+    setReplyNotice(null);
     try {
-      const r = await analyse(text); // same rules + validator, run against the reply text
-      changeLoop(applyReply(loop, text.trim(), r.rows));
+      const r = await analyse(text);
+      changeLoop(applyReply(loop, r.text, r.rows));
+      setReplyNotice(r.notice ?? 'Reply reviewed. See the audit trail for changes.');
       return true;
     } catch (e) {
       setReplyError(e.message || 'Could not read the reply. Try again.');
@@ -139,6 +141,18 @@ export default function App() {
       inFlight.current = false;
       setBusy(false);
     }
+  }
+
+  function reset() {
+    if (inFlight.current || !window.confirm('Start over and clear this draft, replies and audit history?')) return;
+    setResult(null);
+    setLoop(null);
+    setBrief([]);
+    setEditing(false);
+    setError(null);
+    setReplyError(null);
+    setReplyNotice(null);
+    requestAnimationFrame(() => inputRef.current?.focus());
   }
 
   const tabs = [
@@ -150,7 +164,7 @@ export default function App() {
   ];
   const go = (id) => {
     setTab(id);
-    document.getElementById('results')?.scrollIntoView({ block: 'start' });
+    document.getElementById('tab-' + id)?.focus();
   };
   const NextButton = ({ to, children }) => (
     <div className="no-print flex justify-end border-t border-slate-200 pt-6">
@@ -160,46 +174,46 @@ export default function App() {
 
   return (
     <>
-      <a href="#results" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">
-        Skip to results
+      <a href={loop ? '#results' : '#request'} className="skip-link">
+        {loop ? 'Skip to results' : 'Skip to client request'}
       </a>
-      <main className="mx-auto max-w-5xl px-5 pb-16 pt-8 sm:px-8">
-        <header className="no-print">
-          <h1 className={`font-serif font-bold tracking-tight text-ink ${loop ? 'text-3xl' : 'text-5xl'}`}>BriefReady</h1>
-          {!loop && (
-            <>
-              <p className="mt-2 font-serif text-2xl text-accent">Most tools fill in the blanks. BriefReady refuses to.</p>
-              <p className="mt-4 max-w-2xl text-lg text-ink">
-                Paste a vague client request. See what they actually said, in their own words, what is vague, and what they never mentioned.
-              </p>
-            </>
-          )}
+      <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-8">
+        <header className="masthead no-print">
+          <p className="brand"><span aria-hidden="true">B</span>BriefReady</p>
+          {loop && <button type="button" className="subtle-button" disabled={busy} onClick={reset}>New analysis</button>}
         </header>
 
         {loop && (
-          <div className="no-print mt-4 flex items-center gap-3 border-b border-slate-200 pb-3 text-sm">
+          <div className="no-print mt-5 flex items-center gap-3 border-b border-slate-200 pb-3 text-sm">
+            <h1 className="sr-only">Project brief workspace</h1>
             <span className="shrink-0 font-semibold text-ink">Request</span>
             <span className="min-w-0 flex-1 truncate font-serif text-base text-slate-600">{result?.text}</span>
-            <button type="button" aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="shrink-0 rounded border border-slate-400 bg-white px-3 py-1.5 text-ink hover:border-accent">
+            <button type="button" disabled={busy} aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="subtle-button shrink-0">
               {editing ? 'Close' : 'Edit request'}
             </button>
           </div>
         )}
 
-        <div id="request-box" hidden={Boolean(loop) && !editing} className="no-print mt-6">
-          <RequestInput onSubmit={run} busy={busy} />
+        <div id="request-box" hidden={Boolean(loop) && !editing} className={loop ? 'no-print mt-6' : 'no-print intake-layout'}>
+          {!loop && (
+            <div className="intake-copy">
+              <h1>Know what’s agreed before you quote.</h1>
+              <p>Turn a client request into a brief you can check against their words, with the questions you still need to ask.</p>
+              <p className="intake-principle">No quote, no guess.</p>
+            </div>
+          )}
+          <RequestInput key={result ? 'existing' : 'initial'} initialText={result?.text} inputRef={inputRef} onSubmit={run} busy={busy} />
         </div>
 
         {!loop && (
-          <ol className="no-print mt-10 grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-3">
+          <ol className="no-print step-list">
             {[
               ['Paste', 'A line or two from an email, WhatsApp message or call notes.'],
               ['Read', 'What was stated, what is vague and what was never said, each tied to the client\'s own words.'],
               ['Ask', 'Send the questions, paste the reply, and watch the brief firm up. Changes and conflicts are flagged, never silent.'],
             ].map(([t, d], i) => (
               <li key={t}>
-                <span className="font-serif text-4xl font-bold text-accent" aria-hidden="true">{i + 1}</span>
-                <h2 className="mt-1 font-serif text-xl font-bold text-ink">{t}</h2>
+                <h2 className="text-lg font-bold text-ink"><span aria-hidden="true">{i + 1}. </span>{t}</h2>
                 <p className="mt-1 text-sm text-slate-600">{d}</p>
               </li>
             ))}
@@ -239,12 +253,12 @@ export default function App() {
 
               <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" hidden={tab !== 'questions'} className="space-y-8 pt-8">
                 <QuestionList questions={questions} />
-                <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />
+                <ReplyLoop error={replyError} notice={replyNotice} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />
                 <NextButton to="brief">Next: the brief</NextButton>
               </div>
 
               <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden={tab !== 'brief'} className="space-y-8 pt-8">
-                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => downloadText('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
+                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => download('briefready-client-brief.md', 'text/markdown', toClientMarkdown(clientDoc))} />}
                 <DownloadBrief
                   data={buildExport({
                     request: result?.text ?? '',

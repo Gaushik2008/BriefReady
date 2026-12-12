@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { MAX_INPUT_CHARS } from '../engine/analyse.js';
 import { EXAMPLES } from '../examples.js';
 
-export default function RequestInput({ onSubmit, busy }) {
-  const [text, setText] = useState('');
+export default function RequestInput({ initialText = '', inputRef, onSubmit, busy }) {
+  const [text, setText] = useState(initialText);
   const over = text.length > MAX_INPUT_CHARS;
   const empty = text.trim().length === 0;
 
@@ -12,31 +12,38 @@ export default function RequestInput({ onSubmit, busy }) {
       <h2 id="paste-title" className="text-lg font-semibold text-ink">Paste the client's request</h2>
       <p className="mt-1 text-sm text-slate-600">Email, WhatsApp, form or call notes. A line or two is enough.</p>
 
-      <p role="note" className="mt-3 rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-sm text-yellow-900">
-        Do not paste passwords, keys or personal data. Nothing is stored, but the text is sent to an AI service to read it.
-      </p>
-
       <label htmlFor="request" className="mt-4 block text-sm font-medium text-ink">Client request</label>
       <textarea
         id="request"
+        ref={inputRef}
         value={text}
+        readOnly={busy}
         onChange={(e) => setText(e.target.value)}
         rows={5}
         placeholder={'e.g. "Build a modern website quickly."'}
-        className="mt-1 w-full rounded border border-slate-400 bg-white p-3 font-serif text-xl leading-relaxed text-ink focus:outline-none focus:ring-2 focus:ring-accent"
-        aria-describedby="count"
+        className="mt-1 w-full rounded-lg border border-slate-400 bg-white p-3 text-base leading-relaxed text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+        aria-describedby="count privacy"
+        aria-invalid={over || undefined}
       />
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
         <span className="text-slate-600">Or try one:</span>
         {EXAMPLES.map((ex) => (
-          <button key={ex.label} type="button" onClick={() => setText(ex.text)} className="rounded border border-slate-400 bg-white px-2.5 py-1 text-ink hover:border-accent">
+          <button key={ex.label} type="button" disabled={busy} onClick={() => {
+            if (!text.trim() || EXAMPLES.some((example) => example.text === text) || window.confirm('Replace the text with this example?')) {
+              setText(ex.text);
+              inputRef.current?.focus();
+            }
+          }} className="subtle-button">
             {ex.label}
           </button>
         ))}
       </div>
-      <div className="mt-3 flex items-center justify-between">
+      <p id="privacy" className="mt-4 text-sm text-slate-600">
+        AI analysis sends this text to our extraction provider. BriefReady keeps your draft in this tab. Remove passwords and private details before submitting.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span id="count" className={`text-sm ${over ? 'font-semibold text-red-700' : 'text-slate-600'}`}>
-          {text.length} / {MAX_INPUT_CHARS}
+          {over ? 'Over the limit: ' : ''}{text.length} / {MAX_INPUT_CHARS}
         </span>
         <button
           type="button"
@@ -44,7 +51,7 @@ export default function RequestInput({ onSubmit, busy }) {
           onClick={() => onSubmit(text)}
           className="rounded bg-accent px-4 py-2 font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {busy ? 'Reading the request...' : 'Check this request'}
+          {busy ? 'Reading request…' : 'Analyze request'}
         </button>
       </div>
     </section>

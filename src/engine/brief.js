@@ -29,7 +29,9 @@ export function addManualItem(brief, label, text) {
   const l = String(label ?? '').trim();
   const t = String(text ?? '').trim();
   if (!l || !t) return brief;
-  const n = brief.filter((it) => it.manual).length + 1;
+  const ids = new Set(brief.map((item) => item.id));
+  let n = 1;
+  while (ids.has('manual-' + n)) n++;
   return [...brief, { id: `manual-${n}`, label: l, text: t, original: t, done: false, manual: true, edited: false }];
 }
 

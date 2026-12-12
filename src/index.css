@@ -3,16 +3,37 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-paper text-ink antialiased; }
+  body { @apply bg-paper text-ink antialiased; overflow-wrap: anywhere; }
   h1, h2 { @apply font-serif; }
-  :focus-visible { outline: 3px solid #c2410c; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #204bab; outline-offset: 3px; }
+  textarea::placeholder { color: #586579; }
+  button { min-height: 44px; transition: background-color 150ms ease, border-color 150ms ease; }
+  button:disabled { cursor: not-allowed; }
+  button.bg-accent:not(:disabled):hover { background: #173b92; }
+  ::selection { background: #dce7ff; color: #111c36; }
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
 
 @layer components {
-  .panel { @apply rounded-xl border border-slate-200 bg-white p-6 shadow-sm; }
+  .panel { @apply min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6; }
+  .masthead { @apply flex items-center justify-between gap-3 border-b border-slate-300 pb-4; }
+  .brand { @apply flex items-center gap-2 text-lg font-bold tracking-tight; }
+  .brand span { @apply grid size-8 place-items-center rounded-md bg-accent font-serif text-lg text-white; }
+  .subtle-button { @apply rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-ink hover:border-accent disabled:opacity-50; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-3; }
+  .intake-layout { @apply grid items-start gap-7 py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] md:gap-10 md:py-16; }
+  .intake-copy { @apply pt-1 md:pt-7; animation: intro 320ms ease-out both; }
+  .intake-copy h1 { font-size: clamp(2.35rem, 4.5vw, 4rem); line-height: 1.04; letter-spacing: -.038em; font-weight: 700; text-wrap: balance; }
+  .intake-copy p { @apply mt-4 max-w-md text-base leading-relaxed text-slate-700 sm:text-lg; }
+  .intake-copy .intake-principle { @apply mt-5 border-t border-slate-300 pt-4 text-sm font-semibold text-accent; }
+  .step-list { @apply grid gap-5 border-t border-slate-300 pt-5 sm:grid-cols-3 sm:gap-8; }
+}
+
+@keyframes intro {
+  from { opacity: .65; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media print {
