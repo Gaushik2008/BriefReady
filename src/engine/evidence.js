@@ -50,7 +50,9 @@ export function explainRow(row) {
   if (row.status === 'unclear') {
     return {
       label: evidenceLabel(row),
-      summary: `The client touched on this (“${row.quote}”) but not precisely enough to build or price.`,
+      summary: row.downgraded
+        ? `The client wrote “${row.quote}”. ${row.downgraded}`
+        : `The client touched on this (“${row.quote}”) but not precisely enough to build or price.`,
       why,
     };
   }
