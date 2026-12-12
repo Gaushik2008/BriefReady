@@ -19,8 +19,7 @@ import ClientBrief from './components/ClientBrief.jsx';
 import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
-import { analyse } from './engine/analyse.js';
-import { analyseProgressive } from './engine/progressive.js';
+import { analyse, analyseFast } from './engine/analyse.js';
 import { createBrief, mergeBrief } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
@@ -59,7 +58,7 @@ export default function App() {
   const firstResult = useRef(false);
   const inFlight = useRef(false);
   const runToken = useRef(0);
-  const [refining, setRefining] = useState(false);
+  const [ai, setAi] = useState('idle'); // idle | running | done | failed
   const [tab, setTab] = useState('overview');
   const [editing, setEditing] = useState(false);
 
@@ -102,44 +101,49 @@ export default function App() {
     setBrief((old) => mergeBrief(old, currentRows(next)));
   }
 
-  async function run(text) {
-    if (inFlight.current) return; // ignore a second click while a request is running
-    inFlight.current = true;
-    const token = ++runToken.current;
-    setBusy(true);
+  // The default read is instant and stays in the browser: exact numbers, dates and keywords. No network.
+  function run(text) {
     setError(null);
     setReplyError(null);
     try {
-      const { fast, full, error: aiError } = await analyseProgressive(text, {
-        isCurrent: () => token === runToken.current,
-        onFast: (f) => {
-          // The quick read appears immediately; the AI refinement replaces it when it arrives.
-          setResult(f);
-          setLoop(createLoop(f.rows, f.text));
-          setBrief(createBrief(f.rows));
-          setTab('overview');
-          setEditing(false);
-          setRefining(true);
-        },
-      });
-      if (full) {
-        setResult(full);
-        setLoop(createLoop(full.rows, full.text));
-        setBrief((old) => mergeBrief(old, full.rows));
-      } else if (aiError) {
-        // Keep the quick read on screen and say what went wrong; do not throw the work away.
-        setError(aiError.fatal ? aiError.message || 'The request was rejected.' : null);
-        if (!aiError.fatal) setResult({ ...fast, notice: fast.notice ?? 'AI extraction is unavailable right now. Showing the exact numbers and dates found by rules only, plus vague words flagged by keyword checks.' });
-      }
+      const f = analyseFast(text);
+      runToken.current += 1;
+      setResult(f);
+      setLoop(createLoop(f.rows, f.text));
+      setBrief(createBrief(f.rows));
+      setTab('overview');
+      setEditing(false);
+      setAi('idle');
     } catch (e) {
-      // Input was empty or too long: nothing to show yet.
       setResult(null);
       setLoop(null);
       setBrief([]);
       setError(e.message || 'Something went wrong. Try again.');
+    }
+  }
+
+  // Optional: send the text to the AI for a deeper read. Only offered before any client reply is added,
+  // because it replaces the quick read.
+  async function refine() {
+    if (inFlight.current || !loop || loop.replies.length > 0 || !result) return;
+    inFlight.current = true;
+    const token = runToken.current;
+    setBusy(true);
+    setAi('running');
+    setError(null);
+    try {
+      const full = await analyse(result.text);
+      if (token === runToken.current) {
+        setResult(full);
+        setLoop(createLoop(full.rows, full.text));
+        setBrief((old) => mergeBrief(old, full.rows));
+        setAi('done');
+      }
+    } catch (e) {
+      setError(e.message || 'The AI read failed. The quick read is still shown.');
+      setAi('failed');
     } finally {
       inFlight.current = false;
-      setRefining(false);
       setBusy(false);
     }
   }
@@ -150,7 +154,7 @@ export default function App() {
     setBusy(true);
     setReplyError(null);
     try {
-      const r = await analyse(text); // same rules + validator, run against the reply text
+      const r = analyseFast(text); // same rules, keywords and validator, run against the reply text; instant
       changeLoop(applyReply(loop, text.trim(), r.rows));
       return true;
     } catch (e) {
@@ -230,7 +234,16 @@ export default function App() {
         <div className="mt-4 space-y-3">
           {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
           {result?.notice && <p role="status" className="rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-yellow-900">{result.notice}</p>}
-          {refining && loop && <p role="status" className="text-sm text-slate-600">Quick read from exact numbers and keywords. Refining with AI...</p>}
+          {loop && (
+            <p className="no-print flex flex-wrap items-center gap-3 text-sm text-slate-600" role="status">
+              {ai === 'running' ? 'Refining with AI...' : ai === 'done' ? 'Refined with AI.' : 'Instant read in your browser: exact numbers, dates and keywords. Nothing was sent anywhere.'}
+              {ai !== 'running' && ai !== 'done' && loop.replies.length === 0 && (
+                <button type="button" onClick={refine} disabled={busy} className="rounded border border-accent px-3 py-1 font-medium text-accent disabled:opacity-50">
+                  Refine with AI
+                </button>
+              )}
+            </p>
+          )}
         </div>
 
         <div id="results" ref={resultsRef} tabIndex={-1} className="outline-none">

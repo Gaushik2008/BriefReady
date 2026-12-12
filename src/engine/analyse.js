@@ -2,6 +2,7 @@
 // If the AI step fails, the deterministic rules still run and the user is told.
 import { labelRequest } from './labeller.js';
 import { vagueItems } from './vague.js';
+import { keywordExtract } from './keywords.js';
 import { detectProjectType } from './projectTypes.js';
 
 export const MAX_INPUT_CHARS = 4000;
@@ -19,7 +20,7 @@ function cleanInput(text) {
 // Vague words as Unclear, plus a type only when the client wrote a specific phrase such as "online store" or "portfolio".
 // Generic "website" and "AI" are left to the AI. Never confirms anything else and never infers.
 function keywordItems(clean) {
-  const items = vagueItems(clean);
+  const items = [...vagueItems(clean), ...keywordExtract(clean)];
   const t = detectProjectType(clean);
   if (t && t.id !== 'ai' && t.id !== 'website') items.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
   return items;

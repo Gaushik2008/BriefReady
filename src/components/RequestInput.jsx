@@ -13,7 +13,7 @@ export default function RequestInput({ onSubmit, busy }) {
       <p className="mt-1 text-sm text-slate-600">Email, WhatsApp, form or call notes. A line or two is enough.</p>
 
       <p role="note" className="mt-3 rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-sm text-yellow-900">
-        Do not paste passwords, keys or personal data. Nothing is stored, but the text is sent to an AI service to read it.
+        Do not paste passwords, keys or personal data. Nothing is stored. The text stays in your browser unless you choose Refine with AI, which sends it to an AI service.
       </p>
 
       <label htmlFor="request" className="mt-4 block text-sm font-medium text-ink">Client request</label>

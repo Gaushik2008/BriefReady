@@ -471,18 +471,18 @@ Planned research that feeds these targets:
 
 ## Performance
 
-Measured on a laptop with Node, not guessed:
+The default read is instant and never leaves the browser. Measured on a laptop with Node:
 
 | Work | Time |
 |---|---|
-| Rules + validator on a 4000-character request with 12 invalid quotes | about 11 ms |
+| Instant read of a one-line request | under 2 ms |
+| Instant read of a 4000-character request | about 10 ms |
 | Rendering every results panel (server render, all components) | about 5 ms in total |
 | Production bundle | about 77 kB gzipped |
 
-So the page itself is not what makes it feel slow. The wait is the AI call. What the app does about it:
-
-- **Quick read first.** The exact numbers, dates and vague words are shown immediately (no network). The AI result replaces it when it arrives, and the page says "Refining with AI...". Replies are blocked until then, so refining never overwrites anything you did.
-- **Repeat requests are instant.** An AI answer for a text already checked in this tab is cached in memory.
-- **Fails fast.** The function stops waiting on the model after `LLM_TIMEOUT_MS` (default 20000) and the page keeps the quick read with a notice.
-- **Faster model settings** (optional, in the environment, no code change): `LLM_MAX_TOKENS` (default 2000) and `LLM_EXTRA_BODY`, a JSON object merged into the model request, for example `{"chat_template_kwargs":{"enable_thinking":false}}` to turn off reasoning on models that support it. That parameter is model-specific and not verified for every model: run `npm run live-check` after setting it. The biggest single lever is the model itself: a smaller, non-reasoning model answers in a fraction of the time.
-- The bounded edit-distance in the validator is property-tested against the plain version (3000 random pairs, zero disagreements).
+- **Instant by default.** "Check this request" runs the rules, the keyword patterns and the quote validator in the browser. No network, so nothing is sent anywhere. Client replies use the same instant path.
+- **Refine with AI is optional.** After a quick read, "Refine with AI" sends the text to the model for a deeper read (a few seconds, depending on the model). It is offered only before any client reply is added, because it replaces the quick read. If the AI fails, the quick read stays on screen.
+- **What the instant read can miss.** It recognises exact numbers and dates, vague words, named features, page lists, a dark theme or brand guide, "customers should be able to ...", and similar plain statements. Unusual phrasing needs the AI step. It never confirms anything it cannot quote.
+- **Repeat AI reads are instant.** An AI answer for a text already refined in this tab is cached in memory.
+- **The AI call fails fast.** The function stops waiting on the model after `LLM_TIMEOUT_MS` (default 20000). Optional environment settings: `LLM_MAX_TOKENS` (default 2000) and `LLM_EXTRA_BODY`, a JSON object merged into the model request, for example `{"chat_template_kwargs":{"enable_thinking":false}}` to turn off reasoning on models that support it (model-specific; check with `npm run live-check`). The biggest lever is the model: a smaller, non-reasoning model answers in a fraction of the time.
+- The bounded edit distance in the validator is property-tested against the plain version (3000 random pairs, zero disagreements).
