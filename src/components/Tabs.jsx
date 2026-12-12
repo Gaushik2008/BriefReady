@@ -12,7 +12,7 @@ export default function Tabs({ tabs, active, onChange, label }) {
     refs.current[tabs[next].id]?.focus();
   }
   return (
-    <div role="tablist" aria-label={label} className="no-print flex gap-1 overflow-x-auto border-b border-stone-300">
+    <div role="tablist" aria-label={label} className="no-print flex gap-1 overflow-x-auto border-b border-slate-200">
       {tabs.map((t, i) => {
         const on = t.id === active;
         return (
@@ -27,11 +27,11 @@ export default function Tabs({ tabs, active, onChange, label }) {
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(t.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`-mb-px shrink-0 border-b-2 px-4 py-3 text-base font-semibold ${on ? 'border-accent text-ink' : 'border-transparent text-stone-600 hover:text-ink'}`}
+            className={`-mb-px shrink-0 border-b-2 px-4 py-3 text-base font-semibold ${on ? 'border-accent text-ink' : 'border-transparent text-slate-600 hover:text-ink'}`}
           >
             {t.label}
             {t.badge != null && t.badge !== '' && (
-              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-bold ${on ? 'bg-accent text-white' : 'bg-stone-200 text-ink'}`}>{t.badge}</span>
+              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-bold ${on ? 'bg-accent text-white' : 'bg-slate-200 text-ink'}`}>{t.badge}</span>
             )}
           </button>
         );

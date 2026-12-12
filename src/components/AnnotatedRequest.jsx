@@ -2,7 +2,7 @@ import { annotateRequest } from '../engine/annotate.js';
 
 const MARK = {
   confirmed: 'bg-transparent text-inherit underline decoration-ok decoration-2 underline-offset-4',
-  unclear: 'bg-amber-100 text-inherit underline decoration-wavy decoration-accent decoration-2 underline-offset-4',
+  unclear: 'bg-orange-100 text-inherit underline decoration-wavy decoration-warn decoration-2 underline-offset-4',
 };
 const WORD = { confirmed: 'stated', unclear: 'vague' };
 
@@ -28,10 +28,10 @@ export default function AnnotatedRequest({ text, rows, showBlanks = true }) {
         )}
       </blockquote>
 
-      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-stone-600">
+      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
         <span><span className="underline decoration-ok decoration-2 underline-offset-4">Underlined</span> stated</span>
-        <span><span className="bg-amber-100 underline decoration-wavy decoration-accent decoration-2 underline-offset-4">Wavy</span> vague</span>
-        {showBlanks && <span><span className="border-b border-dashed border-stone-500 px-3" aria-hidden="true" /> not said</span>}
+        <span><span className="bg-orange-100 underline decoration-wavy decoration-warn decoration-2 underline-offset-4">Wavy</span> vague</span>
+        {showBlanks && <span><span className="border-b border-dashed border-slate-500 px-3" aria-hidden="true" /> not said</span>}
       </p>
 
       {blanks.length > 0 && (
@@ -39,8 +39,8 @@ export default function AnnotatedRequest({ text, rows, showBlanks = true }) {
           {blanks.map((r) => (
             <li key={r.id} className="flex items-baseline gap-3 text-ink">
               <span className="w-44 shrink-0 text-sm font-semibold">{r.label}</span>
-              <span className="min-w-8 flex-1 border-b border-dashed border-stone-400" aria-hidden="true" />
-              <span className="text-sm italic text-stone-600">not stated</span>
+              <span className="min-w-8 flex-1 border-b border-dashed border-slate-400" aria-hidden="true" />
+              <span className="text-sm italic text-slate-600">not stated</span>
             </li>
           ))}
         </ul>

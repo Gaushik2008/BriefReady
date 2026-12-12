@@ -1,33 +1,55 @@
+import { useState } from 'react';
 import { METHODOLOGY } from '../engine/evidence.js';
 
-const LEVEL_CLS = { High: 'bg-red-700 text-white', Medium: 'bg-accent text-white', Low: 'bg-stone-600 text-white' };
+const LEVEL = {
+  High: { cls: 'bg-bad/10 text-bad ring-bad/30', dot: 'bg-bad' },
+  Medium: { cls: 'bg-warn/10 text-warn ring-warn/30', dot: 'bg-warn' },
+  Low: { cls: 'bg-slate-100 text-slate-700 ring-slate-300', dot: 'bg-slate-500' },
+};
+const SHOWN = 3;
 
-// Why the score is what it is: readiness, each open factor with its reason and the way to reduce it, and the method.
+// What is pulling the score up, biggest first. The next step leads; the reason is one click away.
 export default function RiskFactors({ factors }) {
+  const [all, setAll] = useState(false);
+  const list = all ? factors : factors.slice(0, SHOWN);
+  const hidden = factors.length - list.length;
+
   return (
     <section className="panel" aria-labelledby="factors-title">
-      <h2 id="factors-title" className="text-lg font-semibold text-ink">Why this score</h2>
+      <h2 id="factors-title" className="text-xl font-semibold text-ink">Why this score</h2>
+      <p className="mt-1 text-slate-600">What is still open, biggest first.</p>
 
       {factors.length === 0 ? (
-        <p className="mt-3 text-sm text-stone-600">No open risk factors: every decision is confirmed.</p>
+        <p className="mt-4 text-slate-600">No open risk factors: every decision is confirmed.</p>
       ) : (
-        <ol className="mt-4 space-y-3">
-          {factors.map((f) => (
-            <li key={f.id} className="text-sm">
-              <p className="text-ink">
-                <span className={`mr-2 rounded px-2 py-0.5 text-xs font-bold ${LEVEL_CLS[f.level]}`}>{f.level}</span>
-                <strong>{f.label}</strong> ({f.status})
-              </p>
-              <p className="mt-0.5 text-stone-700">{f.reason}</p>
-              <p className="mt-0.5 text-ink">To reduce it: {f.reduce}</p>
+        <ol className="mt-4 divide-y divide-slate-100">
+          {list.map((f) => (
+            <li key={f.id} className="flex gap-4 py-4">
+              <span className={`mt-0.5 h-fit shrink-0 rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${LEVEL[f.level].cls}`}>{f.level}</span>
+              <div className="min-w-0">
+                <p className="font-semibold text-ink">
+                  {f.label} <span className="font-normal text-slate-500">· {f.status}</span>
+                </p>
+                <p className="mt-1 text-ink">{f.reduce}</p>
+                <details className="mt-2">
+                  <summary className="cursor-pointer text-sm font-medium text-accent">Why it matters</summary>
+                  <p className="mt-1 text-sm text-slate-600">{f.reason}</p>
+                </details>
+              </div>
             </li>
           ))}
         </ol>
       )}
 
-      <details className="mt-4 text-sm">
+      {factors.length > SHOWN && (
+        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="mt-2 text-sm font-medium text-accent underline">
+          {all ? 'Show fewer' : `Show ${hidden} more`}
+        </button>
+      )}
+
+      <details className="mt-5 border-t border-slate-100 pt-4 text-sm">
         <summary className="cursor-pointer font-medium text-ink">How the score is calculated</summary>
-        <p className="mt-2 text-stone-700">{METHODOLOGY}</p>
+        <p className="mt-2 text-slate-600">{METHODOLOGY}</p>
       </details>
     </section>
   );

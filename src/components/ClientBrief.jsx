@@ -3,26 +3,26 @@
 const Q = ({ children }) => <q>{children}</q>;
 
 export default function ClientBrief({ doc, onMarkdown }) {
-  const List = ({ items, empty, render }) => (items.length ? <ul className="list-disc pl-5">{items.map(render)}</ul> : <p className="italic text-stone-600">{empty}</p>);
+  const List = ({ items, empty, render }) => (items.length ? <ul className="list-disc pl-5">{items.map(render)}</ul> : <p className="italic text-slate-600">{empty}</p>);
   return (
     <section className="panel" aria-labelledby="client-brief-title">
       <div className="no-print flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 id="client-brief-title" className="text-lg font-semibold text-ink">Client-ready brief</h2>
-          <p className="mt-1 text-sm text-stone-600">The version you can send. Every line quotes the client or says "To be confirmed".</p>
+          <p className="mt-1 text-sm text-slate-600">The version you can send. Every line quotes the client or says "To be confirmed".</p>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => window.print()} className="rounded bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">Save as PDF</button>
-          <button type="button" onClick={onMarkdown} className="rounded border border-slate-900 px-3 py-1.5 text-sm font-medium text-ink">Download Markdown</button>
+          <button type="button" onClick={() => window.print()} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white">Save as PDF</button>
+          <button type="button" onClick={onMarkdown} className="rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-ink">Download Markdown</button>
         </div>
       </div>
 
-      <article id="client-brief" className="mt-4 space-y-4 rounded border border-stone-300 bg-white p-6 text-ink">
+      <article id="client-brief" className="mt-4 space-y-4 rounded border border-slate-200 bg-white p-6 text-ink">
         <header>
           <h1 className="font-serif text-3xl font-bold">{doc.title}</h1>
-          <p className="text-sm text-stone-600">{doc.generatedAt && `Date: ${doc.generatedAt}`}{doc.preparedBy && ` · Prepared by: ${doc.preparedBy}`}</p>
+          <p className="text-sm text-slate-600">{doc.generatedAt && `Date: ${doc.generatedAt}`}{doc.preparedBy && ` · Prepared by: ${doc.preparedBy}`}</p>
         </header>
-        <div><h3 className="font-bold">1. Project overview</h3><blockquote className="whitespace-pre-line border-l-4 border-stone-300 pl-3 font-serif">{doc.overview.request}</blockquote><p><strong>Project type:</strong> {doc.overview.type}</p></div>
+        <div><h3 className="font-bold">1. Project overview</h3><blockquote className="whitespace-pre-line border-l-4 border-slate-200 pl-3 font-serif">{doc.overview.request}</blockquote><p><strong>Project type:</strong> {doc.overview.type}</p></div>
         <div><h3 className="font-bold">2. Confirmed requirements</h3><List items={doc.confirmed} empty="Nothing confirmed yet." render={(c) => <li key={c.label}><strong>{c.label}:</strong> <Q>{c.quote}</Q></li>} /></div>
         <div><h3 className="font-bold">3. Unclear requirements</h3><List items={doc.unclear} empty="None." render={(u) => <li key={u.label}><strong>{u.label}:</strong> {u.quote ? <>the client said <Q>{u.quote}</Q>, which needs a precise answer</> : 'To be confirmed'}</li>} /></div>
         <div><h3 className="font-bold">4. Missing information</h3><List items={doc.missing} empty="None." render={(m) => <li key={m}>{m}: not stated</li>} /></div>
@@ -40,7 +40,7 @@ export default function ClientBrief({ doc, onMarkdown }) {
           <p className="mt-4">Signature: ________________________</p>
           <p className="mt-4">Date: _____________________________</p>
         </div>
-        <footer className="border-t border-stone-300 pt-2 text-xs text-stone-600">{doc.disclaimer}</footer>
+        <footer className="border-t border-slate-200 pt-2 text-xs text-slate-600">{doc.disclaimer}</footer>
       </article>
     </section>
   );

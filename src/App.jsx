@@ -153,7 +153,7 @@ export default function App() {
     document.getElementById('results')?.scrollIntoView({ block: 'start' });
   };
   const NextButton = ({ to, children }) => (
-    <div className="no-print flex justify-end border-t border-stone-300 pt-6">
+    <div className="no-print flex justify-end border-t border-slate-200 pt-6">
       <button type="button" onClick={() => go(to)} className="rounded bg-accent px-5 py-2.5 font-medium text-white">{children}</button>
     </div>
   );
@@ -177,10 +177,10 @@ export default function App() {
         </header>
 
         {loop && (
-          <div className="no-print mt-4 flex items-center gap-3 border-b border-stone-300 pb-3 text-sm">
+          <div className="no-print mt-4 flex items-center gap-3 border-b border-slate-200 pb-3 text-sm">
             <span className="shrink-0 font-semibold text-ink">Request</span>
-            <span className="min-w-0 flex-1 truncate font-serif text-base text-stone-600">{result?.text}</span>
-            <button type="button" aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="shrink-0 rounded border border-stone-400 bg-white px-3 py-1.5 text-ink hover:border-accent">
+            <span className="min-w-0 flex-1 truncate font-serif text-base text-slate-600">{result?.text}</span>
+            <button type="button" aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="shrink-0 rounded border border-slate-400 bg-white px-3 py-1.5 text-ink hover:border-accent">
               {editing ? 'Close' : 'Edit request'}
             </button>
           </div>
@@ -191,7 +191,7 @@ export default function App() {
         </div>
 
         {!loop && (
-          <ol className="no-print mt-10 grid gap-6 border-t border-stone-300 pt-6 sm:grid-cols-3">
+          <ol className="no-print mt-10 grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-3">
             {[
               ['Paste', 'A line or two from an email, WhatsApp message or call notes.'],
               ['Read', 'What was stated, what is vague and what was never said, each tied to the client\'s own words.'],
@@ -200,7 +200,7 @@ export default function App() {
               <li key={t}>
                 <span className="font-serif text-4xl font-bold text-accent" aria-hidden="true">{i + 1}</span>
                 <h2 className="mt-1 font-serif text-xl font-bold text-ink">{t}</h2>
-                <p className="mt-1 text-sm text-stone-600">{d}</p>
+                <p className="mt-1 text-sm text-slate-600">{d}</p>
               </li>
             ))}
           </ol>
@@ -208,8 +208,8 @@ export default function App() {
 
         <div className="mt-4 space-y-3">
           {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
-          {result?.notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-amber-900">{result.notice}</p>}
-          {busy && !loop && <p role="status" className="text-sm text-stone-600">Reading the request...</p>}
+          {result?.notice && <p role="status" className="rounded border border-orange-300 bg-orange-50 px-3 py-2 text-orange-900">{result.notice}</p>}
+          {busy && !loop && <p role="status" className="text-sm text-slate-600">Reading the request...</p>}
         </div>
 
         <div id="results" ref={resultsRef} tabIndex={-1} className="outline-none">

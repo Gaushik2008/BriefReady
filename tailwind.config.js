@@ -2,7 +2,7 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      colors: { paper: '#FAF8F4', ink: '#1F2937', accent: '#B45309', ok: '#15803D', bad: '#B91C1C' },
+      colors: { paper: '#F8FAFC', ink: '#0F172A', accent: '#2563EB', ok: '#15803D', warn: '#C2410C', bad: '#B91C1C' },
       fontFamily: { serif: ['Georgia', '"Iowan Old Style"', 'Charter', 'serif'] },
     },
   },

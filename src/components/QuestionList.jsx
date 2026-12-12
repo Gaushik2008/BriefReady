@@ -3,7 +3,7 @@ import { formatQuestions } from '../engine/questions.js';
 
 const PILL = {
   P1: 'bg-red-700 text-white',
-  P2: 'bg-accent text-white',
+  P2: 'bg-warn text-white',
   P3: 'bg-slate-600 text-white',
 };
 
@@ -31,17 +31,17 @@ export default function QuestionList({ questions }) {
       <h2 id="questions-title" className="text-lg font-semibold text-ink">Questions to send the client</h2>
 
       {questions.length === 0 ? (
-        <p className="mt-3 text-sm text-stone-600">Every decision is confirmed. No questions needed.</p>
+        <p className="mt-3 text-sm text-slate-600">Every decision is confirmed. No questions needed.</p>
       ) : (
         <>
-          <ol className="mt-3 space-y-3">
+          <ol className="mt-4 divide-y divide-slate-100">
             {questions.map((q) => (
-              <li key={q.id} className="flex items-start justify-between gap-3">
+              <li key={q.id} className="flex items-start justify-between gap-4 py-4">
                 <div>
                   <p className="text-ink">
                     <strong>{q.label}:</strong> {q.text}
                   </p>
-                  {q.why && <p className="mt-0.5 text-xs text-stone-600">Why it matters: {q.why}</p>}
+                  {q.why && <p className="mt-0.5 text-sm text-slate-600">Why it matters: {q.why}</p>}
                 </div>
                 {q.priority && (
                   <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-bold ${PILL[q.priority]}`}>{q.priority}</span>
@@ -57,13 +57,13 @@ export default function QuestionList({ questions }) {
               type="button"
               disabled={!hasP1}
               onClick={() => copy({ onlyP1: true }, 'the P1 questions')}
-              className="rounded border border-orange-700 px-3 py-1.5 text-sm font-medium text-orange-800 disabled:opacity-50"
+              className="rounded border border-accent px-3 py-1.5 text-sm font-medium text-accent disabled:opacity-50"
             >
               Copy P1 only
             </button>
-            <span role="status" className="text-sm text-stone-600">{note}</span>
+            <span role="status" className="text-sm text-slate-600">{note}</span>
           </div>
-          <p className="mt-3 text-xs text-stone-600">
+          <p className="mt-3 text-xs text-slate-600">
             P1 changes price or timeline. P2 changes the content plan. P3 refines the design.
           </p>
         </>
