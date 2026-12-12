@@ -43,7 +43,7 @@ export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => 
           <ul className="mt-2 space-y-1 text-sm">
             {trail.map((t, i) => (
               <li key={`${t.text}-${i}`} className={`flex flex-wrap items-center gap-2 ${t.kind === 'risk' ? 'font-semibold text-ink' : 'text-ink'}`}>
-                {t.kind === 'scope' && <span className="rounded bg-orange-100 px-1.5 py-0.5 text-xs font-bold text-orange-900">Scope grows</span>}
+                {t.kind === 'scope' && <span className="rounded bg-yellow-100 px-1.5 py-0.5 text-xs font-bold text-yellow-900">Scope grows</span>}
                 {t.kind === 'future' && <span className="rounded bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-800">Later</span>}
                 {t.kind === 'excluded' && <span className="rounded bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-800">Excluded</span>}
                 {t.kind === 'conflict' && <span className="rounded bg-red-100 px-1.5 py-0.5 text-xs font-bold text-red-900">Conflict</span>}

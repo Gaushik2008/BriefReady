@@ -2,7 +2,7 @@ import { annotateRequest } from '../engine/annotate.js';
 
 const MARK = {
   confirmed: 'bg-transparent text-inherit underline decoration-ok decoration-2 underline-offset-4',
-  unclear: 'bg-orange-100 text-inherit underline decoration-wavy decoration-warn decoration-2 underline-offset-4',
+  unclear: 'bg-yellow-200 text-inherit underline decoration-wavy decoration-yellow-700 decoration-2 underline-offset-4',
 };
 const WORD = { confirmed: 'stated', unclear: 'vague' };
 
@@ -30,7 +30,7 @@ export default function AnnotatedRequest({ text, rows, showBlanks = true }) {
 
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
         <span><span className="underline decoration-ok decoration-2 underline-offset-4">Underlined</span> stated</span>
-        <span><span className="bg-orange-100 underline decoration-wavy decoration-warn decoration-2 underline-offset-4">Wavy</span> vague</span>
+        <span><span className="bg-yellow-200 underline decoration-wavy decoration-yellow-700 decoration-2 underline-offset-4">Wavy</span> vague</span>
         {showBlanks && <span><span className="border-b border-dashed border-slate-500 px-3" aria-hidden="true" /> not said</span>}
       </p>
 

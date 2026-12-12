@@ -208,7 +208,7 @@ export default function App() {
 
         <div className="mt-4 space-y-3">
           {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
-          {result?.notice && <p role="status" className="rounded border border-orange-300 bg-orange-50 px-3 py-2 text-orange-900">{result.notice}</p>}
+          {result?.notice && <p role="status" className="rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-yellow-900">{result.notice}</p>}
           {busy && !loop && <p role="status" className="text-sm text-slate-600">Reading the request...</p>}
         </div>
 

@@ -3,7 +3,7 @@ import { METHODOLOGY } from '../engine/evidence.js';
 
 const LEVEL = {
   High: { cls: 'bg-bad/10 text-bad ring-bad/30', dot: 'bg-bad' },
-  Medium: { cls: 'bg-warn/10 text-warn ring-warn/30', dot: 'bg-warn' },
+  Medium: { cls: 'bg-yellow-100 text-yellow-900 ring-yellow-400' },
   Low: { cls: 'bg-slate-100 text-slate-700 ring-slate-300', dot: 'bg-slate-500' },
 };
 const SHOWN = 3;

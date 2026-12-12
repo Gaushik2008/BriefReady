@@ -1,6 +1,6 @@
 const STATE = {
   ready: { text: 'Ready', cls: 'bg-green-700 text-white' },
-  partial: { text: 'Partial', cls: 'bg-orange-700 text-white' },
+  partial: { text: 'Partial', cls: 'bg-yellow-300 text-ink' },
   open: { text: 'Open', cls: 'bg-red-700 text-white' },
 };
 

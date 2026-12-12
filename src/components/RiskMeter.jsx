@@ -21,7 +21,7 @@ export default function RiskMeter({ counts, risk }) {
       <div className="relative mt-5" aria-hidden="true">
         <div className="flex h-3 overflow-hidden rounded-sm">
           <div className="bg-ok" style={{ flex: 31 }} />
-          <div className="bg-warn" style={{ flex: 30 }} />
+          <div className="bg-yellow-400" style={{ flex: 30 }} />
           <div className="bg-bad" style={{ flex: 40 }} />
         </div>
         <div

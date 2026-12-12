@@ -12,7 +12,7 @@ export default function RequestInput({ onSubmit, busy }) {
       <h2 id="paste-title" className="text-lg font-semibold text-ink">Paste the client's request</h2>
       <p className="mt-1 text-sm text-slate-600">Email, WhatsApp, form or call notes. A line or two is enough.</p>
 
-      <p role="note" className="mt-3 rounded border border-orange-300 bg-orange-50 px-3 py-2 text-sm text-orange-900">
+      <p role="note" className="mt-3 rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-sm text-yellow-900">
         Do not paste passwords, keys or personal data. Nothing is stored, but the text is sent to an AI service to read it.
       </p>
 

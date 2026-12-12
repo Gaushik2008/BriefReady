@@ -3,7 +3,7 @@ import { formatQuestions } from '../engine/questions.js';
 
 const PILL = {
   P1: 'bg-red-700 text-white',
-  P2: 'bg-warn text-white',
+  P2: 'bg-yellow-300 text-ink',
   P3: 'bg-slate-600 text-white',
 };
 
