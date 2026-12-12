@@ -10,6 +10,23 @@ const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const UNIT = /^(day|week|month|hour|page|section|screen)s?$/;
 const SUFFIX = /^(lakhs?|lacs?|crores?|k)$/;
+const CURRENCY = [
+  ['₹', /₹|\b(?:rs|inr|rupees?)\b/i],
+  ['£', /£|\b(?:gbp|pounds? sterling)\b/i],
+  ['€', /€|\b(?:eur|euros?)\b/i],
+  ['USD ', /\busd\b/i],
+  ['$', /\$|\bdollars?\b/i],
+];
+
+function money(quote) {
+  const currency = CURRENCY.find(([, pattern]) => pattern.test(quote))?.[0];
+  const value = /([+\-−]?)\s*(?:\p{Sc}\s*)?(\d+(?:,\d+)*(?:\.\d+)?)\s*(k|lakhs?|lacs?|crores?|m)?\b/iu.exec(quote);
+  if (!currency || !value) return null;
+  const unit = value[3]?.toLowerCase() ?? '';
+  const factor = unit === 'k' ? 1_000 : /^la/.test(unit) ? 100_000 : /^crore/.test(unit) ? 10_000_000 : unit === 'm' ? 1_000_000 : 1;
+  const amount = Number(value[2].replaceAll(',', '')) * factor * (/[−-]/.test(value[1]) ? -1 : 1);
+  return Number.isFinite(amount) ? { currency, amount } : null;
+}
 
 function parse(quote) {
   const out = { nums: [], units: [], months: [], suffixes: [] };
@@ -26,8 +43,10 @@ function parse(quote) {
 }
 
 export function factKey(quote) {
+  const price = money(quote ?? '');
+  if (price) return price.currency + price.amount;
   const p = parse(quote);
-  return [...p.nums.map(String), ...p.units, ...p.months, ...p.suffixes].sort().join('|');
+  return [...p.nums.map(String), ...p.units, ...p.months, ...p.suffixes].join('|');
 }
 
 const THEME = /\b(dark|light)\b/i;
@@ -47,6 +66,14 @@ export function conflicting(decision, before, after) {
 
 // "+2 pages", "+4 weeks", "-₹5,000". Only for one number each, with the same unit; otherwise null.
 export function delta(before, after) {
+  const previous = money(before);
+  const incoming = money(after);
+  if (previous || incoming) {
+    if (!previous || !incoming || previous.currency !== incoming.currency || previous.amount === incoming.amount) return null;
+    const change = incoming.amount - previous.amount;
+    const locale = incoming.currency === '₹' ? 'en-IN' : 'en-US';
+    return (change > 0 ? '+' : '-') + incoming.currency + Math.abs(change).toLocaleString(locale);
+  }
   const a = parse(before);
   const b = parse(after);
   if (a.nums.length !== 1 || b.nums.length !== 1 || a.months.length || b.months.length) return null;
@@ -55,8 +82,6 @@ export function delta(before, after) {
   if (d === 0) return null;
   const sign = d > 0 ? '+' : '-';
   const n = Math.abs(d);
-  const money = /(?:₹|\brs\.?\b|\binr\b)/i.test(`${before} ${after}`) ? '₹' : /\$/.test(`${before} ${after}`) ? '$' : null;
-  if (money) return `${sign}${money}${n.toLocaleString('en-IN')}`;
   const unit = a.units[0];
   const suffix = a.suffixes[0] ?? '';
   const label = unit ? ` ${unit}${n === 1 ? '' : 's'}` : suffix ? ` ${suffix}` : '';

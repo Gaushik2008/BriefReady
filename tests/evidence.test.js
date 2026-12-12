@@ -4,6 +4,8 @@ import { labelRequest } from '../src/engine/labeller.js';
 import { computeRisk, riskBand } from '../src/engine/risk.js';
 import { validateQuote } from '../src/engine/validator.js';
 import { buildQuestions } from '../src/engine/questions.js';
+import { conflicting, delta } from '../src/engine/facts.js';
+import { applyReply, createLoop, currentRows, resolveConflict } from '../src/engine/replyLoop.js';
 
 it.each([
   ['Budget €50.00', '€50,00'],
@@ -53,4 +55,23 @@ it('keeps seven categories and scores all-confirmed, missing and rounded totals'
   expect(computeRisk({ ...all, style: 'unclear' }).score).toBe(3);
   expect([30, 31, 60, 61].map((score) => riskBand(score).band)).toEqual(['Low', 'Medium', 'Medium', 'High']);
   expect(buildQuestions(labelRequest('Need 5 screens.').rows).some((question) => question.id === 'scope')).toBe(false);
+});
+
+it('recognizes currency changes and compares amounts without mixing units', () => {
+  expect(conflicting('budget', 'Budget £500', 'Budget €500')).toBe(true);
+  expect(conflicting('budget', 'Budget ₹50k', 'Budget INR 50,000')).toBe(false);
+  expect(delta('Budget £500', 'Budget €600')).toBeNull();
+  expect(delta('Budget £500', 'Budget £600')).toBe('+£100');
+});
+
+it('does not let an older pending reply overwrite a later confirmed update', () => {
+  const rows = labelRequest('Budget £500').rows;
+  const first = 'Budget £600';
+  const second = 'Actually the budget is £700';
+  let loop = applyReply(createLoop(rows), first, labelRequest(first).rows);
+  const earlier = loop.conflicts[0];
+  loop = applyReply(loop, second, labelRequest(second).rows);
+  loop = resolveConflict(loop, earlier.id, 'accept');
+  expect(loop.conflicts[0].resolved).toBe('superseded');
+  expect(currentRows(loop).find(({ id }) => id === 'budget').quote).toContain('£700');
 });

@@ -99,10 +99,11 @@ export function applyReply(loop, replyText, replyRows) {
 // The user decides a pending conflict: 'accept' applies the new value, 'keep' leaves the original.
 export function resolveConflict(loop, conflictId, choice) {
   const c = (loop.conflicts ?? []).find((x) => x.id === conflictId);
-  if (!c || c.resolved) return loop;
-  const conflicts = loop.conflicts.map((x) => (x.id === conflictId ? { ...x, resolved: choice } : x));
-  if (choice !== 'accept') return { ...loop, conflicts };
+  if (!c || c.resolved || !['accept', 'keep'].includes(choice)) return loop;
   const before = currentRows(loop).find((r) => r.id === c.decision);
+  const resolution = before?.quote === c.previous ? choice : 'superseded';
+  const conflicts = loop.conflicts.map((x) => (x.id === conflictId ? { ...x, resolved: resolution } : x));
+  if (resolution !== 'accept') return { ...loop, conflicts };
   const change = {
     id: `${c.id}-accepted`,
     reply: c.reply,
