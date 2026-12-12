@@ -9,7 +9,11 @@ import Readings from './components/Readings.jsx';
 import ProjectChecklist from './components/ProjectChecklist.jsx';
 import RiskFactors from './components/RiskFactors.jsx';
 import { detectProjectType, coverTopics, topicQuestions } from './engine/projectTypes.js';
-import { completeness, riskFactors } from './engine/evidence.js';
+import { riskFactors } from './engine/evidence.js';
+import { assessReadiness } from './engine/readiness.js';
+import { buildClientBrief, toClientMarkdown } from './engine/clientBrief.js';
+import ReadinessPanel from './components/ReadinessPanel.jsx';
+import ClientBrief from './components/ClientBrief.jsx';
 import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
@@ -23,6 +27,17 @@ import { acceptanceCriteria } from './engine/acceptance.js';
 import ScopePanel from './components/ScopePanel.jsx';
 import { conflictQuestions, internalConflicts } from './engine/conflicts.js';
 import { computeRisk } from './engine/risk.js';
+
+function downloadText(name, content) {
+  const url = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
+  const el = document.createElement('a');
+  el.href = url;
+  el.download = name;
+  document.body.appendChild(el);
+  el.click();
+  el.remove();
+  URL.revokeObjectURL(url);
+}
 
 function summarise(rows) {
   const counts = { confirmed: 0, unclear: 0, missing: 0 };
@@ -56,7 +71,15 @@ export default function App() {
     [loop, rows, result],
   );
   const criteria = useMemo(() => acceptanceCriteria(rows), [rows]);
-  const readiness = useMemo(() => completeness(rows), [rows]);
+  const pendingConflicts = useMemo(() => (loop?.conflicts ?? []).filter((c) => !c.resolved).map((c) => ({ decision: c.decision })), [loop]);
+  const readiness = useMemo(
+    () => assessReadiness({ rows, topics, conflicts: [...conflicts.map((c) => ({ decision: c.decision })), ...pendingConflicts] }),
+    [rows, topics, conflicts, pendingConflicts],
+  );
+  const clientDoc = useMemo(
+    () => (boundaries ? buildClientBrief({ request: result?.text ?? '', rows, boundaries, criteria, topics, generatedAt: new Date().toISOString().slice(0, 10) }) : null),
+    [boundaries, result, rows, criteria, topics],
+  );
 
   // After the first analysis, move focus to the results so keyboard and screen-reader users land on them.
   useEffect(() => {
@@ -150,11 +173,13 @@ export default function App() {
         </section>
       )}
       {loop && <DecisionTable rows={rows} droppedCount={result?.droppedCount ?? 0} />}
-      {loop && <RiskFactors factors={factors} readiness={readiness} />}
+      {loop && <ReadinessPanel readiness={readiness} />}
+      {loop && <RiskFactors factors={factors} />}
       {loop && <ProjectChecklist type={type} topics={topics} />}
       {loop && <Readings readings={buildReadings(rows)} />}
       {loop && <QuestionList questions={questions} />}
       {loop && <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />}
+      {loop && clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => downloadText('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
       {loop && boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
       {loop && <BriefEditor brief={brief} onChange={setBrief} />}
       {loop && (

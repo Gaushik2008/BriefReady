@@ -1,0 +1,47 @@
+// The client-facing brief as a printable page. "Save as PDF" uses the browser's print dialog, which handles
+// every currency symbol and font correctly and adds no library. Only this block is printed.
+const Q = ({ children }) => <q>{children}</q>;
+
+export default function ClientBrief({ doc, onMarkdown }) {
+  const List = ({ items, empty, render }) => (items.length ? <ul className="list-disc pl-5">{items.map(render)}</ul> : <p className="italic text-stone-600">{empty}</p>);
+  return (
+    <section className="panel" aria-labelledby="client-brief-title">
+      <div className="no-print flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="client-brief-title" className="text-lg font-semibold text-ink">Client-ready brief</h2>
+          <p className="mt-1 text-sm text-stone-600">The version you can send. Every line quotes the client or says "To be confirmed".</p>
+        </div>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => window.print()} className="rounded bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">Save as PDF</button>
+          <button type="button" onClick={onMarkdown} className="rounded border border-slate-900 px-3 py-1.5 text-sm font-medium text-ink">Download Markdown</button>
+        </div>
+      </div>
+
+      <article id="client-brief" className="mt-4 space-y-4 rounded border border-stone-300 bg-white p-6 text-ink">
+        <header>
+          <h1 className="font-serif text-3xl font-bold">{doc.title}</h1>
+          <p className="text-sm text-stone-600">{doc.generatedAt && `Date: ${doc.generatedAt}`}{doc.preparedBy && ` · Prepared by: ${doc.preparedBy}`}</p>
+        </header>
+        <div><h3 className="font-bold">1. Project overview</h3><blockquote className="whitespace-pre-line border-l-4 border-stone-300 pl-3 font-serif">{doc.overview.request}</blockquote><p><strong>Project type:</strong> {doc.overview.type}</p></div>
+        <div><h3 className="font-bold">2. Confirmed requirements</h3><List items={doc.confirmed} empty="Nothing confirmed yet." render={(c) => <li key={c.label}><strong>{c.label}:</strong> <Q>{c.quote}</Q></li>} /></div>
+        <div><h3 className="font-bold">3. Unclear requirements</h3><List items={doc.unclear} empty="None." render={(u) => <li key={u.label}><strong>{u.label}:</strong> {u.quote ? <>the client said <Q>{u.quote}</Q>, which needs a precise answer</> : 'To be confirmed'}</li>} /></div>
+        <div><h3 className="font-bold">4. Missing information</h3><List items={doc.missing} empty="None." render={(m) => <li key={m}>{m}: not stated</li>} /></div>
+        <div><h3 className="font-bold">5. Included scope</h3><List items={doc.included} empty="To be confirmed" render={(i, n) => <li key={`${i.label}-${n}`}>{i.label}: <Q>{i.quote}</Q></li>} /></div>
+        <div><h3 className="font-bold">6. Excluded scope</h3><List items={doc.excluded} empty="Nothing excluded by the client so far." render={(e) => <li key={e}><Q>{e}</Q></li>} /></div>
+        <div><h3 className="font-bold">7. Deliverables</h3><List items={doc.deliverables} empty="To be confirmed" render={(x) => <li key={x}><Q>{x}</Q></li>} /></div>
+        <div><h3 className="font-bold">8. Timeline</h3><p>{doc.timeline === 'To be confirmed' ? doc.timeline : <Q>{doc.timeline}</Q>}</p></div>
+        <div><h3 className="font-bold">9. Budget</h3><p>{doc.budget === 'To be confirmed' ? doc.budget : <Q>{doc.budget}</Q>}</p></div>
+        <div><h3 className="font-bold">10. Acceptance criteria (draft)</h3><List items={doc.acceptance} empty="To be confirmed" render={(a) => <li key={a}>{a}</li>} /></div>
+        <div><h3 className="font-bold">11. Open decisions</h3><List items={doc.openDecisions} empty="None." render={(o) => <li key={o}>{o}</li>} /></div>
+        <div>
+          <h3 className="font-bold">12. Client approval</h3>
+          <p>{doc.approval}</p>
+          <p className="mt-4">Client name: ______________________</p>
+          <p className="mt-4">Signature: ________________________</p>
+          <p className="mt-4">Date: _____________________________</p>
+        </div>
+        <footer className="border-t border-stone-300 pt-2 text-xs text-stone-600">{doc.disclaimer}</footer>
+      </article>
+    </section>
+  );
+}

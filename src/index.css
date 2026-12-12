@@ -14,3 +14,11 @@
 @layer components {
   .panel { @apply border-t border-stone-300 pt-6; }
 }
+
+@media print {
+  body * { visibility: hidden; }
+  #client-brief, #client-brief * { visibility: visible; }
+  #client-brief { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; padding: 0; }
+  .no-print { display: none !important; }
+  @page { margin: 18mm; }
+}
