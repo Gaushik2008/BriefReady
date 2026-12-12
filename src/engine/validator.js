@@ -29,13 +29,14 @@ function locate(source, fragment, from) {
   return -1;
 }
 
-function matchQuote(quote, text, source) {
+function matchQuote(quote, text, source, index) {
   const invalid = { valid: false, match: null };
   if (typeof quote !== 'string' || quote.length > text.length + 32 || !quote.trim()) return invalid;
   const exact = quote.trim().replace(/^["“](.+)["”]$/s, '$1');
-  const fragments = locate(source, exact, 0) < 0 ? exact.split(/\s*(?:…|\.{3})\s*/) : [exact];
+  let from = index === undefined ? 0 : source.findIndex((token) => token.start === index);
+  if (from < 0) return invalid;
+  const fragments = locate(source, exact, from) < 0 ? exact.split(/\s*(?:…|\.{3})\s*/) : [exact];
   if (fragments.length > 2) return invalid;
-  let from = 0;
   let start;
   for (const fragment of fragments) {
     const found = locate(source, fragment, from);
@@ -44,6 +45,7 @@ function matchQuote(quote, text, source) {
     from = found;
   }
   const end = source[from - 1].end;
+  if (index !== undefined && start !== index) return invalid;
   const original = text.slice(start, end);
   return { valid: true, match: original === exact ? 'exact' : 'normalised', quote: original, start, end };
 }
@@ -58,7 +60,8 @@ export function validateItems(items, text) {
   const source = tokens(text);
   for (const item of items) {
     const labelled = item?.status === 'confirmed' || item?.status === 'unclear';
-    const evidence = labelled ? matchQuote(item.quote, text, source) : null;
+    const index = item?.source === 'rules' ? item.index : undefined;
+    const evidence = labelled ? matchQuote(item.quote, text, source, index) : null;
     if (!evidence?.valid) {
       dropped.push({ ...item, reason: 'quote not found in the request' });
       continue;

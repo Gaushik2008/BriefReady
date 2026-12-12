@@ -5,7 +5,7 @@ import { computeRisk, riskBand } from '../src/engine/risk.js';
 import { validateQuote } from '../src/engine/validator.js';
 import { buildQuestions } from '../src/engine/questions.js';
 import { conflicting, delta } from '../src/engine/facts.js';
-import { applyReply, createLoop, currentRows, resolveConflict } from '../src/engine/replyLoop.js';
+import { applyReply, createLoop, currentRows, resolveConflict, toggleChange } from '../src/engine/replyLoop.js';
 
 it.each([
   ['Budget €50.00', '€50,00'],
@@ -34,6 +34,8 @@ it.each([
   ['Maintenance for 6 months', 'deadline'],
   ['Design for 02/03/26', 'deadline'],
   ['About 5 screens', 'scope'],
+  ['Budget £500 if the grant is approved', 'budget'],
+  ['Build 5 pages. Correction: do not build 5 pages', 'scope'],
 ])('does not confirm ambiguous evidence in %s', (text, id) => {
   expect(labelRequest(text).statuses[id]).not.toBe('confirmed');
 });
@@ -74,4 +76,30 @@ it('does not let an older pending reply overwrite a later confirmed update', () 
   loop = resolveConflict(loop, earlier.id, 'accept');
   expect(loop.conflicts[0].resolved).toBe('superseded');
   expect(currentRows(loop).find(({ id }) => id === 'budget').quote).toContain('£700');
+});
+
+it('does not turn a restatement of the same amount into a conflict', () => {
+  expect(labelRequest('Budget £1,250. The cap is £1,250.').statuses.budget).toBe('confirmed');
+  expect(labelRequest('Finish in 5 working days. That is five days.').statuses.deadline).toBe('confirmed');
+});
+
+it('replaying a later correction takes precedence over an older accepted conflict', () => {
+  const proposed = 'Budget £600';
+  const correction = 'Actually the budget is £700';
+  let loop = applyReply(createLoop(labelRequest('Budget £500').rows), proposed, labelRequest(proposed).rows);
+  loop = applyReply(loop, correction, labelRequest(correction).rows);
+  loop = toggleChange(loop, 'r2-budget');
+  loop = resolveConflict(loop, loop.conflicts[0].id, 'accept');
+  expect(currentRows(loop).find(({ id }) => id === 'budget').quote).toContain('£600');
+  loop = toggleChange(loop, 'r2-budget');
+  expect(currentRows(loop).find(({ id }) => id === 'budget').quote).toContain('£700');
+});
+
+it('reopens a confirmed deadline when the client explicitly cancels it', () => {
+  const rows = labelRequest('Launch by 15 March.').rows;
+  const cancellation = 'Actually, the 15 March launch is cancelled.';
+  const loop = applyReply(createLoop(rows), cancellation, labelRequest(cancellation).rows);
+  const deadline = currentRows(loop).find(({ id }) => id === 'deadline');
+  expect(deadline.status).toBe('unclear');
+  expect(deadline.quote).toContain('cancelled');
 });

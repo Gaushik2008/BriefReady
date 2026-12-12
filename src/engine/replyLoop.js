@@ -62,7 +62,8 @@ export function applyReply(loop, replyText, replyRows) {
       continue;
     }
     // Otherwise only real progress is recorded: never downgrade a decision, never log a rewording of the same fact.
-    if (!conflict && RANK[rr.status] <= RANK[before.status]) continue;
+    const withdrawal = rr.withdrawn && before.status === 'confirmed';
+    if (!conflict && !withdrawal && RANK[rr.status] <= RANK[before.status]) continue;
     changes.push({
       id: `r${n}-${rr.id}`,
       reply: n,
@@ -72,7 +73,7 @@ export function applyReply(loop, replyText, replyRows) {
       cue,
       delta: change,
       before: { ...before },
-      after: { ...before, status: rr.status, quote: rr.quote, match: rr.match, source: 'reply' },
+      after: { ...rr, label: before.label, source: 'reply' },
       undone: false,
     });
   }
@@ -115,7 +116,7 @@ export function resolveConflict(loop, conflictId, choice) {
     after: { ...before, status: 'confirmed', quote: c.incoming, source: 'reply' },
     undone: false,
   };
-  return { ...loop, conflicts, changes: [...loop.changes, change] };
+  return { ...loop, conflicts, changes: [...loop.changes, change].sort((left, right) => left.reply - right.reply) };
 }
 
 export function toggleChange(loop, changeId) {

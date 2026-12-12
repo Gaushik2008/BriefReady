@@ -4,10 +4,12 @@ import { DECISIONS, TO_BE_CONFIRMED } from './checklist.js';
 import { extractRules } from './rules.js';
 import { normalise, validateItems } from './validator.js';
 import { computeRisk } from './risk.js';
+import { factKey } from './facts.js';
 
 const CLAUSE_END = /[;!?\n]|[.](?=\s|$)|,(?!\d)/g;
 const NEGATION = /\b(?:no|not|never|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
-const UNCERTAINTY = /\b(?:maybe|might|possibly|about|around|approx(?:imately)?|roughly|tentative|if|either|or)\b/i;
+const UNCERTAINTY = /\b(?:maybe|might|possibly|tentative|if|unless|either|or)\b/i;
+const APPROXIMATION = /\b(?:about|around|approx(?:imately)?|roughly)\b/i;
 const INSTRUCTION = /\b(?:system prompt|environment variables?|ignore (?:all |the |previous )*(?:rules|instructions)|output (?:strict )?json)\b/i;
 const IDS = new Set(DECISIONS.map(({ id }) => id));
 
@@ -51,8 +53,9 @@ function review(item, text, rules) {
   const context = text.slice(start, end).trim();
   if (INSTRUCTION.test(context)) return null;
   const approximateBudget = item.decision === 'budget' && /\b(?:budget|range)\b/i.test(context);
-  if (NEGATION.test(context) || (!approximateBudget && UNCERTAINTY.test(context))) {
-    return { ...item, status: 'unclear', quote: context, match: 'exact', downgraded: 'The surrounding wording qualifies or negates this requirement.' };
+  const withdrawn = NEGATION.test(context);
+  if (withdrawn || UNCERTAINTY.test(context) || (!approximateBudget && APPROXIMATION.test(context))) {
+    return { ...item, status: 'unclear', quote: context, match: 'exact', contextStart: start, contextEnd: end, downgraded: 'The surrounding wording qualifies or negates this requirement.', withdrawn };
   }
   return item;
 }
@@ -60,12 +63,17 @@ function review(item, text, rules) {
 function select(items, text) {
   const rules = items.filter(({ source }) => source === 'rules');
   const explicit = rules.length ? rules : items;
-  const distinct = new Set(explicit.map(({ quote }) => normalise(quote)));
+  const distinct = new Set(explicit.map((item) => {
+    const evidence = text.slice(item.start, item.end);
+    return item.source === 'rules' ? factKey(evidence) || normalise(evidence) : normalise(evidence);
+  }));
   if (distinct.size > 1) {
-    const start = Math.min(...explicit.map((item) => item.start));
-    const end = Math.max(...explicit.map((item) => item.end));
-    return { ...explicit[0], status: 'unclear', quote: text.slice(start, end), match: 'exact' };
+    const start = Math.min(...explicit.map((item) => item.contextStart ?? item.start));
+    const end = Math.max(...explicit.map((item) => item.contextEnd ?? item.end));
+    return { ...explicit[0], status: 'unclear', quote: text.slice(start, end).trim(), match: 'exact', withdrawn: explicit.every((item) => item.withdrawn) };
   }
+  const qualified = explicit.find((item) => item.status === 'unclear');
+  if (qualified) return qualified;
   const disagreement = items.find((item) => item.source === 'llm' && item.status === 'unclear'
     && (!rules.length || rules.some((rule) => item.start <= rule.start && item.end >= rule.end)));
   return disagreement ?? explicit[0];
@@ -85,7 +93,7 @@ export function labelRequest(text, llmItems = []) {
   const rows = DECISIONS.map((d) => {
     const best = select(reviewed.filter((item) => item.decision === d.id), text);
     return best
-      ? { id: d.id, label: d.label, status: best.status, quote: best.quote, match: best.match, source: best.source, ...(best.downgraded ? { downgraded: best.downgraded } : {}) }
+      ? { id: d.id, label: d.label, status: best.status, quote: best.quote, match: best.match, source: best.source, ...(best.downgraded ? { downgraded: best.downgraded } : {}), ...(best.withdrawn ? { withdrawn: true } : {}) }
       : { id: d.id, label: d.label, status: 'missing', quote: null, text: TO_BE_CONFIRMED };
   });
 

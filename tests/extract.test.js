@@ -90,6 +90,18 @@ describe('api/extract', () => {
     expect((await call(h, req)).code).toBe(200);
     expect((await call(h, req)).code).toBe(429);
   });
+  it('reports the actual remaining time for staggered rate-limit windows', async () => {
+    let now = 1000;
+    const h = createHandler({ fetchImpl: llm('{"items":[]}'), env: { ...env, VERCEL: '1', RATE_LIMIT_PER_MIN: '1' }, now: () => now });
+    const req = (ip) => ({ body: { text: 'hi' }, headers: { 'x-vercel-forwarded-for': ip } });
+    expect((await call(h, req('192.0.2.1'))).code).toBe(200);
+    now += 30_000;
+    expect((await call(h, req('192.0.2.2'))).code).toBe(200);
+    now += 10_000;
+    expect((await call(h, req('192.0.2.2'))).headers['Retry-After']).toBe('50');
+    now += 50_000;
+    expect((await call(h, req('192.0.2.2'))).code).toBe(200);
+  });
   it('500 when not configured, 502 on upstream failure or bad JSON', async () => {
     expect((await call(createHandler({ env: {} }), { body: { text: 'hi' } })).code).toBe(500);
     const bad = vi.fn(async () => ({ ok: false }));

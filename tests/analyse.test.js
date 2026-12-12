@@ -26,6 +26,17 @@ describe('analyse', () => {
     const boom = vi.fn(async () => { throw new Error('offline'); });
     expect((await analyse('Budget \u20B920,000', { fetchImpl: boom })).notice).toBeTruthy();
   });
+  it('falls back after aborting a stalled response body', async () => {
+    const fetchImpl = vi.fn(async (_url, { signal }) => ({
+      ok: true,
+      json: () => new Promise((_resolve, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+      }),
+    }));
+    const result = await analyse('Budget £900', { fetchImpl, timeoutMs: 5 });
+    expect(result.notice).toMatch(/rules only/);
+    expect(result.statuses.budget).toBe('confirmed');
+  });
   it('surfaces rate-limit and validation errors instead of hiding them', async () => {
     const limited = vi.fn(async () => ({ ok: false, status: 429, json: async () => ({ error: 'Too many requests. Try again in a minute.' }) }));
     await expect(analyse('hi', { fetchImpl: limited })).rejects.toThrow(/Too many/);

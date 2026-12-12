@@ -4,7 +4,7 @@ import ReplyLoop from '../src/components/ReplyLoop.jsx';
 import { labelRequest } from '../src/engine/labeller.js';
 import { applyReply, auditTrail, createLoop, currentRows, statusesOf, toggleChange } from '../src/engine/replyLoop.js';
 import { computeRisk } from '../src/engine/risk.js';
-import { createBrief, editItem, mergeBrief, addManualItem } from '../src/engine/brief.js';
+import { createBrief, editItem, updateDraft, addManualItem } from '../src/engine/brief.js';
 
 const first = labelRequest('Build a modern website quickly.', [
   { decision: 'type', status: 'confirmed', quote: 'website', source: 'llm' },
@@ -65,14 +65,14 @@ describe('reply loop (README section 9 example)', () => {
   });
 });
 
-describe('mergeBrief', () => {
+describe('updateDraft', () => {
   it('keeps edits, ticks and manual lines, and adds newly confirmed lines', () => {
     const loop0 = createLoop(first.rows);
     let brief = createBrief(currentRows(loop0));
     brief = editItem(brief, 'type', 'a modern website');
     brief = addManualItem(brief, 'Hosting', 'own server');
     const loop1 = applyReply(loop0, reply, replyRows);
-    const merged = mergeBrief(brief, currentRows(loop1));
+    const merged = updateDraft({ items: brief, history: new Map() }, currentRows(loop1)).items;
     expect(merged.find((b) => b.id === 'type')).toMatchObject({ text: 'a modern website', edited: true });
     expect(merged.find((b) => b.manual)).toBeTruthy();
     expect(merged.map((b) => b.id)).toEqual(expect.arrayContaining(['deadline', 'budget']));
@@ -80,7 +80,7 @@ describe('mergeBrief', () => {
   it('drops a line when its change is undone', () => {
     const loop1 = applyReply(createLoop(first.rows), reply, replyRows);
     const brief = createBrief(currentRows(loop1));
-    const merged = mergeBrief(brief, currentRows(toggleChange(loop1, 'r1-budget')));
+    const merged = updateDraft({ items: brief, history: new Map() }, currentRows(toggleChange(loop1, 'r1-budget'))).items;
     expect(merged.map((b) => b.id)).not.toContain('budget');
   });
 });

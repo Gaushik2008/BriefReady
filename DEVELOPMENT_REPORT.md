@@ -227,7 +227,7 @@
 
 **Tests executed:** `npm ci`, `npm run lint`, `npm test`, `npm run build`, `npm audit --audit-level=high`, `git diff origin/main --check`, Playwright Chromium and Firefox, axe, and local Lighthouse. Handler tests exercise the provider contract with real Node Response objects and synthetic data.
 
-**Test results:** 218 unit/integration tests and 8 browser scenarios passed. Lint, build, diff check and dependency audit passed. A local WebKit run was blocked, and field INP scoring was unavailable.
+**Test results:** 218 unit/integration tests and 8 browser scenarios passed before the final independent-review fixes. Those fixes then passed lint, all 226 unit/integration tests, production build, and all 4 Chromium browser scenarios (390px and 1280px complete workflows, invalid/slow/error handling, and responsive width matrix). Firefox passed the prior 8-scenario run. A local WebKit run was blocked, and field INP scoring was unavailable.
 
 **Before vs. after:** Upstream 189 unit tests → candidate 218. Gzipped JS about 75.96 → 78.10 kB and CSS 4.52 → 5.00 kB. Refer to Phase 7 for lab scores.
 
@@ -236,3 +236,31 @@
 **Remaining issues:** Production promotion awaits review, a verified preview with provider credentials, and validation of the model against reviewed examples.
 
 **Next phase:** Independent engineering review and resolution of any confirmed regressions.
+
+## Phase 10 — Independent quality review
+
+**Status:** Completed locally; final changes are being published to the existing review branch.
+
+**Objective:** Challenge evidence handling, reply-loop state, undo behavior, rate limits, and regression coverage.
+
+**Findings:** The review surfaced seven defects: conditional requirements could be treated as unconditional; duplicate rules could misassociate evidence; explicit withdrawals were ignored; equivalent facts could be flagged as conflicts; late replies could reorder conflict resolution; edits and checklist state could be lost across reply analysis and undo; rules-only replacement could discard an edited workspace after an API timeout. Retry-After could also understate the active quota window.
+
+**Implemented changes:** Preserve conditions and source offsets while deduplicating equivalent rule evidence, handle explicit withdrawals and chronological conflict updates, restore edited and checked brief lines by original evidence during undo/reply refresh, require confirmation before replacing an existing workspace after provider timeout, and derive Retry-After from the actual per-IP window.
+
+**Files changed:** `api/extract.js`, `src/App.jsx`, `src/engine/{brief,labeller,replyLoop,validator}.js`, focused unit tests, and `e2e/workspace.pw.js`.
+
+**Tests executed:** `npm run lint`, `npm test`, `npm run build`, `npm run test:e2e -- --project=chromium`, `git diff --check`.
+
+**Test results:** 226 unit/integration tests passed; 4 Chromium browser scenarios passed; lint, production build, and diff check passed. Build output was 245.00 kB JS (78.22 kB gzip) and 21.72 kB CSS (5.00 kB gzip).
+
+**Before vs. after:** Seven review findings plus one quota-window defect received regression coverage; the browser suite verifies preserving draft/checklist state through reply analysis and undo and confirms explicit replacement before losing edits.
+
+**Commit:** Final independent-review fix commit recorded in Git history.
+
+**Remaining issues:** Remote CI, Vercel preview/provider behavior, local WebKit and field performance remain unverified in this environment. Per-instance rate limiting is best effort.
+
+**Next phase:** Review remote checks and confirm the submitted branch remains isolated from production.
+
+## Overall evidence and limitations
+
+The development screenshots are available on the working machine at `/tmp/briefready-before.png`, `/tmp/briefready-after.png`, `/tmp/briefready-mobile.png`, and `/tmp/briefready-results-mobile.png`. The local mobile Lighthouse scores after changes were 100 Performance, 100 Accessibility, 100 Best Practices, and 100 SEO; LCP 1.357 s, CLS 0, TBT 0 ms. These are lab results, not field data. Axe reported zero automated violations on the checked landing states and five mobile workspace tabs. No real-user study, screen-reader certification, physical-device testing, or verified NVIDIA provider run was available. The production website was not changed; release remains a draft PR for review.

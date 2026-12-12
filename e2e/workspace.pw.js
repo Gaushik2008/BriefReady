@@ -32,6 +32,9 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
   await expect(page.locator('#why-scope')).toBeVisible();
   await testInfo.attach('workspace', { body: await page.screenshot(), contentType: 'image/png' });
 
+  await page.getByRole('tab', { name: 'Scope' }).click();
+  await page.getByRole('textbox', { name: 'Scope', exact: true }).fill('Five approved pages');
+  await page.getByRole('checkbox', { name: 'Mark Scope as checked' }).check();
   await page.getByRole('tab', { name: 'Overview' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tab', { name: /^Questions/ })).toBeFocused();
@@ -44,7 +47,7 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
   expect(important).toContain('Budget:');
   expect(important.length).toBeLessThan(all.length);
   const before = await page.getByRole('region', { name: 'Summary' }).innerText();
-  await page.getByLabel('Client reply', { exact: true }).fill('Budget £1,250. Launch by 15 March.');
+  await page.getByLabel('Client reply', { exact: true }).fill('Budget £1,250. Launch by 15 March. Actually 7 pages.');
   await page.getByRole('button', { name: 'Update from reply' }).click();
   await expect(page.getByText('Audit trail', { exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Summary' })).not.toHaveText(before);
@@ -52,9 +55,16 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
   await expect(page.getByRole('button', { name: /Redo:.*Budget/ })).toBeVisible();
   await page.getByRole('button', { name: /Redo:.*Budget/ }).click();
 
+  const scopeInput = page.getByRole('textbox', { name: /^Scope/ });
+  const scopeCheck = page.getByRole('checkbox', { name: 'Mark Scope as checked' });
   await page.getByRole('tab', { name: 'Scope' }).click();
-  await page.getByRole('textbox', { name: 'Scope', exact: true }).fill('Five approved pages');
-  await page.getByRole('checkbox', { name: 'Mark Scope as checked' }).check();
+  await expect(scopeInput).toHaveValue('7 pages');
+  await expect(scopeCheck).not.toBeChecked();
+  await page.getByRole('tab', { name: /^Questions/ }).click();
+  await page.getByRole('button', { name: /Undo:.*Scope/ }).click();
+  await page.getByRole('tab', { name: 'Scope' }).click();
+  await expect(scopeInput).toHaveValue('Five approved pages');
+  await expect(scopeCheck).toBeChecked();
   await page.getByRole('tab', { name: /^Brief/ }).click();
   for (const [label, name] of [['Download Markdown', 'briefready-brief.md'], ['Download text', 'briefready-brief.txt']]) {
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: label, exact: true }).click()]);
@@ -99,8 +109,10 @@ test('invalid input, single submission, replacement failure and clipboard failur
     if (calls === 1) {
       await new Promise((resolve) => setTimeout(resolve, 350));
       await route.abort('failed');
-    } else {
+    } else if (calls === 2) {
       await route.fulfill({ status: 429, json: { error: 'Try again shortly.' } });
+    } else {
+      await route.fulfill({ status: 504, json: { error: 'Provider timed out.' } });
     }
   });
   await page.goto('/');
@@ -124,6 +136,16 @@ test('invalid input, single submission, replacement failure and clipboard failur
   await expect(page.getByRole('alert')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
   await expect(input).toHaveValue('Need a new brief');
+  const decide = async (dialog) => {
+    if (dialog.message().includes('rules-only results')) await dialog.dismiss();
+    else await dialog.accept();
+  };
+  page.on('dialog', decide);
+  await submit.click();
+  await expect(page.getByRole('alert')).toContainText('Your current draft is still open');
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+  await expect(input).toHaveValue('Need a new brief');
+  page.off('dialog', decide);
   await page.getByRole('tab', { name: /^Questions/ }).click();
   await page.getByRole('button', { name: 'Copy all' }).click();
   await expect(page.getByText(/Copy was blocked/)).toBeVisible();

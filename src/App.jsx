@@ -20,7 +20,7 @@ import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
 import { analyse } from './engine/analyse.js';
-import { createBrief, mergeBrief } from './engine/brief.js';
+import { createBrief, updateDraft } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
 import { applyReply, auditTrail, createLoop, currentRows, resolveConflict, statusesOf, toggleChange } from './engine/replyLoop.js';
@@ -42,7 +42,8 @@ export default function App() {
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null); // first analysis: notice, dropped count
   const [loop, setLoop] = useState(null);
-  const [brief, setBrief] = useState([]);
+  const [draft, setDraft] = useState(() => ({ items: [], history: new Map() }));
+  const brief = draft.items;
   const [replyError, setReplyError] = useState(null);
   const [replyNotice, setReplyNotice] = useState(null);
   const resultsRef = useRef(null);
@@ -97,7 +98,7 @@ export default function App() {
 
   function changeLoop(next) {
     setLoop(next);
-    setBrief((old) => mergeBrief(old, currentRows(next)));
+    setDraft((current) => updateDraft(current, currentRows(next)));
   }
 
   async function run(text) {
@@ -109,9 +110,13 @@ export default function App() {
     setReplyError(null);
     try {
       const r = await analyse(text);
+      if (result && r.notice && !window.confirm('AI is unavailable. Replace the current draft with rules-only results?')) {
+        setError('AI is unavailable. Your current draft is still open. You can retry this request.');
+        return;
+      }
       setResult(r);
       setLoop(createLoop(r.rows, r.text));
-      setBrief(createBrief(r.rows));
+      setDraft({ items: createBrief(r.rows), history: new Map() });
       setReplyNotice(null);
       setTab('overview');
       setEditing(false);
@@ -147,7 +152,7 @@ export default function App() {
     if (inFlight.current || !window.confirm('Start over and clear this draft, replies and audit history?')) return;
     setResult(null);
     setLoop(null);
-    setBrief([]);
+    setDraft({ items: [], history: new Map() });
     setEditing(false);
     setError(null);
     setReplyError(null);
@@ -277,7 +282,7 @@ export default function App() {
               {/* Everything else, one click away. */}
               <div role="tabpanel" id="panel-scope" aria-labelledby="tab-scope" hidden={tab !== 'scope'} className="space-y-8 pt-8">
                 {boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
-                <BriefEditor brief={brief} onChange={setBrief} />
+                <BriefEditor brief={brief} onChange={(items) => setDraft((current) => ({ ...current, items }))} />
               </div>
 
               <div role="tabpanel" id="panel-details" aria-labelledby="tab-details" hidden={tab !== 'details'} className="space-y-8 pt-8">

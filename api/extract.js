@@ -71,8 +71,9 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
     }
     const previous = hits.get(ip);
     const window = previous?.end > t ? previous : { count: 0, end: t + WINDOW_MS };
-    if (window.count >= limit || (!previous && hits.size >= MAX_CLIENTS)) {
-      res.setHeader('Retry-After', String(Math.ceil((Math.min(window.end, nextSweep) - t) / 1000)));
+    const limited = window.count >= limit;
+    if (limited || (!previous && hits.size >= MAX_CLIENTS)) {
+      res.setHeader('Retry-After', String(Math.ceil(((limited ? window.end : nextSweep) - t) / 1000)));
       return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
     }
     window.count++;

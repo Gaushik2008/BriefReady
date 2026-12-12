@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import BriefEditor from '../src/components/BriefEditor.jsx';
 import { labelRequest } from '../src/engine/labeller.js';
-import { createBrief, editItem, toggleDone, addManualItem, removeManualItem, restoreItem } from '../src/engine/brief.js';
+import { createBrief, editItem, toggleDone, addManualItem, removeManualItem, restoreItem, updateDraft } from '../src/engine/brief.js';
 
 const text = 'We need an online store for our bakery, launch by 15 March, budget ₹50,000.';
 const rows = labelRequest(text, [
@@ -50,6 +50,14 @@ describe('brief (confirmed only)', () => {
     brief = addManualItem(brief, 'Support', 'One week');
     brief = addManualItem(removeManualItem(brief, removed), 'Content', 'Client provides copy');
     expect(new Set(brief.map(({ id }) => id)).size).toBe(2);
+  });
+  it('restores an edit and checkmark when undo restores the original evidence', () => {
+    const original = labelRequest('Need 5 pages.').rows;
+    const revised = labelRequest('Actually 7 pages.').rows;
+    const items = toggleDone(editItem(createBrief(original), 'scope', 'Five pages per agreement'), 'scope');
+    const updated = updateDraft({ items, history: new Map() }, revised);
+    expect(updated.items[0]).toMatchObject({ text: '7 pages', done: false });
+    expect(updateDraft(updated, original).items[0]).toMatchObject({ text: 'Five pages per agreement', done: true });
   });
 });
 
