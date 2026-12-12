@@ -1,6 +1,9 @@
 // The master-prompt scenarios, run through the real pipeline: analyse (rules, fallback or mocked AI) -> type -> topics -> questions.
-import { describe, it, expect, vi } from 'vitest';
-import { analyse } from '../src/engine/analyse.js';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { analyse, clearAnalysisCache } from '../src/engine/analyse.js';
+
+// The analysis cache is per tab; each test must start without answers cached by another test.
+beforeEach(() => clearAnalysisCache());
 import { detectProjectType, coverTopics, topicQuestions } from '../src/engine/projectTypes.js';
 import { buildQuestions } from '../src/engine/questions.js';
 

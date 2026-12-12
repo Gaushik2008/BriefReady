@@ -37,6 +37,34 @@ function levenshtein(a, b) {
   return prev[b.length];
 }
 
+// Same answer as similarity(a, b) >= threshold, but cheap: a length gate rejects most windows outright, and the
+// edit-distance rows stop as soon as the distance must exceed what the threshold allows. Returns 0 below it.
+export function similarityAtLeast(a, b, threshold) {
+  const len = Math.max(a.length, b.length);
+  if (len === 0) return 1;
+  const k = Math.floor((1 - threshold) * len + 1e-9);
+  if (Math.abs(a.length - b.length) > k) return 0;
+  const INF = k + 1;
+  let prev = new Array(b.length + 1);
+  let cur = new Array(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j <= k ? j : INF;
+  for (let i = 1; i <= a.length; i++) {
+    cur.fill(INF);
+    if (i <= k) cur[0] = i;
+    let rowMin = cur[0];
+    const lo = Math.max(1, i - k);
+    const hi = Math.min(b.length, i + k);
+    for (let j = lo; j <= hi; j++) {
+      const v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      cur[j] = v > INF ? INF : v;
+      if (cur[j] < rowMin) rowMin = cur[j];
+    }
+    if (rowMin > k) return 0;
+    [prev, cur] = [cur, prev];
+  }
+  return prev[b.length] <= k ? 1 - prev[b.length] / len : 0;
+}
+
 export function similarity(a, b) {
   const len = Math.max(a.length, b.length);
   return len === 0 ? 1 : 1 - levenshtein(a, b) / len;
@@ -63,7 +91,7 @@ function findFragment(textTokens, fragment, from) {
   for (const n of new Set([q.length, q.length + 1, q.length - 1])) {
     if (n < 1) continue;
     for (let i = from; i + n <= textTokens.length; i++) {
-      const sim = similarity(target, textTokens.slice(i, i + n).join(' '));
+      const sim = similarityAtLeast(target, textTokens.slice(i, i + n).join(' '), SIMILARITY_THRESHOLD);
       if (sim >= SIMILARITY_THRESHOLD && (!best || sim > best.sim)) best = { sim, end: i + n };
     }
   }

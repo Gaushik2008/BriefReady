@@ -468,3 +468,21 @@ Planned research that feeds these targets:
 ---
 
 *BriefReady is an advisory tool. The risk score and draft brief help you decide what to ask before quoting; they are not a contract and do not replace your judgment.*
+
+## Performance
+
+Measured on a laptop with Node, not guessed:
+
+| Work | Time |
+|---|---|
+| Rules + validator on a 4000-character request with 12 invalid quotes | about 11 ms |
+| Rendering every results panel (server render, all components) | about 5 ms in total |
+| Production bundle | about 77 kB gzipped |
+
+So the page itself is not what makes it feel slow. The wait is the AI call. What the app does about it:
+
+- **Quick read first.** The exact numbers, dates and vague words are shown immediately (no network). The AI result replaces it when it arrives, and the page says "Refining with AI...". Replies are blocked until then, so refining never overwrites anything you did.
+- **Repeat requests are instant.** An AI answer for a text already checked in this tab is cached in memory.
+- **Fails fast.** The function stops waiting on the model after `LLM_TIMEOUT_MS` (default 20000) and the page keeps the quick read with a notice.
+- **Faster model settings** (optional, in the environment, no code change): `LLM_MAX_TOKENS` (default 2000) and `LLM_EXTRA_BODY`, a JSON object merged into the model request, for example `{"chat_template_kwargs":{"enable_thinking":false}}` to turn off reasoning on models that support it. That parameter is model-specific and not verified for every model: run `npm run live-check` after setting it. The biggest single lever is the model itself: a smaller, non-reasoning model answers in a fraction of the time.
+- The bounded edit-distance in the validator is property-tested against the plain version (3000 random pairs, zero disagreements).

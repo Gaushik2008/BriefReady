@@ -20,6 +20,7 @@ import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
 import { analyse } from './engine/analyse.js';
+import { analyseProgressive } from './engine/progressive.js';
 import { createBrief, mergeBrief } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
@@ -57,6 +58,8 @@ export default function App() {
   const resultsRef = useRef(null);
   const firstResult = useRef(false);
   const inFlight = useRef(false);
+  const runToken = useRef(0);
+  const [refining, setRefining] = useState(false);
   const [tab, setTab] = useState('overview');
   const [editing, setEditing] = useState(false);
 
@@ -102,23 +105,41 @@ export default function App() {
   async function run(text) {
     if (inFlight.current) return; // ignore a second click while a request is running
     inFlight.current = true;
+    const token = ++runToken.current;
     setBusy(true);
     setError(null);
     setReplyError(null);
     try {
-      const r = await analyse(text);
-      setResult(r);
-      setLoop(createLoop(r.rows, r.text));
-      setBrief(createBrief(r.rows));
-      setTab('overview');
-      setEditing(false);
+      const { fast, full, error: aiError } = await analyseProgressive(text, {
+        isCurrent: () => token === runToken.current,
+        onFast: (f) => {
+          // The quick read appears immediately; the AI refinement replaces it when it arrives.
+          setResult(f);
+          setLoop(createLoop(f.rows, f.text));
+          setBrief(createBrief(f.rows));
+          setTab('overview');
+          setEditing(false);
+          setRefining(true);
+        },
+      });
+      if (full) {
+        setResult(full);
+        setLoop(createLoop(full.rows, full.text));
+        setBrief((old) => mergeBrief(old, full.rows));
+      } else if (aiError) {
+        // Keep the quick read on screen and say what went wrong; do not throw the work away.
+        setError(aiError.fatal ? aiError.message || 'The request was rejected.' : null);
+        if (!aiError.fatal) setResult({ ...fast, notice: fast.notice ?? 'AI extraction is unavailable right now. Showing the exact numbers and dates found by rules only, plus vague words flagged by keyword checks.' });
+      }
     } catch (e) {
+      // Input was empty or too long: nothing to show yet.
       setResult(null);
       setLoop(null);
       setBrief([]);
       setError(e.message || 'Something went wrong. Try again.');
     } finally {
       inFlight.current = false;
+      setRefining(false);
       setBusy(false);
     }
   }
@@ -209,7 +230,7 @@ export default function App() {
         <div className="mt-4 space-y-3">
           {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
           {result?.notice && <p role="status" className="rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-yellow-900">{result.notice}</p>}
-          {busy && !loop && <p role="status" className="text-sm text-slate-600">Reading the request...</p>}
+          {refining && loop && <p role="status" className="text-sm text-slate-600">Quick read from exact numbers and keywords. Refining with AI...</p>}
         </div>
 
         <div id="results" ref={resultsRef} tabIndex={-1} className="outline-none">

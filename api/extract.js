@@ -3,6 +3,17 @@ import { buildMessages, parseModelJson, PROMPT_VERSION } from '../src/engine/ext
 
 const NIM_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
+// Optional JSON merged into the model request, e.g. {"chat_template_kwargs":{"enable_thinking":false}} to turn off
+// reasoning on models that support it. Set in the environment so it needs no code change. Ignored if it is not valid JSON.
+function extraBody(env) {
+  try {
+    const x = env.LLM_EXTRA_BODY ? JSON.parse(env.LLM_EXTRA_BODY) : {};
+    return x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  } catch {
+    return {};
+  }
+}
+
 export function createHandler({ fetchImpl = fetch, env = process.env, now = () => Date.now() } = {}) {
   const hits = new Map(); // ip -> request timestamps (best effort per instance)
 
@@ -45,7 +56,8 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
       const upstream = await fetchImpl(NIM_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model, messages: buildMessages(text), temperature: 0, max_tokens: 2000 }),
+        body: JSON.stringify({ model, messages: buildMessages(text), temperature: 0, max_tokens: Number(env.LLM_MAX_TOKENS) || 2000, ...extraBody(env) }),
+        signal: AbortSignal.timeout(Number(env.LLM_TIMEOUT_MS) || 20000), // fail cleanly before the platform kills the function
       });
       if (!upstream.ok) return res.status(502).json({ error: 'The extraction service failed. Try again.' });
       const data = await upstream.json();
