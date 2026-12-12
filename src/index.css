@@ -20,5 +20,8 @@
   #client-brief, #client-brief * { visibility: visible; }
   #client-brief { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; padding: 0; }
   .no-print { display: none !important; }
+  [role='tabpanel'] { display: none !important; }
+  #panel-brief { display: block !important; }
+  #panel-brief > *:not(:has(#client-brief)) { display: none !important; }
   @page { margin: 18mm; }
 }

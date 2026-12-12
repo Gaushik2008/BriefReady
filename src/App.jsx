@@ -12,6 +12,8 @@ import { detectProjectType, coverTopics, topicQuestions } from './engine/project
 import { riskFactors } from './engine/evidence.js';
 import { assessReadiness } from './engine/readiness.js';
 import { buildClientBrief, toClientMarkdown } from './engine/clientBrief.js';
+import Tabs from './components/Tabs.jsx';
+import SummaryStrip from './components/SummaryStrip.jsx';
 import ReadinessPanel from './components/ReadinessPanel.jsx';
 import ClientBrief from './components/ClientBrief.jsx';
 import ReplyLoop from './components/ReplyLoop.jsx';
@@ -55,6 +57,8 @@ export default function App() {
   const resultsRef = useRef(null);
   const firstResult = useRef(false);
   const inFlight = useRef(false);
+  const [tab, setTab] = useState('understand');
+  const [editing, setEditing] = useState(false);
 
   const rows = useMemo(() => (loop ? currentRows(loop) : []), [loop]);
   const { counts, risk } = useMemo(() => (loop ? summarise(rows) : {}), [loop, rows]);
@@ -106,6 +110,8 @@ export default function App() {
       setResult(r);
       setLoop(createLoop(r.rows, r.text));
       setBrief(createBrief(r.rows));
+      setTab('understand');
+      setEditing(false);
     } catch (e) {
       setResult(null);
       setLoop(null);
@@ -135,70 +141,134 @@ export default function App() {
     }
   }
 
+  const tabs = [
+    { id: 'understand', label: 'Understand' },
+    { id: 'ask', label: 'Ask the client', badge: loop ? questions.length + pendingConflicts.length : null },
+    { id: 'brief', label: 'Brief', badge: loop ? `${readiness.percent}%` : null },
+  ];
+  const go = (id) => {
+    setTab(id);
+    document.getElementById('results')?.scrollIntoView({ block: 'start' });
+  };
+  const NextButton = ({ to, children }) => (
+    <div className="no-print flex justify-end border-t border-stone-300 pt-6">
+      <button type="button" onClick={() => go(to)} className="rounded bg-accent px-5 py-2.5 font-medium text-white">{children}</button>
+    </div>
+  );
+
   return (
     <>
       <a href="#results" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">
         Skip to results
       </a>
-    <main className="mx-auto max-w-4xl space-y-8 px-5 py-8 sm:px-8">
-      <header>
-        <h1 className="text-5xl font-bold tracking-tight text-ink">BriefReady</h1>
-        <p className="mt-2 font-serif text-xl text-accent">Most tools fill in the blanks. BriefReady refuses to.</p>
-      </header>
+      <main className="mx-auto max-w-5xl px-5 pb-16 pt-8 sm:px-8">
+        <header className="no-print">
+          <h1 className={`font-serif font-bold tracking-tight text-ink ${loop ? 'text-3xl' : 'text-5xl'}`}>BriefReady</h1>
+          {!loop && (
+            <>
+              <p className="mt-2 font-serif text-2xl text-accent">Most tools fill in the blanks. BriefReady refuses to.</p>
+              <p className="mt-4 max-w-2xl text-lg text-ink">
+                Paste a vague client request. See what they actually said, in their own words, what is vague, and what they never mentioned.
+              </p>
+            </>
+          )}
+        </header>
 
-      <RequestInput onSubmit={run} busy={busy} />
+        {loop && (
+          <div className="no-print mt-4 flex items-center gap-3 border-b border-stone-300 pb-3 text-sm">
+            <span className="shrink-0 font-semibold text-ink">Request</span>
+            <span className="min-w-0 flex-1 truncate font-serif text-base text-stone-600">{result?.text}</span>
+            <button type="button" aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="shrink-0 rounded border border-stone-400 bg-white px-3 py-1.5 text-ink hover:border-accent">
+              {editing ? 'Close' : 'Edit request'}
+            </button>
+          </div>
+        )}
 
-      {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
-      {result?.notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-amber-900">{result.notice}</p>}
-
-      {busy && !loop && <p role="status" className="text-sm text-stone-600">Reading the request...</p>}
-      <div id="results" ref={resultsRef} tabIndex={-1} className="space-y-8 outline-none">
-      {loop && (
-        <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
-          <AnnotatedRequest text={result?.text ?? ''} rows={rows} />
-          <RiskMeter counts={counts} risk={risk} />
+        <div id="request-box" hidden={Boolean(loop) && !editing} className="no-print mt-6">
+          <RequestInput onSubmit={run} busy={busy} />
         </div>
-      )}
 
-      {conflicts.length > 0 && (
-        <section role="alert" className="rounded border border-red-300 bg-red-50 p-4 text-sm text-red-900" aria-labelledby="conflict-title">
-          <h2 id="conflict-title" className="font-semibold">The request contradicts itself</h2>
-          <ul className="mt-1 list-disc pl-5">
-            {conflicts.map((c) => (
-              <li key={c.id}>
-                {c.label}: {c.quotes.map((q, i) => (<span key={q}>{i > 0 && ' and '}<q>{q}</q></span>))}. Ask which applies before quoting.
+        {!loop && (
+          <ol className="no-print mt-10 grid gap-6 border-t border-stone-300 pt-6 sm:grid-cols-3">
+            {[
+              ['Paste', 'A line or two from an email, WhatsApp message or call notes.'],
+              ['Read', 'What was stated, what is vague and what was never said, each tied to the client\'s own words.'],
+              ['Ask', 'Send the questions, paste the reply, and watch the brief firm up. Changes and conflicts are flagged, never silent.'],
+            ].map(([t, d], i) => (
+              <li key={t}>
+                <span className="font-serif text-4xl font-bold text-accent" aria-hidden="true">{i + 1}</span>
+                <h2 className="mt-1 font-serif text-xl font-bold text-ink">{t}</h2>
+                <p className="mt-1 text-sm text-stone-600">{d}</p>
               </li>
             ))}
-          </ul>
-        </section>
-      )}
-      {loop && <DecisionTable rows={rows} droppedCount={result?.droppedCount ?? 0} />}
-      {loop && <ReadinessPanel readiness={readiness} />}
-      {loop && <RiskFactors factors={factors} />}
-      {loop && <ProjectChecklist type={type} topics={topics} />}
-      {loop && <Readings readings={buildReadings(rows)} />}
-      {loop && <QuestionList questions={questions} />}
-      {loop && <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />}
-      {loop && clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => downloadText('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
-      {loop && boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
-      {loop && <BriefEditor brief={brief} onChange={setBrief} />}
-      {loop && (
-        <DownloadBrief
-          data={buildExport({
-            request: result?.text ?? '',
-            rows,
-            risk,
-            brief,
-            questions,
-            trail,
-            boundaries,
-            criteria,
-            generatedAt: new Date().toISOString().slice(0, 10),
-          })}
-        />
-      )}
-      </div>
-    </main>
+          </ol>
+        )}
+
+        <div className="mt-4 space-y-3">
+          {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
+          {result?.notice && <p role="status" className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-amber-900">{result.notice}</p>}
+          {busy && !loop && <p role="status" className="text-sm text-stone-600">Reading the request...</p>}
+        </div>
+
+        <div id="results" ref={resultsRef} tabIndex={-1} className="outline-none">
+          {loop && (
+            <>
+              <SummaryStrip risk={risk} counts={counts} readiness={readiness} />
+              <Tabs tabs={tabs} active={tab} onChange={setTab} label="Workflow" />
+
+              <div role="tabpanel" id="panel-understand" aria-labelledby="tab-understand" hidden={tab !== 'understand'} className="space-y-8 pt-8">
+                {conflicts.length > 0 && (
+                  <section role="alert" className="rounded border border-red-300 bg-red-50 p-4 text-sm text-red-900" aria-labelledby="conflict-title">
+                    <h2 id="conflict-title" className="font-semibold">The request contradicts itself</h2>
+                    <ul className="mt-1 list-disc pl-5">
+                      {conflicts.map((c) => (
+                        <li key={c.id}>
+                          {c.label}: {c.quotes.map((q, i) => (<span key={q}>{i > 0 && ' and '}<q>{q}</q></span>))}. Ask which applies before quoting.
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
+                  <AnnotatedRequest text={result?.text ?? ''} rows={rows} />
+                  <RiskMeter counts={counts} risk={risk} />
+                </div>
+                <DecisionTable rows={rows} droppedCount={result?.droppedCount ?? 0} />
+                <RiskFactors factors={factors} />
+                <Readings readings={buildReadings(rows)} />
+                <NextButton to="ask">Next: ask the client</NextButton>
+              </div>
+
+              <div role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" hidden={tab !== 'ask'} className="space-y-8 pt-8">
+                <QuestionList questions={questions} />
+                <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />
+                <ProjectChecklist type={type} topics={topics} />
+                <NextButton to="brief">Next: build the brief</NextButton>
+              </div>
+
+              <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden={tab !== 'brief'} className="space-y-8 pt-8">
+                <ReadinessPanel readiness={readiness} />
+                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => downloadText('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
+                {boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
+                <BriefEditor brief={brief} onChange={setBrief} />
+                <DownloadBrief
+                  data={buildExport({
+                    request: result?.text ?? '',
+                    rows,
+                    risk,
+                    brief,
+                    questions,
+                    trail,
+                    boundaries,
+                    criteria,
+                    generatedAt: new Date().toISOString().slice(0, 10),
+                  })}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      </main>
     </>
   );
 }
