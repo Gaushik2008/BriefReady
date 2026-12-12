@@ -4,6 +4,13 @@ import { analyse, MAX_INPUT_CHARS } from '../src/engine/analyse.js';
 const ok = (items) => vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ items }) }));
 
 describe('analyse', () => {
+  it.each([null, {}, { items: {} }, { items: [null] }])('falls back on malformed success payload %s', async (payload) => {
+    const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => payload }));
+    const result = await analyse('Budget £900', { fetchImpl });
+    expect(result.notice).toContain('rules only');
+    expect(result.statuses.budget).toBe('confirmed');
+  });
+
   it('combines AI items with rules', async () => {
     const f = ok([{ decision: 'type', status: 'confirmed', quote: 'online store', source: 'llm' }]);
     const r = await analyse('We need an online store, launch by 15 March, budget \u20B950,000.', { fetchImpl: f });

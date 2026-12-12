@@ -1,5 +1,7 @@
 // The client-facing brief. Built only from what the client said and what is still open:
 // every statement quotes the client, or says "To be confirmed". Nothing is assumed or filled in.
+import { markdownLine, markdownQuote } from './markdown.js';
+
 const TBC = 'To be confirmed';
 
 const quoteOf = (rows, id) => rows.find((r) => r.id === id && r.status === 'confirmed' && r.quote)?.quote ?? null;
@@ -35,13 +37,13 @@ export function buildClientBrief({ request, rows, boundaries, criteria = [], top
   };
 }
 
-const q = (s) => `"${s}"`;
+const q = (s) => `"${markdownLine(s)}"`;
 
 export function toClientMarkdown(d) {
   const out = [`# ${d.title}`, ''];
   if (d.generatedAt) out.push(`Date: ${d.generatedAt}`);
-  if (d.preparedBy) out.push(`Prepared by: ${d.preparedBy}`);
-  out.push('', '## 1. Project overview', '', ...d.overview.request.split('\n').map((l) => `> ${l}`), '', `**Project type:** ${d.overview.type}`, '');
+  if (d.preparedBy) out.push(`Prepared by: ${markdownLine(d.preparedBy)}`);
+  out.push('', '## 1. Project overview', '', ...markdownQuote(d.overview.request), '', `**Project type:** ${markdownLine(d.overview.type)}`, '');
   out.push('## 2. Confirmed requirements', '', ...(d.confirmed.length ? d.confirmed.map((c) => `- **${c.label}:** ${q(c.quote)}`) : ['- _Nothing confirmed yet._']), '');
   out.push('## 3. Unclear requirements', '', ...(d.unclear.length ? d.unclear.map((u) => `- **${u.label}:** ${u.quote ? `the client said ${q(u.quote)}, which needs a precise answer` : TBC}`) : ['- _None._']), '');
   out.push('## 4. Missing information', '', ...(d.missing.length ? d.missing.map((m) => `- ${m}: not stated`) : ['- _None._']), '');
@@ -50,8 +52,8 @@ export function toClientMarkdown(d) {
   out.push('## 7. Deliverables', '', ...(d.deliverables.length ? d.deliverables.map((x) => `- ${q(x)}`) : [`- ${TBC}`]), '');
   out.push('## 8. Timeline', '', d.timeline === TBC ? TBC : q(d.timeline), '');
   out.push('## 9. Budget', '', d.budget === TBC ? TBC : q(d.budget), '');
-  out.push('## 10. Acceptance criteria (draft)', '', ...(d.acceptance.length ? d.acceptance.map((a) => `- ${a}`) : [`- ${TBC}`]), '');
-  out.push('## 11. Open decisions', '', ...(d.openDecisions.length ? d.openDecisions.map((o) => `- ${o}`) : ['- _None._']), '');
+  out.push('## 10. Acceptance criteria (draft)', '', ...(d.acceptance.length ? d.acceptance.map((a) => `- ${markdownLine(a)}`) : [`- ${TBC}`]), '');
+  out.push('## 11. Open decisions', '', ...(d.openDecisions.length ? d.openDecisions.map((o) => `- ${markdownLine(o)}`) : ['- _None._']), '');
   out.push('## 12. Client approval', '', d.approval, '', 'Client name: ______________________', '', 'Signature: ________________________', '', 'Date: _____________________________', '');
   out.push('---', `_${d.disclaimer}_`, '');
   return out.join('\n');
