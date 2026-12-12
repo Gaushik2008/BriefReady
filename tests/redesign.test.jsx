@@ -39,9 +39,9 @@ describe('App landing state', () => {
   const out = renderToStaticMarkup(<App />);
   it('renders without crashing and shows the three-step explainer and the paste box', () => {
     expect(out).toContain('BriefReady');
-    expect(out).toContain('Check this request');
-    for (const w of ['Paste', 'Read', 'Ask']) expect(out).toContain(`>${w}<`);
-    expect(out).toContain('Most tools fill in the blanks');
+    expect(out).toContain('Analyze request');
+    for (const step of ['Paste', 'Read', 'Ask']) expect(out).toContain(`</span>${step}</h2>`);
+    expect(out).toContain('No quote, no guess.');
   });
   it('shows no results chrome before an analysis', () => {
     expect(out).not.toContain('role="tablist"');

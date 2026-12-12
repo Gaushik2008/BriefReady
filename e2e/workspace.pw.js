@@ -1,0 +1,167 @@
+import { readFile } from 'node:fs/promises';
+import { test, expect } from '@playwright/test';
+
+const REQUEST = 'Build a website with 5 pages and a dark theme.';
+
+async function start(page, text = REQUEST) {
+  await page.getByLabel('Client request', { exact: true }).fill(text);
+  await page.getByRole('button', { name: 'Analyze request' }).click();
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+}
+
+for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'px', async ({ page }, testInfo) => {
+  const errors = [];
+  await page.setViewportSize({ width, height: 900 });
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async (text) => { window.copiedQuestions = text; },
+    } });
+  });
+  await page.route('**/api/extract', (route) => route.fulfill({ json: { items: [] } }));
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to client request' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('Client request', { exact: true })).toBeFocused();
+  await start(page);
+  await expect(page.locator('#results')).toBeFocused();
+  await expect(page.getByRole('rowheader')).toHaveCount(7);
+  await expect(page.getByRole('row', { name: /Scope/ })).toContainText('5 pages');
+  await page.getByRole('row', { name: /Scope/ }).getByRole('button', { name: 'Why?' }).click();
+  await expect(page.locator('#why-scope')).toBeVisible();
+  await testInfo.attach('workspace', { body: await page.screenshot(), contentType: 'image/png' });
+
+  await page.getByRole('tab', { name: 'Scope' }).click();
+  await page.getByRole('textbox', { name: 'Scope', exact: true }).fill('Five approved pages');
+  await page.getByRole('checkbox', { name: 'Mark Scope as checked' }).check();
+  await page.getByRole('tab', { name: 'Overview' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: /^Questions/ })).toBeFocused();
+  await page.getByRole('button', { name: 'Copy all' }).click();
+  await expect(page.getByRole('status').getByText('Copied all questions.')).toBeVisible();
+  const all = await page.evaluate(() => window.copiedQuestions);
+  expect(all).toContain('Budget:');
+  await page.getByRole('button', { name: 'Copy P1 only' }).click();
+  const important = await page.evaluate(() => window.copiedQuestions);
+  expect(important).toContain('Budget:');
+  expect(important.length).toBeLessThan(all.length);
+  const before = await page.getByRole('region', { name: 'Summary' }).innerText();
+  await page.getByLabel('Client reply', { exact: true }).fill('Budget £1,250. Launch by 15 March. Actually 7 pages.');
+  await page.getByRole('button', { name: 'Update from reply' }).click();
+  await expect(page.getByText('Audit trail', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Summary' })).not.toHaveText(before);
+  await page.getByRole('button', { name: /Undo:.*Budget/ }).click();
+  await expect(page.getByRole('button', { name: /Redo:.*Budget/ })).toBeVisible();
+  await page.getByRole('button', { name: /Redo:.*Budget/ }).click();
+
+  const scopeInput = page.getByRole('textbox', { name: /^Scope/ });
+  const scopeCheck = page.getByRole('checkbox', { name: 'Mark Scope as checked' });
+  await page.getByRole('tab', { name: 'Scope' }).click();
+  await expect(scopeInput).toHaveValue('7 pages');
+  await expect(scopeCheck).not.toBeChecked();
+  await page.getByRole('tab', { name: /^Questions/ }).click();
+  await page.getByRole('button', { name: /Undo:.*Scope/ }).click();
+  await page.getByRole('tab', { name: 'Scope' }).click();
+  await expect(scopeInput).toHaveValue('Five approved pages');
+  await expect(scopeCheck).toBeChecked();
+  await page.getByRole('tab', { name: /^Brief/ }).click();
+  for (const [label, name] of [['Download Markdown', 'briefready-brief.md'], ['Download text', 'briefready-brief.txt']]) {
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: label, exact: true }).click()]);
+    expect(file.suggestedFilename()).toBe(name);
+    const contents = await readFile(await file.path(), 'utf8');
+    expect(contents).toContain('Five approved pages');
+    expect(contents).toContain('£1,250');
+    expect(contents).toContain('Reply 1');
+  }
+  const [clientBrief] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download client Markdown' }).click(),
+  ]);
+  expect(clientBrief.suggestedFilename()).toBe('briefready-client-brief.md');
+  await page.evaluate(() => {
+    window.print = () => { window.printed = Boolean(document.querySelector('#client-brief')); };
+    URL.createObjectURL = () => { throw new Error('Browser rejected blob'); };
+  });
+  await page.getByRole('button', { name: 'Save as PDF' }).click();
+  expect(await page.evaluate(() => window.printed)).toBe(true);
+  await page.getByRole('button', { name: 'Download text', exact: true }).click();
+  await expect(page.getByText(/Could not start the download/)).toBeVisible();
+  await page.getByRole('tab', { name: 'Details' }).click();
+  await expect(page.getByText('Two readings of the gaps')).toBeVisible();
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.getByRole('button', { name: 'New analysis' }).click();
+  await expect(page.getByRole('tablist')).toBeVisible();
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.getByRole('button', { name: 'New analysis' }).click();
+  await expect(page.getByLabel('Client request', { exact: true })).toHaveValue('');
+  await expect(page.getByLabel('Client request', { exact: true })).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
+test('invalid input, single submission, replacement failure and clipboard failure', async ({ page }) => {
+  let calls = 0;
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('denied'); } } });
+  });
+  await page.route('**/api/extract', async (route) => {
+    calls++;
+    if (calls === 1) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      await route.abort('failed');
+    } else if (calls === 2) {
+      await route.fulfill({ status: 429, json: { error: 'Try again shortly.' } });
+    } else {
+      await route.fulfill({ status: 504, json: { error: 'Provider timed out.' } });
+    }
+  });
+  await page.goto('/');
+  const input = page.getByLabel('Client request', { exact: true });
+  const submit = page.getByRole('button', { name: 'Analyze request' });
+  await expect(submit).toBeDisabled();
+  await input.fill('    ');
+  await expect(submit).toBeDisabled();
+  await input.fill('x'.repeat(4001));
+  await expect(submit).toBeDisabled();
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await input.fill(REQUEST + ' <example>');
+  await submit.dblclick();
+  await expect(page.getByText(/rules only/)).toBeVisible();
+  expect(calls).toBe(1);
+  await expect(page.locator('example')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Edit request' }).click();
+  await input.fill('Need a new brief');
+  page.once('dialog', (dialog) => dialog.accept());
+  await submit.click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+  await expect(input).toHaveValue('Need a new brief');
+  const decide = async (dialog) => {
+    if (dialog.message().includes('rules-only results')) await dialog.dismiss();
+    else await dialog.accept();
+  };
+  page.on('dialog', decide);
+  await submit.click();
+  await expect(page.getByRole('alert')).toContainText('Your current draft is still open');
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+  await expect(input).toHaveValue('Need a new brief');
+  page.off('dialog', decide);
+  await page.getByRole('tab', { name: /^Questions/ }).click();
+  await page.getByRole('button', { name: 'Copy all' }).click();
+  await expect(page.getByText(/Copy was blocked/)).toBeVisible();
+});
+
+test('all work areas fit the responsive width matrix', async ({ page }, testInfo) => {
+  await page.route('**/api/extract', (route) => route.fulfill({ json: { items: [] } }));
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto('/');
+  await testInfo.attach('landing-320', { body: await page.screenshot(), contentType: 'image/png' });
+  await start(page, 'Need a dark theme, 5 pages. ' + '超'.repeat(600));
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: width === 768 ? 430 : 900 });
+    for (const tab of [/^Overview/, /^Questions/, /^Brief/, /^Scope/, /^Details/]) {
+      await page.getByRole('tab', { name: tab }).click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), String(width) + String(tab)).toBeLessThanOrEqual(width);
+    }
+  }
+});

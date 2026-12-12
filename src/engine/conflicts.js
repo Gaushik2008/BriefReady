@@ -28,6 +28,7 @@ export function internalConflicts(text) {
 export function conflictQuestions(conflicts) {
   return conflicts.map((c) => ({
     id: c.id,
+    decision: c.decision,
     label: `${c.label} (conflict)`,
     priority: 'P1',
     status: 'unclear',

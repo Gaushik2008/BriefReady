@@ -37,7 +37,7 @@ describe('Scenario 1: extremely vague request', () => {
     const r = await run(text);
     const ids = r.questions.map((q) => q.id);
     expect(ids).toEqual(expect.arrayContaining(['deadline', 'scope', 'budget', 'content', 'style']));
-    expect(r.questions.find((q) => q.id === 'scope').text).toMatch(/pages and features/);
+    expect(r.questions.find((q) => q.id === 'scope').text).toMatch(/pages, screens or features.*first release/);
   });
 });
 

@@ -4,7 +4,9 @@
 
 Paste a client's project request and get a draft brief that separates what was **stated** from what is **vague** or **missing**, with every stated point tied to the client's own words.
 
-**Team:** SoloLeveling · **Lead & developer:** Gaushik Kumar G · **Status:** Phases 0 to 3 built and tested; Phase 4 (real-user testing, deploy) pending
+**Team:** SoloLeveling · **Lead & developer:** Gaushik Kumar G
+
+See the [development report](DEVELOPMENT_REPORT.md) for the release baseline, verification and rollout checklist.
 
 ---
 
@@ -68,7 +70,7 @@ Given a client's pasted request, BriefReady:
 4. Produces a **prioritised list of questions** to send the client as they are.
 5. Lets you paste the client's reply and see exactly what changed, with an audit trail.
 
-**Core rule: no quote, no guess.** Nothing is invented. Gaps are shown as *Missing* and read "To be confirmed".
+**Core rule: no quote, no guess.** Extracted decisions carry source text, or they stay *Missing* and read "To be confirmed". Review how each quote was interpreted before relying on it.
 
 ## 3. Who It Is For
 
@@ -205,11 +207,12 @@ The validator must avoid false drops while still blocking invented requirements.
 
 | Case | Behaviour |
 |---|---|
-| Typo, odd spacing, curly quotes | Text and quote are normalised (case, spaces, punctuation, Unicode), then fuzzy-matched at **90% similarity or better**. Kept and marked "approximate match". |
-| Inflection ("pay" vs "payments") | Words are compared by stem so a changed ending still matches. The brief always shows the original words from the request. |
-| Split phrase ("launch … by 15 March") | A quote may be up to **two fragments joined by "…"**. Each must match, in order. |
-| Invented requirement ("needs a booking system") | No fragment found, so the item is dropped. "2 items dropped" is shown; the user can add one by hand. |
-| Numbers and dates ("8 sections" vs "3 sections") | Any fragment containing a digit must match exactly. One changed digit is a different fact, not a typo, so it is never fuzzy-matched. |
+| Case, whitespace and Unicode presentation | Matching accepts formatting equivalents and returns a slice of the original request. |
+| Changed words, even small edits | Rejected. The validator does not use stemming or edit distance. |
+| Split phrase ("launch … by 15 March") | At most two fragments must occur in order. The displayed evidence includes the original words between them. |
+| Unrelated or invented evidence | Rejected when the quote is absent or the category check detects a mismatch. The results include the drop count. |
+| Quantities, dates and currencies | The comparison preserves signs, currency symbols and date separators. Recognised thousands grouping may be normalised. |
+| Ambiguous or disputed evidence | Rules and contextual checks use Unclear for detected alternatives, negation and qualifiers. They are heuristic and can miss unusual phrasing. |
 
 ## 9. Reply Loop and Audit Trail
 
@@ -278,10 +281,10 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 |---|---|
 | Front end | React + Vite + Tailwind CSS |
 | Back end | One Vercel serverless function |
-| LLM | One LLM API (NVIDIA NIM planned), strict JSON output, provider swappable |
+| LLM | NVIDIA NIM chat completions, bounded response and validated JSON |
 | Deterministic logic | Rules for numbers, dates, currencies, page counts |
 | Hosting | Vercel |
-| Sharing | Copy, email and WhatsApp share links (no inbox access) |
+| Sharing | Copy questions for email or messaging, download Markdown or text, or print the client brief to PDF |
 
 **Data sources:** only the text the user pastes (held in memory), the fixed seven-decision checklist, and PMI figures on the evidence slides. No scraping, no stored client data.
 
@@ -289,14 +292,14 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 
 | Area | Commitments |
 |---|---|
-| **Privacy** | Nothing stored: no accounts, no database. Warning not to paste passwords, keys or personal data. Use an LLM setting that does not train on API data. |
-| **Security** | API key stays in the serverless function. HTTPS only, input length cap, rate limit. Pasted text is treated as data, never instructions (prompt-injection safe). Output rendered as plain text. |
-| **Accuracy** | Validator drops any item whose quote is not in the request. Dropped items are counted and shown. Missing items read "To be confirmed". |
+| **Privacy** | BriefReady has no accounts, database, request logging or browser persistence. When enabled, extraction sends text to NVIDIA. Check your provider agreement and retention settings before processing sensitive client material. |
+| **Security** | Server-side credentials, same-origin browser calls, JSON-only input, request and response caps, timeouts, bounded per-instance rate limit and plain-text rendering. JSON separation and evidence checks reduce prompt injection risk. They do not provide immunity. |
+| **Accuracy** | Original quote spans and category checks catch unsupported evidence. Read each quote and clarify contradictions before quoting. Missing items read "To be confirmed". |
 | **Human oversight** | Every line is editable. Nothing is sent automatically; the user copies and sends. The risk score advises; the user decides whether to quote. |
 
 ## 14. Getting Started
 
-> Without `NVIDIA_API_KEY` and `LLM_MODEL` the app still runs, using the deterministic rules only, and says so on screen. Run `npm test` before every push.
+Use Node.js 22. Without `NVIDIA_API_KEY` and `LLM_MODEL`, deterministic rules and keywords still work and the UI shows a fallback notice.
 
 ```bash
 # 1. Clone
@@ -304,7 +307,7 @@ git clone https://github.com/Gaushik2008/BriefReady.git
 cd BriefReady
 
 # 2. Install
-npm install
+npm ci
 
 # 3. Configure environment (never commit this file)
 cp .env.example .env
@@ -317,14 +320,20 @@ npx vercel dev
 npm run build
 ```
 
-Environment variables (proposed):
+`npm run dev` runs the UI in rules-only mode without Vercel. The Vercel CLI links the app and serves both the UI and API. Set server variables on the intended Vercel environment (Preview or Production) and keep the key out of any `VITE_*` variable.
+
+Server environment variables:
 
 | Variable | Purpose |
 |---|---|
 | `NVIDIA_API_KEY` | LLM provider key; server-side only |
-| `LLM_MODEL` | Model name and version, logged on selection |
-| `MAX_INPUT_CHARS` | Input length cap |
-| `RATE_LIMIT_PER_MIN` | Per-client rate limit |
+| `LLM_MODEL` | Model ID enabled for the NVIDIA NIM account |
+| `MAX_INPUT_CHARS` | Optional server cap, default and maximum 4,000 UTF-16 code units |
+| `RATE_LIMIT_PER_MIN` | Optional requests per minute per IP and function instance, default 10, maximum 120 |
+
+Run `npm run lint`, `npm test`, and `npm run build` before a pull request. For browser tests, run `npx playwright install chromium` and `npm run test:e2e`. With Firefox and WebKit installed, run `E2E_ALL_BROWSERS=1 npm run test:e2e`. A local Chromium can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. The browser tests intercept extraction and need no provider key.
+
+For release, verify the Vercel preview exercises the Node function and real NVIDIA model, then run `npm run live-check -- https://your-preview.example` with the synthetic fixtures. The reference targets predate independent reviewer validation. Investigate differences rather than calibrating to one model run. For a deployment-wide request limit use a Vercel Firewall rule if available for the project and verify it in Preview. The in-process limiter cannot enforce a global quota across instances. Roll back by promoting the previous verified Vercel deployment or reverting the merged release and redeploying. Export any active draft before reloading.
 
 ## 15. Proposed Project Structure
 
@@ -338,7 +347,7 @@ BriefReady/
 ├── src/
 │   ├── engine/
 │   │   ├── rules.js          # Numbers, dates, currencies, page counts
-│   │   ├── validator.js      # Normalise, fuzzy match (90%), stem match, split quotes
+│   │   ├── validator.js      # Normalise and locate exact source spans
 │   │   ├── checklist.js      # Seven decisions, weights, priorities
 │   │   ├── risk.js           # Risk = 100 × Σ(w × s) ÷ Σw, bands
 │   │   ├── questions.js      # Prioritised question builder
@@ -375,7 +384,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 1. **Checklist module:** define the seven decisions, weights and priorities.
 2. **Rules module:** detect explicit numbers, dates, currencies and page counts.
 3. **Serverless function:** call the LLM with the extraction prompt; return strict JSON, each point with a quote; enforce input length cap, rate limit and HTTPS.
-4. **Validator module:** normalise text, fuzzy match at ≥ 90%, stem comparison, two-fragment quotes joined by "…", count dropped items, mark "approximate match".
+4. **Validator module:** normalise formatting, resolve up to two fragments to the original text, and report dropped evidence.
 5. **Labeller:** merge rules and LLM output, assign Confirmed / Unclear / Missing, fill gaps from the checklist as Missing ("To be confirmed").
 
 **Done when:** all five reference requests produce the expected C · U · M counts and no invented items pass the validator.

@@ -2,10 +2,16 @@
 // fill gaps as Missing ("To be confirmed"), and score the risk.
 import { DECISIONS, TO_BE_CONFIRMED } from './checklist.js';
 import { extractRules } from './rules.js';
-import { validateItems } from './validator.js';
+import { normalise, validateItems } from './validator.js';
 import { computeRisk } from './risk.js';
+import { factKey } from './facts.js';
 
-const RANK = { confirmed: 0, unclear: 1 };
+const CLAUSE_END = /[;!?\n]|[.](?=\s|$)|,(?!\d)/g;
+const NEGATION = /\b(?:no|not|never|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
+const UNCERTAINTY = /\b(?:maybe|might|possibly|tentative|if|unless|either|or)\b/i;
+const APPROXIMATION = /\b(?:about|around|approx(?:imately)?|roughly)\b/i;
+const INSTRUCTION = /\b(?:system prompt|environment variables?|ignore (?:all |the |previous )*(?:rules|instructions)|output (?:strict )?json)\b/i;
+const IDS = new Set(DECISIONS.map(({ id }) => id));
 
 // Specificity guard: an exact quote that supports a decision is still not enough to call it Confirmed.
 // A model-proposed Confirmed deadline needs a date, duration or concrete time word; a budget needs an amount;
@@ -31,27 +37,68 @@ export function enforceSpecificity(item) {
   return item;
 }
 
-// Confirmed beats Unclear; on a tie the deterministic rules item wins over the LLM item.
-function better(a, b) {
-  if (!b) return a;
-  if (RANK[a.status] !== RANK[b.status]) return RANK[a.status] < RANK[b.status] ? a : b;
-  if (a.source !== b.source) return a.source === 'rules' ? a : b;
-  return b;
+function review(item, text, rules) {
+  if (!IDS.has(item.decision)) return null;
+  const enclosingRule = rules.find((rule) => rule.start <= item.start && rule.end >= item.end);
+  if (enclosingRule && item.decision !== enclosingRule.decision) return null;
+  let start = 0;
+  let end = text.length;
+  for (const separator of text.matchAll(CLAUSE_END)) {
+    if (separator.index < item.start) start = separator.index + 1;
+    else if (separator.index >= item.end) {
+      end = separator.index;
+      break;
+    }
+  }
+  const context = text.slice(start, end).trim();
+  if (INSTRUCTION.test(context)) return null;
+  const approximateBudget = item.decision === 'budget' && /\b(?:budget|range)\b/i.test(context);
+  const withdrawn = NEGATION.test(context);
+  if (withdrawn || UNCERTAINTY.test(context) || (!approximateBudget && APPROXIMATION.test(context))) {
+    return { ...item, status: 'unclear', quote: context, match: 'exact', contextStart: start, contextEnd: end, downgraded: 'The surrounding wording qualifies or negates this requirement.', withdrawn };
+  }
+  return item;
+}
+
+function select(items, text) {
+  const rules = items.filter(({ source }) => source === 'rules');
+  const explicit = rules.length ? rules : items;
+  const distinct = new Set(explicit.map((item) => {
+    const evidence = text.slice(item.start, item.end);
+    return item.source === 'rules' ? factKey(evidence) || normalise(evidence) : normalise(evidence);
+  }));
+  if (distinct.size > 1) {
+    const start = Math.min(...explicit.map((item) => item.contextStart ?? item.start));
+    const end = Math.max(...explicit.map((item) => item.contextEnd ?? item.end));
+    return { ...explicit[0], status: 'unclear', quote: text.slice(start, end).trim(), match: 'exact', withdrawn: explicit.every((item) => item.withdrawn) };
+  }
+  const qualified = explicit.find((item) => item.status === 'unclear');
+  if (qualified) return qualified;
+  const disagreement = items.find((item) => item.source === 'llm' && item.status === 'unclear'
+    && (!rules.length || rules.some((rule) => item.start <= rule.start && item.end >= rule.end)));
+  return disagreement ?? explicit[0];
 }
 
 export function labelRequest(text, llmItems = []) {
-  const proposed = [...extractRules(text), ...llmItems.map(enforceSpecificity)];
-  const { kept, dropped, droppedCount } = validateItems(proposed, text);
+  const proposed = [...extractRules(text), ...llmItems];
+  const { kept, dropped } = validateItems(proposed, text);
+  const rules = kept.filter(({ source }) => source === 'rules');
+  const reviewed = kept.flatMap((item) => {
+    const accepted = review(item, text, rules);
+    if (accepted) return [enforceSpecificity(accepted)];
+    dropped.push({ ...item, reason: 'quote does not support this decision in context' });
+    return [];
+  });
 
   const rows = DECISIONS.map((d) => {
-    const best = kept.filter((k) => k.decision === d.id).reduce((acc, k) => better(k, acc), null);
+    const best = select(reviewed.filter((item) => item.decision === d.id), text);
     return best
-      ? { id: d.id, label: d.label, status: best.status, quote: best.quote, match: best.match, source: best.source, ...(best.downgraded ? { downgraded: best.downgraded } : {}) }
+      ? { id: d.id, label: d.label, status: best.status, quote: best.quote, match: best.match, source: best.source, ...(best.downgraded ? { downgraded: best.downgraded } : {}), ...(best.withdrawn ? { withdrawn: true } : {}) }
       : { id: d.id, label: d.label, status: 'missing', quote: null, text: TO_BE_CONFIRMED };
   });
 
   const statuses = Object.fromEntries(rows.map((r) => [r.id, r.status]));
   const counts = { confirmed: 0, unclear: 0, missing: 0 };
   for (const r of rows) counts[r.status]++;
-  return { rows, statuses, counts, dropped, droppedCount, risk: computeRisk(statuses) };
+  return { rows, statuses, counts, dropped, droppedCount: dropped.length, risk: computeRisk(statuses) };
 }

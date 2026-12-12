@@ -7,7 +7,6 @@ import { changeCue, conflicting, delta } from '../src/engine/facts.js';
 import { supportsDecision } from '../src/engine/support.js';
 import { conflictQuestions, internalConflicts } from '../src/engine/conflicts.js';
 import { coverTopics, detectProjectType, topicQuestions } from '../src/engine/projectTypes.js';
-import { buildQuestions } from '../src/engine/questions.js';
 
 const row = (loop, id) => currentRows(loop).find((r) => r.id === id);
 const start = (text) => createLoop(labelRequest(text, []).rows, text);
