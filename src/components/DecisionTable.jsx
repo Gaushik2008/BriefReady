@@ -33,7 +33,7 @@ export default function DecisionTable({ rows, droppedCount = 0 }) {
       </div>
       {droppedCount > 0 && (
         <p className="mt-3 text-sm text-stone-600">
-          {droppedCount} {droppedCount === 1 ? 'item' : 'items'} dropped: no matching quote in the request.
+          {droppedCount} {droppedCount === 1 ? 'item' : 'items'} dropped: the quote was not in the request, or did not support the decision.
         </p>
       )}
     </section>

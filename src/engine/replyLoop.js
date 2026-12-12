@@ -11,11 +11,11 @@
 //  - Features the reply introduces that nobody mentioned before are flagged as new scope.
 //  - Every change can be undone (and redone) on its own. Nothing here touches a server.
 import { computeRisk } from './risk.js';
-import { detectNewScope } from './scopeCreep.js';
+import { classifyScope } from './scopeCreep.js';
+import { changeCue, conflicting, delta } from './facts.js';
 
 const WORD = { confirmed: 'Confirmed', unclear: 'Unclear', missing: 'Missing' };
-const CHANGE_MARKERS = /\b(actually|instead|rather|changed?|change of plan|revis(?:ed|ion)|updated?|no longer|correction|scratch that)\b/i;
-const norm = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const RANK = { missing: 0, unclear: 1, confirmed: 2 };
 
 export function createLoop(rows, original = '') {
   return { base: rows.map((r) => ({ ...r })), original, replies: [], changes: [], conflicts: [] };
@@ -43,7 +43,6 @@ export function statusesOf(rows) {
 export function applyReply(loop, replyText, replyRows) {
   const n = loop.replies.length + 1;
   const now = currentRows(loop);
-  const authoritative = CHANGE_MARKERS.test(replyText);
   const changes = [];
   const conflicts = [];
 
@@ -53,17 +52,25 @@ export function applyReply(loop, replyText, replyRows) {
     if (!before) continue;
     if (before.status === rr.status && before.quote === rr.quote) continue;
 
-    const conflict = before.status === 'confirmed' && rr.status === 'confirmed' && before.quote && norm(before.quote) !== norm(rr.quote);
-    if (conflict && !authoritative) {
-      conflicts.push({ id: `r${n}-${rr.id}-conflict`, reply: n, decision: rr.id, label: before.label, previous: before.quote, incoming: rr.quote, resolved: null });
+    // Two Confirmed values conflict only when their concrete facts differ (numbers, amounts, dates, durations, theme).
+    const conflict = before.status === 'confirmed' && rr.status === 'confirmed' && Boolean(before.quote) && conflicting(rr.id, before.quote, rr.quote);
+    const change = conflict ? delta(before.quote, rr.quote) : null;
+    // A change marker counts only in the same clause as the new value: one "actually" never authorises other changes.
+    const cue = conflict ? changeCue(replyText, rr.quote) : null;
+    if (conflict && !cue) {
+      conflicts.push({ id: `r${n}-${rr.id}-conflict`, reply: n, decision: rr.id, label: before.label, previous: before.quote, incoming: rr.quote, delta: change, resolved: null });
       continue;
     }
+    // Otherwise only real progress is recorded: never downgrade a decision, never log a rewording of the same fact.
+    if (!conflict && RANK[rr.status] <= RANK[before.status]) continue;
     changes.push({
       id: `r${n}-${rr.id}`,
       reply: n,
       decision: rr.id,
       label: before.label,
       kind: conflict ? 'changed' : 'resolved',
+      cue,
+      delta: change,
       before: { ...before },
       after: { ...before, status: rr.status, quote: rr.quote, match: rr.match, source: 'reply' },
       undone: false,
@@ -71,9 +78,19 @@ export function applyReply(loop, replyText, replyRows) {
   }
 
   const earlier = [loop.original ?? '', ...loop.replies.map((r) => r.text)];
+  const scope = classifyScope(replyText, earlier);
   return {
     ...loop,
-    replies: [...loop.replies, { n, text: replyText, newScope: detectNewScope(replyText, earlier) }],
+    replies: [
+      ...loop.replies,
+      {
+        n,
+        text: replyText,
+        newScope: scope.filter((x) => x.kind === 'new'),
+        futureScope: scope.filter((x) => x.kind === 'future'),
+        excludedScope: scope.filter((x) => x.kind === 'excluded'),
+      },
+    ],
     changes: [...loop.changes, ...changes],
     conflicts: [...(loop.conflicts ?? []), ...conflicts],
   };
@@ -92,6 +109,7 @@ export function resolveConflict(loop, conflictId, choice) {
     decision: c.decision,
     label: c.label,
     kind: 'changed',
+    delta: c.delta ?? null,
     before: { ...before },
     after: { ...before, status: 'confirmed', quote: c.incoming, source: 'reply' },
     undone: false,
@@ -115,7 +133,7 @@ export function auditTrail(loop) {
         undone: c.undone,
         text:
           c.kind === 'changed'
-            ? `Reply ${rep.n} · ${c.label} changed from "${c.before.quote}" to "${c.after.quote}"`
+            ? `Reply ${rep.n} · ${c.label} changed from "${c.before.quote}" to "${c.after.quote}"${c.delta ? ` (${c.delta})` : ''}`
             : `Reply ${rep.n} · ${c.label}: ${WORD[c.before.status]} → ${WORD[c.after.status]}`,
         quote: c.kind === 'changed' ? null : c.after.quote,
       });
@@ -125,12 +143,14 @@ export function auditTrail(loop) {
         kind: 'conflict',
         conflictId: k.id,
         resolved: k.resolved,
-        text: `Reply ${rep.n} · Conflict on ${k.label}: "${k.previous}" earlier, "${k.incoming}" now`,
+        text: `Reply ${rep.n} · Conflict on ${k.label}: "${k.previous}" earlier, "${k.incoming}" now${k.delta ? ` (${k.delta})` : ''}`,
       });
     }
     for (const s of rep.newScope ?? []) {
-      trail.push({ kind: 'scope', text: `Reply ${rep.n} · New scope: ${s.label}`, quote: s.quote, why: s.why });
+      trail.push({ kind: 'scope', text: `Reply ${rep.n} · New scope: ${s.label}`, quote: s.quote, why: s.reversesExclusion ? `This reverses an earlier exclusion. ${s.why}` : s.why });
     }
+    for (const s of rep.futureScope ?? []) trail.push({ kind: 'future', text: `Reply ${rep.n} · Possible future scope, not counted: ${s.label}`, quote: s.quote });
+    for (const s of rep.excludedScope ?? []) trail.push({ kind: 'excluded', text: `Reply ${rep.n} · Client excluded: ${s.label}`, quote: s.quote });
     if (mine.length === 0) trail.push({ kind: 'note', text: `Reply ${rep.n} · No decision changed` });
     const after = applyChanges(loop.base, loop.changes, rep.n);
     const open = after.filter((r) => r.status !== 'confirmed').map((r) => r.label);

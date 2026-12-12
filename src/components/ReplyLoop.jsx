@@ -44,6 +44,8 @@ export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => 
             {trail.map((t, i) => (
               <li key={`${t.text}-${i}`} className={`flex flex-wrap items-center gap-2 ${t.kind === 'risk' ? 'font-semibold text-ink' : 'text-ink'}`}>
                 {t.kind === 'scope' && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">Scope grows</span>}
+                {t.kind === 'future' && <span className="rounded bg-stone-200 px-1.5 py-0.5 text-xs font-bold text-stone-800">Later</span>}
+                {t.kind === 'excluded' && <span className="rounded bg-stone-200 px-1.5 py-0.5 text-xs font-bold text-stone-800">Excluded</span>}
                 {t.kind === 'conflict' && <span className="rounded bg-red-100 px-1.5 py-0.5 text-xs font-bold text-red-900">Conflict</span>}
                 <span className={t.undone ? 'text-stone-600 line-through' : ''}>{t.text}</span>
                 {t.kind === 'change' && t.quote && !t.undone && <span className="text-stone-600">(<q>{t.quote}</q>)</span>}
@@ -52,6 +54,7 @@ export default function ReplyLoop({ trail, onReply, onToggle, onResolve = () => 
                     You were told <q>{t.quote}</q>. {t.why}
                   </span>
                 )}
+                {(t.kind === 'future' || t.kind === 'excluded') && <span className="text-stone-600">(<q>{t.quote}</q>)</span>}
                 {t.kind === 'change' && (
                   <button type="button" aria-label={`${t.undone ? 'Redo' : 'Undo'}: ${t.text}`} onClick={() => onToggle(t.changeId)} className="text-xs text-orange-800 underline">
                     {t.undone ? 'Redo' : 'Undo'}

@@ -1,0 +1,131 @@
+// Fact helpers for the reply workflow.
+//  - factKey / conflicting: two Confirmed statements conflict only when their concrete facts differ
+//    (numbers, amounts, dates, durations, dark vs light). "launch by 15 March" vs "by 15th March" is not a conflict.
+//  - delta: "five pages" -> "seven pages" is "+2 pages".
+//  - changeCue: a change marker ("actually", "instead") only counts when it is in the SAME clause as the new value,
+//    so one "actually" never authorises unrelated changes elsewhere in the reply.
+//  - classifyMention: is a feature request new, an exclusion ("we don't need payments") or a possible future item?
+
+const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const UNIT = /^(day|week|month|hour|page|section|screen)s?$/;
+const SUFFIX = /^(lakhs?|lacs?|crores?|k)$/;
+
+function parse(quote) {
+  const out = { nums: [], units: [], months: [], suffixes: [] };
+  for (const raw of String(quote ?? '').toLowerCase().split(/[^\p{L}\p{N},.]+/u)) {
+    const w = raw.replace(/^[,.]+|[,.]+$/g, '');
+    if (!w) continue;
+    if (/^\d[\d,]*(?:\.\d+)?(?:st|nd|rd|th)?$/.test(w)) out.nums.push(parseFloat(w.replace(/,/g, '').replace(/(st|nd|rd|th)$/, '')));
+    else if (NUMBER_WORDS[w]) out.nums.push(NUMBER_WORDS[w]);
+    else if (/^[a-z]{3,}$/.test(w) && MONTHS.some((m) => w.startsWith(m)) && !/^(mark|market|maybe|mayor)/.test(w)) out.months.push(w.slice(0, 3));
+    else if (UNIT.test(w)) out.units.push(w.replace(/s$/, ''));
+    else if (SUFFIX.test(w)) out.suffixes.push(w.replace(/s$/, ''));
+  }
+  return out;
+}
+
+export function factKey(quote) {
+  const p = parse(quote);
+  return [...p.nums.map(String), ...p.units, ...p.months, ...p.suffixes].sort().join('|');
+}
+
+const THEME = /\b(dark|light)\b/i;
+
+// True when the two quotes state different concrete facts.
+export function conflicting(decision, before, after) {
+  const a = factKey(before);
+  const b = factKey(after);
+  if (a && b) return a !== b;
+  if (decision === 'style') {
+    const x = THEME.exec(before ?? '');
+    const y = THEME.exec(after ?? '');
+    return Boolean(x && y && x[1].toLowerCase() !== y[1].toLowerCase());
+  }
+  return false;
+}
+
+// "+2 pages", "+4 weeks", "-₹5,000". Only for one number each, with the same unit; otherwise null.
+export function delta(before, after) {
+  const a = parse(before);
+  const b = parse(after);
+  if (a.nums.length !== 1 || b.nums.length !== 1 || a.months.length || b.months.length) return null;
+  if (a.units.join() !== b.units.join() || a.suffixes.join() !== b.suffixes.join()) return null;
+  const d = b.nums[0] - a.nums[0];
+  if (d === 0) return null;
+  const sign = d > 0 ? '+' : '-';
+  const n = Math.abs(d);
+  const money = /(?:₹|\brs\.?\b|\binr\b)/i.test(`${before} ${after}`) ? '₹' : /\$/.test(`${before} ${after}`) ? '$' : null;
+  if (money) return `${sign}${money}${n.toLocaleString('en-IN')}`;
+  const unit = a.units[0];
+  const suffix = a.suffixes[0] ?? '';
+  const label = unit ? ` ${unit}${n === 1 ? '' : 's'}` : suffix ? ` ${suffix}` : '';
+  return `${sign}${n}${label}`;
+}
+
+// ---- sentences and clauses ----
+export function splitSentences(text) {
+  const out = [];
+  let start = 0;
+  for (const m of String(text).matchAll(/[.!?;\n]+(?=\s|$)\s*/g)) {
+    out.push({ start, end: m.index + m[0].length });
+    start = m.index + m[0].length;
+  }
+  if (start < text.length) out.push({ start, end: text.length });
+  return out.map((s) => ({ ...s, text: text.slice(s.start, s.end) }));
+}
+
+const CLAUSE_BREAK = /,\s*(?:and|but|also|plus)\s+|\s+(?:and also|but|also|plus)\s+|\s+and\s+(?=(?:the|our|my|we|please)\b)/i;
+
+function clauseAt(text, index) {
+  const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
+  if (!sentence) return null;
+  let pos = sentence.start;
+  for (const part of sentence.text.split(CLAUSE_BREAK)) {
+    const at = text.indexOf(part, pos);
+    if (at >= 0 && index >= at && index < at + part.length) return part;
+    if (at >= 0) pos = at + part.length;
+  }
+  return sentence.text;
+}
+
+export const CHANGE_MARKERS = /\b(actually|instead|rather|changed?|change of plan|revis(?:ed|ion)|updated?|no longer|correction|scratch that)\b/i;
+
+// The change marker that governs `quote` in `replyText`, or null. It must sit in the same clause as the quote.
+export function changeCue(replyText, quote) {
+  const frag = String(quote ?? '').split(/\s*(?:…|\.{3})\s*/)[0].trim().toLowerCase();
+  if (!frag) return null;
+  const at = replyText.toLowerCase().indexOf(frag);
+  if (at < 0) return null;
+  const clause = clauseAt(replyText, at);
+  const m = clause ? CHANGE_MARKERS.exec(clause) : null;
+  return m ? m[0] : null;
+}
+
+// ---- mentions: new / excluded / future ----
+const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|may be|may add|later|in (?:the )?future|future|phase (?:2|two)|second phase|next phase|eventually|down the line|someday|nice to have|if (?:the )?(?:budget|time) allows|if time permits|v2)\b/i;
+const NEG_WORDS = /\b(?:don'?t|do not|doesn'?t|does not|won'?t|will not|no need|not need(?:ed)?|isn'?t needed|skip|drop|remove|exclude|excluding|cancel|scrap|instead of|rather than|no|not|without|never|nor)\b/gi;
+const NEG_BARE = /^(?:no|not|without|never|nor)$/i; // short negators only reach a few words ("no payments"), not across a list
+const POSITIVE_ACTION = /\b(?:add|include|including|build|create|plus)\b/i; // "skip the blog, ADD payments" resets the negation
+const CONTRAST = /\b(but|however|although|though|except)\b(?!.*\b(but|however|although|though|except)\b)/i;
+
+function negated(prefix) {
+  let last = null;
+  for (const m of prefix.matchAll(NEG_WORDS)) {
+    if (NEG_BARE.test(m[0]) && prefix.length - (m.index + m[0].length) > 30) continue;
+    last = m;
+  }
+  if (!last) return false;
+  return !POSITIVE_ACTION.test(prefix.slice(last.index + last[0].length));
+}
+
+// kind of one feature mention at `index` in `text`: 'new' | 'excluded' | 'future'
+export function classifyMention(text, index) {
+  const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
+  if (!sentence) return 'new';
+  if (UNSURE.test(sentence.text)) return 'future';
+  let prefix = text.slice(sentence.start, index);
+  const cut = CONTRAST.exec(prefix);
+  if (cut) prefix = prefix.slice(cut.index + cut[0].length);
+  return negated(prefix) ? 'excluded' : 'new';
+}

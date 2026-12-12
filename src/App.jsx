@@ -21,6 +21,7 @@ import { applyReply, auditTrail, createLoop, currentRows, resolveConflict, statu
 import { buildScopeBoundaries } from './engine/scopeBoundaries.js';
 import { acceptanceCriteria } from './engine/acceptance.js';
 import ScopePanel from './components/ScopePanel.jsx';
+import { conflictQuestions, internalConflicts } from './engine/conflicts.js';
 import { computeRisk } from './engine/risk.js';
 
 function summarise(rows) {
@@ -47,7 +48,8 @@ export default function App() {
   const allText = useMemo(() => [result?.text ?? '', ...(loop?.replies ?? []).map((r) => r.text)].join('\n'), [result, loop]);
   const type = useMemo(() => (result ? detectProjectType(result.text) : null), [result]);
   const topics = useMemo(() => (type ? coverTopics(allText, type.id) : []), [type, allText]);
-  const questions = useMemo(() => buildQuestions(rows, topicQuestions(topics)), [rows, topics]);
+  const conflicts = useMemo(() => (result ? internalConflicts(result.text) : []), [result]);
+  const questions = useMemo(() => buildQuestions(rows, [...conflictQuestions(conflicts), ...topicQuestions(topics)]), [rows, topics, conflicts]);
   const factors = useMemo(() => riskFactors(rows), [rows]);
   const boundaries = useMemo(
     () => (loop ? buildScopeBoundaries({ rows, texts: [result?.text ?? '', ...loop.replies.map((r) => r.text)], newScope: loop.replies.flatMap((r) => r.newScope ?? []) }) : null),
@@ -135,6 +137,18 @@ export default function App() {
         </div>
       )}
 
+      {conflicts.length > 0 && (
+        <section role="alert" className="rounded border border-red-300 bg-red-50 p-4 text-sm text-red-900" aria-labelledby="conflict-title">
+          <h2 id="conflict-title" className="font-semibold">The request contradicts itself</h2>
+          <ul className="mt-1 list-disc pl-5">
+            {conflicts.map((c) => (
+              <li key={c.id}>
+                {c.label}: {c.quotes.map((q, i) => (<span key={q}>{i > 0 && ' and '}<q>{q}</q></span>))}. Ask which applies before quoting.
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {loop && <DecisionTable rows={rows} droppedCount={result?.droppedCount ?? 0} />}
       {loop && <RiskFactors factors={factors} readiness={readiness} />}
       {loop && <ProjectChecklist type={type} topics={topics} />}

@@ -1,6 +1,12 @@
-// Scope-creep detector: features the client's reply introduces that neither the original request
-// nor an earlier reply mentioned. Every flag carries the exact words from the reply.
-// This is a keyword lexicon, not understanding: it can miss a feature phrased unusually.
+// Scope-creep detector: features the client's reply introduces that neither the original request nor an earlier reply
+// asked for. Every flag carries the exact words from the reply, and is classified:
+//   new      "Add payment integration."                 -> flagged as new scope
+//   excluded "We don't need payment integration."       -> not new scope (recorded as an exclusion)
+//   future   "Payment integration might be useful later." -> possible future scope, not flagged as new
+// A feature that was earlier excluded and is now requested is flagged as new, with a note that it reverses an exclusion.
+// This is a keyword lexicon with clause-level negation handling, not understanding: unusual phrasing can be missed.
+import { classifyMention } from './facts.js';
+
 const FEATURES = [
   { id: 'admin', label: 'Admin dashboard', re: /\badmin(?:istrator)?\s+(?:dashboard|panel|area|portal)\b/i, why: 'An admin area needs login, stored data and a second interface to build and test.' },
   { id: 'payments', label: 'Online payments', re: /\bpayments?\b|\bpay\s+online\b|\bcheckout\b|\bstripe\b|\brazorpay\b|\bpaypal\b/i, why: 'Payments add a gateway integration, security checks, refunds and failure handling.' },
@@ -16,12 +22,35 @@ const FEATURES = [
   { id: 'cms', label: 'Content management system', re: /\bcms\b|\bcontent\s+management\b/i, why: 'Lets the client edit content, which changes how the site must be built.' },
 ];
 
-export function detectNewScope(replyText, earlierTexts = []) {
-  const prior = earlierTexts.join('\n');
-  const found = [];
+function mentions(re, text) {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
+  return [...text.matchAll(g)].map((m) => ({ quote: m[0], index: m.index, kind: classifyMention(text, m.index) }));
+}
+
+// Every feature mentioned in the reply, classified as new, excluded or future.
+export function classifyScope(replyText, earlierTexts = []) {
+  const out = [];
   for (const f of FEATURES) {
-    const m = replyText.match(f.re);
-    if (m && !f.re.test(prior)) found.push({ id: f.id, label: f.label, quote: m[0], why: f.why });
+    const here = mentions(f.re, replyText);
+    if (!here.length) continue;
+    const earlier = earlierTexts.flatMap((t) => mentions(f.re, t));
+    const alreadyRequested = earlier.some((m) => m.kind === 'new');
+    const wasExcluded = earlier.some((m) => m.kind === 'excluded');
+    // One flag per feature; a plain request beats an exclusion beats a future mention within the same reply.
+    const pick = here.find((m) => m.kind === 'new') ?? here.find((m) => m.kind === 'excluded') ?? here[0];
+    if (pick.kind === 'new' && alreadyRequested) continue; // already part of the conversation
+    out.push({
+      id: f.id,
+      label: f.label,
+      quote: pick.quote,
+      why: f.why,
+      kind: pick.kind,
+      reversesExclusion: pick.kind === 'new' && wasExcluded,
+    });
   }
-  return found;
+  return out;
+}
+
+export function detectNewScope(replyText, earlierTexts = []) {
+  return classifyScope(replyText, earlierTexts).filter((s) => s.kind === 'new');
 }

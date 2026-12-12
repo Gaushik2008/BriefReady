@@ -1,3 +1,5 @@
+import { supportsDecision } from './support.js';
+
 // Quote validator: a quote is kept only if it is found in the pasted text (deck slide 9).
 export const SIMILARITY_THRESHOLD = 0.9;
 
@@ -94,8 +96,14 @@ export function validateItems(items, text) {
   for (const item of items) {
     const labelled = item.status === 'confirmed' || item.status === 'unclear';
     const check = labelled ? validateQuote(item.quote, text) : { valid: false, match: null };
-    if (check.valid) kept.push({ ...item, match: check.match });
-    else dropped.push(item);
+    if (!check.valid) {
+      dropped.push({ ...item, reason: 'quote not found in the request' });
+      continue;
+    }
+    // The quote exists; it must also support the decision it is attached to (AI items only).
+    const support = item.source === 'llm' ? supportsDecision(item.decision, item.quote) : { ok: true };
+    if (!support.ok) dropped.push({ ...item, reason: support.reason });
+    else kept.push({ ...item, match: check.match });
   }
   return { kept, dropped, droppedCount: dropped.length };
 }
