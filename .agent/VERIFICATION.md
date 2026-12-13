@@ -30,4 +30,6 @@
 
 Candidate `90bcbe1` (integrating latest main through `930a399`) passed 243 unit/integration tests, lint, build, audit, Chromium/Firefox 5/5 each, fresh GitHub `verify`, Vercel deployment, and Vercel Preview Comments. CI installed Chromium, Firefox, and WebKit and passed Playwright 15/15. PR #1 merged as `de9f6a2`; its production Vercel status succeeded. The public site returned HTTP 200 with security headers. Post-deploy smoke: 1/5 historical matches, 1 classification difference, and 3 AI-unavailable fallbacks. Preview redirects to SSO. Historical labels are not human-reviewed ground truth.
 
+CI maintenance commit `8a0f847` upgrades checkout/setup-node/upload-artifact to Node 24 runtimes. Its GitHub workflow passed all checks and Playwright 15/15; the previous Node 20 deprecation warning no longer appears.
+
 Never upgrade a check to production-verified without testing that exact deployed application and workflow.

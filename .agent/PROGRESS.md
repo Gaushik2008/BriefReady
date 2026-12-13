@@ -21,4 +21,4 @@
 
 ## Current status and next action
 
-PR #1 is merged to `main` as `de9f6a2`; Vercel reports deployment complete and the production URL returns HTTP 200. Production model availability remains intermittent (3 of 5 synthetic calls fell back), and preview access is SSO-gated. No remaining local code task is currently identified; follow-up requires provider/dashboard access and human-reviewed fixture labels.
+PR #1 is merged to `main` as `de9f6a2`; production smoke and the documentation follow-up are recorded in `7226039`. CI actions were upgraded in `8a0f847` to Node 24 releases; the full workflow passed 15/15 browser tests and the deprecation warning is gone. Vercel reports deployment complete and the production URL returns HTTP 200. Production model availability remains intermittent (3 of 5 synthetic calls fell back), and preview access is SSO-gated. Further follow-up requires provider/dashboard access and human-reviewed fixture labels.
