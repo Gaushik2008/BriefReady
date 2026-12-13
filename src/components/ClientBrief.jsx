@@ -27,7 +27,7 @@ export default function ClientBrief({ doc, onMarkdown }) {
         <div><h3 className="font-bold">3. Unclear requirements</h3><List items={doc.unclear} empty="None." render={(u) => <li key={u.label}><strong>{u.label}:</strong> {u.quote ? <>the client said <Q>{u.quote}</Q>, which needs a precise answer</> : 'To be confirmed'}</li>} /></div>
         <div><h3 className="font-bold">4. Missing information</h3><List items={doc.missing} empty="None." render={(m) => <li key={m}>{m}: not stated</li>} /></div>
         <div><h3 className="font-bold">5. Included scope</h3><List items={doc.included} empty="To be confirmed" render={(i, n) => <li key={`${i.label}-${n}`}>{i.label}: <Q>{i.quote}</Q></li>} /></div>
-        <div><h3 className="font-bold">6. Excluded scope</h3><List items={doc.excluded} empty="Nothing excluded by the client so far." render={(e) => <li key={e}><Q>{e}</Q></li>} /></div>
+        <div><h3 className="font-bold">6. Excluded scope</h3><List items={doc.excluded} empty="Nothing excluded by the client so far." render={(e) => <li key={e}><Q>{e}</Q></li>} />{(doc.later ?? []).length > 0 && <><p className="mt-2 font-semibold">Deferred to a later phase, not part of this scope:</p><ul className="list-disc pl-5">{doc.later.map((l) => <li key={l}>{l}</li>)}</ul></>}</div>
         <div><h3 className="font-bold">7. Deliverables</h3><List items={doc.deliverables} empty="To be confirmed" render={(x) => <li key={x}><Q>{x}</Q></li>} /></div>
         <div><h3 className="font-bold">8. Timeline</h3><p>{doc.timeline === 'To be confirmed' ? doc.timeline : <Q>{doc.timeline}</Q>}</p></div>
         <div><h3 className="font-bold">9. Budget</h3><p>{doc.budget === 'To be confirmed' ? doc.budget : <Q>{doc.budget}</Q>}</p></div>

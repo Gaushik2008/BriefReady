@@ -23,7 +23,7 @@ import { analyse, analyseFast } from './engine/analyse.js';
 import { createBrief, mergeBrief } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
-import { applyReply, auditTrail, createLoop, currentRows, resolveConflict, statusesOf, toggleChange } from './engine/replyLoop.js';
+import { applyReply, auditTrail, createLoop, currentRows, resolveConflict, statusesOf, toggleChange, scopeState } from './engine/replyLoop.js';
 import { buildScopeBoundaries } from './engine/scopeBoundaries.js';
 import { acceptanceCriteria } from './engine/acceptance.js';
 import ScopePanel from './components/ScopePanel.jsx';
@@ -73,7 +73,7 @@ export default function App() {
   const questions = useMemo(() => buildQuestions(rows, [...conflictQuestions(conflicts), ...topicQuestions(topics)]), [rows, topics, conflicts]);
   const factors = useMemo(() => riskFactors(rows), [rows]);
   const boundaries = useMemo(
-    () => (loop ? buildScopeBoundaries({ rows, texts: [result?.text ?? '', ...loop.replies.map((r) => r.text)], newScope: loop.replies.flatMap((r) => r.newScope ?? []) }) : null),
+    () => (loop ? buildScopeBoundaries({ rows, texts: [result?.text ?? '', ...loop.replies.map((r) => r.text)], ...scopeState(loop) }) : null),
     [loop, rows, result],
   );
   const criteria = useMemo(() => acceptanceCriteria(rows), [rows]);

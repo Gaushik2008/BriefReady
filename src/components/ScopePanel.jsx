@@ -1,6 +1,6 @@
 // Scope boundaries and draft acceptance criteria. Plain text only; every line quotes the client.
 export default function ScopePanel({ boundaries, criteria }) {
-  const { included, excluded, needsAgreement } = boundaries;
+  const { included, excluded, needsAgreement, later = [] } = boundaries;
   return (
     <section className="panel" aria-labelledby="scope-title">
       <h2 id="scope-title" className="text-lg font-semibold text-ink">Scope boundaries</h2>
@@ -20,6 +20,12 @@ export default function ScopePanel({ boundaries, criteria }) {
             {excluded.length === 0 && <li className="italic text-slate-600">The client has excluded nothing.</li>}
             {excluded.map((e) => <li key={e.quote}><q>{e.quote}</q></li>)}
           </ul>
+          {later.length > 0 && (
+            <>
+              <h3 className="mt-3 text-sm font-semibold text-ink">Later phase (not counted)</h3>
+              <ul className="mt-1 space-y-1 text-sm text-ink">{later.map((l) => <li key={l.label}><strong>{l.label}:</strong> <q>{l.quote}</q></li>)}</ul>
+            </>
+          )}
         </div>
         <div>
           <h3 className="text-sm font-semibold text-ink">Needs agreement</h3>
