@@ -1,6 +1,6 @@
 # BriefReady Round 2 verification report
 
-**Snapshot:** verified release candidate at `ce7097b`, integrating `origin/main` at `21cdc37` with the existing release branch. Fresh remote CI/preview verification is pending.
+**Snapshot:** latest candidate integrates `origin/main` through `930a399` with the existing release branch. Local verification is complete; the latest merge commit and fresh remote CI/preview checks are pending.
 
 ## Findings and fixes
 
@@ -8,13 +8,15 @@ Independent audits found four reproducible logic defects: a verbatim but neutral
 
 The branch reconciliation also uncovered a small mobile overflow from the new request header controls and reset retaining the previous request text. Wrapping and 44px-minimum controls fixed overflow; remounting the input on reset clears the prior request. Invalid or failed AI refinement now leaves the instant result intact. Malformed successful API payloads fall back safely.
 
+The latest upstream main commit exposed two additional Round 2 defects during a demo: feature terms in a client reply could replace the project type, and a feature deferred to a later phase remained current scope. Both upstream fixes and their focused regressions are integrated and pass locally. Deferred items now remain visible as later-phase scope and are removed from the current brief.
+
 ## Verification commands and results
 
 | Command / method | Result |
 |---|---|
-| `npm test` | 240 passed, 27 files |
+| `npm test` | 243 passed, 28 files |
 | `npm run lint` | Passed |
-| `npm run build` | Passed; 248.43 kB JS (79.23 kB gzip), 20.64 kB CSS (4.80 kB gzip) |
+| `npm run build` | Passed; 249.80 kB JS (79.47 kB gzip), 20.64 kB CSS (4.80 kB gzip) |
 | `npm audit --audit-level=high` | Passed; zero vulnerabilities |
 | `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome npm run test:e2e -- --project=chromium` | 5 passed |
 | `E2E_ALL_BROWSERS=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome npm run test:e2e -- --project=firefox` | 5 passed |
@@ -30,7 +32,7 @@ Authentic screenshots from the browser run are in [`screenshots/round2/`](screen
 
 ## Deployment and blockers
 
-No production deployment was triggered. The latest `main` already contained local-first extraction changes, and the release branch now includes those changes plus reviewed fixes. Vercel preview success on the earlier branch was previously confirmed, but that preview redirects to SSO and could not be manually reviewed. Current branch changes require a fresh preview and CI run before merge/release. Production model availability and independent quality labels remain external limitations.
+No production deployment was triggered. The latest `main` through `930a399` and the reviewed fixes are integrated locally. Vercel reported successful deployment for the previous pushed candidate, but its preview redirects to SSO and could not be manually reviewed. This newer merge still needs to be pushed and checked by fresh CI/preview before merge/release. Production model availability and independent quality labels remain external limitations.
 
 ## Next steps
 

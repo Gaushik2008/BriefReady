@@ -45,12 +45,17 @@ export function applyReply(loop, replyText, replyRows) {
   const now = currentRows(loop);
   const changes = [];
   const conflicts = [];
+  const earlier = [loop.original ?? '', ...loop.replies.map((r) => r.text)];
+  const scope = classifyScope(replyText, earlier);
+  const featureWords = scope.map((x) => x.quote);
 
   for (const rr of replyRows) {
     if (rr.status === 'missing' || !rr.quote) continue;
     const before = now.find((r) => r.id === rr.id);
     if (!before) continue;
     if (before.status === rr.status && before.quote === rr.quote) continue;
+    // A feature word is not the project type: "admin dashboard" or "a blog" in a reply names scope, not what is being built.
+    if (rr.id === 'type' && featureWords.some((w) => w.toLowerCase().includes(String(rr.quote).toLowerCase()))) continue;
 
     // Two Confirmed values conflict only when their concrete facts differ (numbers, amounts, dates, durations, theme).
     const conflict = before.status === 'confirmed' && rr.status === 'confirmed' && Boolean(before.quote) && conflicting(rr.id, before.quote, rr.quote);
@@ -78,8 +83,6 @@ export function applyReply(loop, replyText, replyRows) {
     });
   }
 
-  const earlier = [loop.original ?? '', ...loop.replies.map((r) => r.text)];
-  const scope = classifyScope(replyText, earlier);
   return {
     ...loop,
     replies: [
@@ -162,4 +165,17 @@ export function auditTrail(loop) {
     trail.push({ kind: 'risk', text: `Reply ${rep.n} · Risk score: ${from} → ${to}` });
   }
   return trail;
+}
+
+// Where each feature stands after every reply, latest word wins: a feature added in one reply and pushed to "phase two"
+// in a later one moves from new scope to later scope. Excluded features appear in neither list.
+export function scopeState(loop) {
+  const latest = new Map();
+  for (const rep of loop.replies) {
+    for (const s of rep.newScope ?? []) latest.set(s.id ?? s.label, { ...s, kind: 'new' });
+    for (const s of rep.futureScope ?? []) latest.set(s.id ?? s.label, { ...s, kind: 'future' });
+    for (const s of rep.excludedScope ?? []) latest.set(s.id ?? s.label, { ...s, kind: 'excluded' });
+  }
+  const all = [...latest.values()];
+  return { newScope: all.filter((x) => x.kind === 'new'), later: all.filter((x) => x.kind === 'future') };
 }

@@ -14,6 +14,8 @@
 | BR-B010 | P1 | Topic classifier marked an explicitly excluded feature as included | Fixed | `tests/round2Regression.test.js`; no-shipping store case | Round 2 integration |
 | BR-B011 | P2 | Sentence-level uncertainty hid a definite adjacent feature addition | Fixed | `tests/round2Regression.test.js`; future blog plus current payments | Round 2 integration |
 | BR-B012 | P2 | A budget range was classified as competing amounts | Fixed | `tests/round2Regression.test.js`; between-range vs or-alternative | Round 2 integration |
+| BR-B013 | P1 | A reply such as "add an admin dashboard" could confirm a different project type | Fixed | `tests/finalFixes.test.js`; type remains unconfirmed and admin remains scope | `930a399` |
+| BR-B014 | P1 | A feature explicitly deferred in a later reply remained current scope and in the brief | Fixed | `tests/finalFixes.test.js`; deferred payment leaves current scope | `930a399` |
 
 Earlier baseline observed production matching only 2/5 historical fixtures; those fixture differences require human classification and are not automatically labeled defects.
 

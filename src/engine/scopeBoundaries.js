@@ -5,7 +5,7 @@ const EXCLUSION = /\b(?:no need for|do not need|don't need|not including|excludi
 // "no" alone is too common ("no later than"), so a match must not be a time or number phrase.
 const NOISE = /\b(?:no later|no more than|no less than|no longer|no problem|no worries|no rush)\b/i;
 
-export function buildScopeBoundaries({ rows, texts = [], newScope = [] }) {
+export function buildScopeBoundaries({ rows, texts = [], newScope = [], later = [] }) {
   const included = rows.filter((r) => r.status === 'confirmed' && r.quote).map((r) => ({ label: r.label, quote: r.quote }));
 
   const needsAgreement = [
@@ -26,5 +26,5 @@ export function buildScopeBoundaries({ rows, texts = [], newScope = [] }) {
       if (excluded.length >= 6) break;
     }
   }
-  return { included, excluded, needsAgreement };
+  return { included, excluded, needsAgreement, later: later.map((s) => ({ label: s.label, quote: s.quote })) };
 }

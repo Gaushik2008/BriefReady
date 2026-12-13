@@ -23,9 +23,10 @@ export function buildClientBrief({ request, rows, boundaries, criteria = [], top
     missing: missing.map((r) => r.label),
     included: [
       ...boundaries.included.map((i) => ({ label: i.label, quote: i.quote })),
-      ...topics.filter((t) => t.status === 'confirmed' && t.quote).map((t) => ({ label: t.label, quote: t.quote })),
+      ...topics.filter((t) => t.status === 'confirmed' && t.quote && !(boundaries.later ?? []).some((l) => String(t.quote).toLowerCase().includes(String(l.quote).toLowerCase()))).map((t) => ({ label: t.label, quote: t.quote })),
     ],
     excluded: boundaries.excluded.map((e) => e.quote),
+    later: (boundaries.later ?? []).map((l) => `${l.label}: ${q(l.quote)}`),
     deliverables: [type, scope].filter(Boolean),
     timeline: quoteOf(rows, 'deadline') ?? TBC,
     budget: quoteOf(rows, 'budget') ?? TBC,
@@ -48,7 +49,7 @@ export function toClientMarkdown(d) {
   out.push('## 3. Unclear requirements', '', ...(d.unclear.length ? d.unclear.map((u) => `- **${u.label}:** ${u.quote ? `the client said ${q(u.quote)}, which needs a precise answer` : TBC}`) : ['- _None._']), '');
   out.push('## 4. Missing information', '', ...(d.missing.length ? d.missing.map((m) => `- ${m}: not stated`) : ['- _None._']), '');
   out.push('## 5. Included scope', '', ...(d.included.length ? d.included.map((i) => `- ${i.label}: ${q(i.quote)}`) : [`- ${TBC}`]), '');
-  out.push('## 6. Excluded scope', '', ...(d.excluded.length ? d.excluded.map((e) => `- ${q(e)}`) : ['- Nothing excluded by the client so far.']), '');
+  out.push('## 6. Excluded scope', '', ...(d.excluded.length ? d.excluded.map((e) => `- ${q(e)}`) : ['- Nothing excluded by the client so far.']), ...((d.later ?? []).length ? ['', 'Deferred to a later phase, not part of this scope:', ...d.later.map((l) => `- ${l}`)] : []), '');
   out.push('## 7. Deliverables', '', ...(d.deliverables.length ? d.deliverables.map((x) => `- ${q(x)}`) : [`- ${TBC}`]), '');
   out.push('## 8. Timeline', '', d.timeline === TBC ? TBC : q(d.timeline), '');
   out.push('## 9. Budget', '', d.budget === TBC ? TBC : q(d.budget), '');
