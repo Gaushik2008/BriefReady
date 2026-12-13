@@ -1,0 +1,71 @@
+[
+  {
+    "scenario": "full",
+    "cost": [
+      64800,
+      132300
+    ],
+    "hours": [
+      72,
+      147
+    ],
+    "days": [
+      12,
+      25
+    ],
+    "blockers": [
+      "Confirm Message destination",
+      "Confirm Roles",
+      "Confirm Permissions",
+      "Confirm Data availability",
+      "Confirm Hosting",
+      "Confirm Domain",
+      "Confirm Production configuration",
+      "budget may be insufficient"
+    ]
+  },
+  {
+    "scenario": "mvp",
+    "cost": [
+      25200,
+      51300
+    ],
+    "hours": [
+      28,
+      57
+    ],
+    "days": [
+      5,
+      10
+    ],
+    "blockers": [
+      "Agree revised scope with client",
+      "Confirm Hosting",
+      "Confirm Domain",
+      "Confirm Production configuration",
+      "budget may be insufficient"
+    ]
+  },
+  {
+    "scenario": "phased",
+    "cost": [
+      25200,
+      51300
+    ],
+    "hours": [
+      28,
+      57
+    ],
+    "days": [
+      5,
+      10
+    ],
+    "blockers": [
+      "Agree revised scope with client",
+      "Confirm Hosting",
+      "Confirm Domain",
+      "Confirm Production configuration",
+      "budget may be insufficient"
+    ]
+  }
+]

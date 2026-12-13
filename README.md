@@ -1,3 +1,15 @@
+# BriefReady · Round 3 development
+
+Use Node 22.13+ and run `npm ci` then `npm run dev`. Analyze a request, inspect Evidence, compare Feasibility options and use Projects to save versions. Changes & reports compares proposed scope against an internal approval. See [judge walkthrough](ROUND3_DEMO_GUIDE.md), [verification](ROUND3_VERIFICATION_REPORT.md) and [limitations](ROUND3_LIMITATIONS.md).
+
+Saved versions include client messages and history in IndexedDB on this browser profile. Save explicitly before leaving. Deleting site data removes these projects. JSON backups contain readable sensitive information. AI refinement sends text through the Vercel function to NVIDIA. Use `npx vercel dev` with server-only configuration to enable it locally.
+
+Run `npm test`, `npm run evaluate:round3` (needs Git history including 52148e5), `npm run lint`, `npm run build` and `E2E_ALL_BROWSERS=1 npm run test:e2e` after installing Playwright browsers. Use `node scripts/demo3.mjs` to regenerate the synthetic demo.
+
+## Historical Round 2 specification
+
+The following material describes Round 2. Its in-memory storage statements apply to the historical release.
+
 # BriefReady
 
 > **Most tools fill in the blanks. BriefReady refuses to.**
