@@ -1,6 +1,6 @@
 # BriefReady Round 2 verification report
 
-**Snapshot:** verified release candidate integrating `origin/main` at `21cdc37` with the existing release branch. Commit and fresh remote CI/preview verification are pending.
+**Snapshot:** verified release candidate at `ce7097b`, integrating `origin/main` at `21cdc37` with the existing release branch. Fresh remote CI/preview verification is pending.
 
 ## Findings and fixes
 

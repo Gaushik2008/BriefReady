@@ -21,4 +21,4 @@
 
 ## Current status and next action
 
-Local integration is verified; merge commit and task records are not yet recorded. Next: stage and commit the reviewed candidate, push the updated feature branch, refresh PR #1 against current `main`, and verify new CI/preview results. Production changes remain gated; current production smoke already showed intermittent AI unavailability while the local fallback remains usable.
+The verified candidate is committed as `ce7097b` (`Stabilize Round 2 on current main`), including the integration with `origin/main` at `21cdc37`. Next: push the updated feature branch, refresh PR #1 against current `main`, and verify new CI/preview results. Production changes remain gated; current production smoke showed intermittent AI unavailability while the local fallback remains usable.

@@ -28,4 +28,6 @@
 
 `npm ci` was run successfully before the current integrated verification. A parallel Chromium/Firefox attempt collided on the shared preview port 4173; the sequential reruns listed above both passed. No test result is inferred from the failed concurrent invocation.
 
+Verified candidate source is recorded at `ce7097b` (`Stabilize Round 2 on current main`). Remote CI and Vercel preview status for that commit are pending push.
+
 Never upgrade a check to production-verified without testing that exact deployed application and workflow.
