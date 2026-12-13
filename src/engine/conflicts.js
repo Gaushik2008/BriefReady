@@ -16,8 +16,9 @@ export function internalConflicts(text) {
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       const next = items[i + 1];
-      if (decision === 'budget' && next && /\b(?:between|from)\s*$/i.test(text.slice(Math.max(0, it.index - 24), it.index)) &&
-          /\b(?:and|to)\b/i.test(text.slice(it.index + it.quote.length, next.index))) {
+      const separator = next && text.slice(it.index + it.quote.length, next.index).trim();
+      const between = /\bbetween\s*$/i.test(text.slice(Math.max(0, it.index - 24), it.index));
+      if (decision === 'budget' && next && (/^(?:[-–—]|to)$/i.test(separator) || (between && /^and$/i.test(separator)))) {
         const key = `range:${factKey(it.quote)}:${factKey(next.quote)}`;
         seen.set(key, text.slice(it.index, next.index + next.quote.length));
         i++;

@@ -43,7 +43,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ecommerce',
     label: 'E-commerce store',
-    detect: /\b(online (?:store|shop)|e-?commerce|web ?shop|shopping cart|(?:store|shop) for)\b/i,
+    detect: /\b(online (?:store|shop)|e-?commerce(?:\s+(?:website|site|platform|app|store))?|web ?shop|shopping cart|(?:store|shop) for)\b/i,
     topics: [
       {
         id: 'products',
@@ -200,7 +200,7 @@ export const PROJECT_TYPES = [
   {
     id: 'saas',
     label: 'Web app, SaaS or dashboard',
-    detect: /\b(saas|dashboard|admin panel|web app(?:lication)?|crm|portal)\b/i,
+    detect: /\b(saas(?:\s+(?:platform|product|app|application))?|dashboard|admin panel|web app(?:lication)?|crm|portal)\b/i,
     topics: [
       {
         id: 'roles',
