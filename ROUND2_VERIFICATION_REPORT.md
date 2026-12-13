@@ -1,40 +1,58 @@
 # BriefReady Round 2 verification report
 
-**Snapshot:** PR #1 merged to `main` as `de9f6a2` on 2026-12-13. Vercel reported production deployment complete; the public site returned HTTP 200. This report includes post-deploy synthetic smoke results.
+**Verification snapshot:** 2026-12-13. The current deployed `main` baseline is `64bf975`; the release-hardening changes in this worktree are on `feature/final-release-hardening` and are **not yet deployed**. The older production AI smoke is from the `de9f6a2` release and is not evidence of behavior on `64bf975` or this candidate.
 
-## Findings and fixes
+## Findings and fixes in this candidate
 
-Independent audits found four reproducible logic defects: a verbatim but neutral quote could support the wrong AI decision; explicit shipping exclusions appeared included; sentence-wide uncertainty hid a separate definite payment addition; and a budget range looked contradictory. Fixes added source-category checks, excluded topic states, clause-local scope classification, and range-aware budget conflict grouping. The audit’s proposed readiness-action defect was checked and not reproduced: next actions already use each dimension’s conflict-specific action.
+Three reproducible engine defects were fixed with regression tests:
 
-The branch reconciliation also uncovered a small mobile overflow from the new request header controls and reset retaining the previous request text. Wrapping and 44px-minimum controls fixed overflow; remounting the input on reset clears the prior request. Invalid or failed AI refinement now leaves the instant result intact. Malformed successful API payloads fall back safely.
+- A model quote containing “faster” for website performance could mark the delivery deadline Unclear. Such a claim is now rejected unless delivery-time context supports it.
+- An explicit “Actually, the budget is flexible” reply could not replace a previous confirmed budget with an Unclear decision. It now records an auditable, undoable change and risk/readiness recompute from current state.
+- “Not only payments, but also an admin dashboard” incorrectly excluded payments. “Not only” and “not just” are treated additively while ordinary exclusions remain exclusions.
 
-The latest upstream main commit exposed two additional Round 2 defects during a demo: feature terms in a client reply could replace the project type, and a feature deferred to a later phase remained current scope. Both upstream fixes and their focused regressions are integrated and pass locally. Deferred items now remain visible as later-phase scope and are removed from the current brief.
+AI request handling now retries once, at most, for selected transient upstream statuses or network `TypeError`s. It observes `Retry-After` within the total timeout, does not retry authentication/validation or timeout failures, and returns generic provider error codes. Metadata-only events include request ID, outcome, attempt count, upstream status and elapsed time; request text, prompts, credentials and raw provider bodies are excluded. A successful response with no accepted items when proposals were rejected is now treated as invalid and uses the local fallback. Partial rejected-item counts reach the UI while local keyword clues are preserved.
 
-## Verification commands and results
+## Verification results
 
 | Command / method | Result |
 |---|---|
-| `npm test` | 243 passed, 28 files |
-| `npm run lint` | Passed |
-| `npm run build` | Passed; 249.80 kB JS (79.47 kB gzip), 20.64 kB CSS (4.80 kB gzip) |
-| `npm audit --audit-level=high` | Passed; zero vulnerabilities |
-| `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome npm run test:e2e -- --project=chromium` | 5 passed |
-| `E2E_ALL_BROWSERS=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome npm run test:e2e -- --project=firefox` | 5 passed |
-| GitHub Actions `verify` | Passed on the merged PR head | Clean install, lint, 243 tests, build, dependency audit; Playwright passed 15/15 scenarios across Chromium, Firefox and WebKit |
-| Local WebKit run | Blocked at browser launch: host lacks `libicu74`, `libevent-2.1-7t64`, and `libavif16` | Remote CI installed WebKit and passed the full Playwright workflow |
-| `git diff --check` | Passed after removing trailing whitespace |
-| `npm run live-check -- https://brief-ready-xi-teal.vercel.app/` (after production promotion) | 1 of 5 matched historical expected labels, 1 differed, 3 used AI-unavailable fallback. Exit status 1 because 4 did not match the static oracle. |
+| `npm ci` | Final clean install passed; 234 packages installed, 235 audited. No ESLint deprecation or peer-resolution warning. |
+| `npm test` | **253 passed, 29 files** |
+| `npm run evaluate:round2` | 14 agent-reviewed synthetic cases; 56/56 request-category comparisons agree; 23/23 expected evidence checks valid; 8/8 risk-band matches; scope 3/3, budget revision/undo 1/1, unsupported proposals 2/2. Labels are not human-reviewed ground truth and no live AI calls were made. |
+| `npm run lint` | Passed on final candidate with ESLint 10.17.0 |
+| `npm run build` | Passed; 250.82 kB JS (79.82 kB gzip), 20.64 kB CSS (4.80 kB gzip) |
+| `npm audit --audit-level=high` | Final candidate passed; zero vulnerabilities |
+| Chromium Playwright | **6/6 passed**, including the three-reply judge journey and responsive matrix at 9 widths; used `/usr/bin/google-chrome` |
+| Firefox Playwright | **6/6 passed**, including the three-reply judge journey and responsive matrix at 9 widths |
+| WebKit Playwright | Binary downloaded; all six cases blocked before launch because this host lacks `libicu74`, `libevent-2.1-7t64`, and `libavif16` |
+| GitHub Actions | Latest recorded main run passed before this candidate; candidate workflow pending push |
+| Production HTTP | Public production returned HTTP 200 on the deployed baseline; candidate is not deployed |
+| Production AI | Last recorded smoke after `de9f6a2`: 2/5 refined, 3/5 fell back; among refined outputs 1 matched and 1 differed from historical labels. Labels were not reviewed ground truth. `64bf975` has not been re-smoked. |
+| `git diff --check` | Passed |
 
-The post-deploy smoke check sent only the repository’s five public synthetic requests. The production endpoint is reachable and the rules fallback returned usable results. Three requests could not be refined by AI, and one classification differed from the historical target. Production AI reliability and classification quality are **not fully verified**. The reference labels are not human-reviewed ground truth, so a difference is evidence for review rather than automatically a defect.
+The historical five-request fixture set and expected labels remain unchanged. The newly added evaluation set is separate and explicitly marked agent-reviewed, with human review pending. It tests deterministic merging/validation, scope classification, reply state, evidence validity and risk-band agreement; it does **not** estimate NVIDIA model accuracy or production availability.
 
-## Screenshots
+## Screenshots and presentation
 
-Authentic screenshots from the browser run are in [`screenshots/round2/`](screenshots/round2/): `before.png`, `landing-320.png`, `results-390.png`, and `results-1280.png`. The “before” image is the original deployed UI capture; the others are from the integrated local release candidate.
+Current browser captures from the candidate workflow are in [`screenshots/round2/`](screenshots/round2/), including `landing-320.png`, `results-390.png`, `results-1280.png` and `client-brief-1280.png`. The editable PowerPoint and generated PDF each contain exactly 15 slides. The client-brief slide includes an authentic local browser screenshot. Presentation metrics distinguish current local verification from the deployed baseline and preserve all three Round 3 commitments.
 
-## Deployment and blockers
+## Production and external blockers
 
-PR #1 was merged to `main` at `de9f6a2` after local checks and fresh GitHub/Vercel checks passed. Vercel reported the production deployment complete; the public site returned HTTP 200 and supplied the configured security headers. The Vercel preview redirects to SSO, so it could not be manually reviewed. Production model availability and independently reviewed quality labels remain external limitations.
+- Authorized Vercel/NVIDIA dashboard diagnostics were not available. The intermittent provider cause (credentials/model configuration, throttling, provider failure or latency) cannot be identified without sanitized provider/function status logs.
+- Vercel preview remains SSO-gated. No new preview or production deployment has been verified.
+- Human-reviewed extraction labels and freelancer usability sessions remain unavailable.
+- Candidate Chromium and Firefox each passed all six scenarios, including the complete reply/undo/export journey. Local WebKit is blocked before launch by host libraries. Candidate CI remains pending push; CI from the deployed baseline is not substituted for a candidate run.
 
-## Next steps
+## Reproduction
 
-For follow-up, inspect provider configuration/telemetry through authorized Vercel/NVIDIA access without reading client request bodies, and evaluate the five synthetic fixtures with human-reviewed expected classifications. Do not implement Round 3 commitments as part of this release.
+```bash
+npm ci
+npm test
+npm run evaluate:round2
+npm run lint
+npm run build
+npm audit --audit-level=high
+PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome E2E_ALL_BROWSERS=1 npm run test:e2e -- --project=chromium --project=firefox
+```
+
+Run `E2E_ALL_BROWSERS=1 npm run test:e2e` after installing Chromium, Firefox and WebKit. `npm run live-check -- https://<authorized-deployment>` sends the repository’s five synthetic requests to the selected deployment; use it only when authorized and label the result with the exact deployed commit.

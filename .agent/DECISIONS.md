@@ -1,12 +1,10 @@
 # Engineering decisions
 
-| Decision | Rationale |
-|---|---|
-| Keep the current React/Vite/Vercel/NVIDIA NIM architecture | Existing integrations and deployment work; no reason for a rewrite. |
-| Preserve local instant analysis and optional AI refinement from current main | Maintains rules-only usability, reduces unnecessary network requests and gives immediate feedback. |
-| Keep source-evidence validation as the trust boundary | The model proposes; unsupported facts must not enter a confirmed brief. |
-| Prefer exact source spans over fuzzy quote acceptance | Approximate matching can make evidence look verbatim; keep the release's typo/invented-quote regressions passing. |
-| Keep current documented seven decision weights unless a reproducible formula defect is found | No real-user calibration data supports changing weights. |
-| Keep client requests ephemeral | Product privacy requirement forbids adding persistence or accounts. |
-| Treat production changes as a gated release | Run full checks and preview verification before deploy; no destructive Git operations or force push. |
-| Keep all three Round 3 commitments out of scope | Mission explicitly reserves them for future development. |
+- Keep the original five historical fixture expected labels unchanged; add a separate synthetic agent-reviewed set and call it neither human ground truth nor model accuracy.
+- Retry NIM at most once for selected 408/429/5xx responses and fetch `TypeError`; respect valid `Retry-After` only while total request budget allows. Do not retry auth, invalid requests/responses, or timeout aborts.
+- Return a generic provider status/code and request correlation ID. Log only request ID, outcome, count, upstream status and elapsed milliseconds; never log client text, prompts, credentials, provider body or raw IP.
+- Preserve no-account/no-database/local-first behavior; client replies stay in browser. Avoid new paid services and dependencies.
+- Preserve all three Round 3 commitments as future work. Stabilize existing Round 2 only.
+- Treat production status on `64bf975` and smoke on `de9f6a2` as separate evidence; never claim the current candidate deployed without verifying its exact commit.
+- Use authentic browser-generated screenshot assets and keep the 15-slide deck text editable where already available; screenshots remain image objects.
+- Replace the unsupported ESLint 9 / `eslint-plugin-react` pairing with ESLint 10.17 after confirming the repository uses only `react/jsx-uses-vars`; fresh install, native JSX-aware lint, tests and audit all pass without adding a replacement plugin.

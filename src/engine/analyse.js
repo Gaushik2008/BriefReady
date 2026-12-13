@@ -33,6 +33,11 @@ export function analyseFast(text) {
   return { text: clean, notice: null, ...labelRequest(clean, keywordItems(clean)) };
 }
 
+function addUncoveredKeywordItems(text, llmItems) {
+  const aiDecisions = new Set(llmItems.map((item) => item.decision));
+  return [...keywordItems(text).filter((item) => !aiDecisions.has(item.decision)), ...llmItems];
+}
+
 // Successful AI answers for a text already checked in this tab, so a repeat is instant. Memory only; cleared on reload.
 const CACHE_MAX = 20;
 const cache = new Map();
@@ -42,9 +47,14 @@ export function clearAnalysisCache() {
 
 export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extract', timeoutMs = TIMEOUT_MS } = {}) {
   const clean = cleanInput(text);
-  if (cache.has(clean)) return { text: clean, notice: null, ...labelRequest(clean, cache.get(clean)) };
+  if (cache.has(clean)) {
+    const cached = cache.get(clean);
+    const result = labelRequest(clean, addUncoveredKeywordItems(clean, cached.items));
+    return { text: clean, notice: null, ...result, droppedCount: result.droppedCount + cached.droppedCount };
+  }
 
   let llmItems = [];
+  let serverDroppedCount = 0;
   let notice = null;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -58,7 +68,9 @@ export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extrac
     if (res.ok) {
       const payload = await res.json();
       llmItems = readItems(payload?.items);
-      cache.set(clean, llmItems);
+      serverDroppedCount = Number.isSafeInteger(payload?.droppedCount) && payload.droppedCount > 0 ? payload.droppedCount : 0;
+      if (serverDroppedCount > 0 && llmItems.length === 0) throw new Error('No provider items passed validation');
+      cache.set(clean, { items: llmItems, droppedCount: serverDroppedCount });
       if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
     } else if (res.status === 429 || res.status === 413 || res.status === 400) {
       const msg = (await res.json().catch(() => ({}))).error;
@@ -73,5 +85,6 @@ export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extrac
     clearTimeout(timer);
   }
   if (notice) llmItems = keywordItems(clean);
-  return { text: clean, notice, ...labelRequest(clean, llmItems) };
+  const result = labelRequest(clean, notice ? llmItems : addUncoveredKeywordItems(clean, llmItems));
+  return { text: clean, notice, ...result, droppedCount: result.droppedCount + serverDroppedCount };
 }

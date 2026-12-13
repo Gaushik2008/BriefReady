@@ -292,9 +292,9 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 
 | Area | Commitments |
 |---|---|
-| **Privacy** | BriefReady has no accounts, database, request logging or browser persistence. When enabled, extraction sends text to NVIDIA. Check your provider agreement and retention settings before processing sensitive client material. |
+| **Privacy** | BriefReady has no accounts, database or browser persistence. Request content is not logged; privacy-preserving extraction diagnostics record request ID, outcome, attempt count, provider status and elapsed time only. When enabled, extraction sends text to NVIDIA. Check your provider agreement and retention settings before processing sensitive client material. |
 | **Security** | Server-side credentials, same-origin browser calls, JSON-only input, request and response caps, timeouts, bounded per-instance rate limit and plain-text rendering. JSON separation and evidence checks reduce prompt injection risk. They do not provide immunity. |
-| **Accuracy** | Original quote spans and category checks catch unsupported evidence. Read each quote and clarify contradictions before quoting. Missing items read "To be confirmed". |
+| **Accuracy** | Normalized source spans, numeric safeguards and category-support checks catch unsupported evidence; they do not prove semantic correctness. Read each quote and clarify contradictions before quoting. Missing items read "To be confirmed". |
 | **Human oversight** | Every line is editable. Nothing is sent automatically; the user copies and sends. The risk score advises; the user decides whether to quote. |
 
 ## 14. Getting Started
@@ -334,7 +334,7 @@ Server environment variables:
 | `LLM_TIMEOUT_MS` | Optional provider deadline, default 20,000 ms, maximum 25,000 ms |
 | `LLM_EXTRA_BODY` | Optional JSON; only `chat_template_kwargs` is accepted from it |
 
-Run `npm run lint`, `npm test`, and `npm run build` before a pull request. For browser tests, run `npx playwright install chromium` and `npm run test:e2e`. With Firefox and WebKit installed, run `E2E_ALL_BROWSERS=1 npm run test:e2e`. A local Chromium can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. The browser tests intercept extraction and need no provider key.
+Run `npm run lint`, `npm test`, `npm run evaluate:round2`, and `npm run build` before a pull request. The separate evaluation set records agent-reviewed expected outcomes, not human-reviewed ground truth; it makes no live provider calls. Linting uses ESLint 10.17 and the native JSX reference handling. For browser tests, run `npx playwright install chromium` and `npm run test:e2e`. With Firefox and WebKit installed, run `E2E_ALL_BROWSERS=1 npm run test:e2e`. A local Chromium can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. The browser tests intercept extraction and need no provider key. The API retries at most once for selected transient upstream/network failures within its bounded timeout; authentication and validation failures are not retried.
 
 For release, verify the Vercel preview exercises the Node function and real NVIDIA model, then run `npm run live-check -- https://your-preview.example` with the synthetic fixtures. The reference targets predate independent reviewer validation. Investigate differences rather than calibrating to one model run. For a deployment-wide request limit use a Vercel Firewall rule if available for the project and verify it in Preview. The in-process limiter cannot enforce a global quota across instances. Roll back by promoting the previous verified Vercel deployment or reverting the merged release and redeploying. Export any active draft before reloading.
 
@@ -358,6 +358,7 @@ BriefReady/
 │   ├── components/           # Input, DecisionTable, Brief editor, Questions, AuditTrail
 │   ├── App.jsx
 │   └── main.jsx
+├── evaluation/               # Agent-reviewed Round 2 cases and reproducible results
 ├── tests/
 │   ├── fixtures/requests.json  # The five reference requests
 │   ├── rules.test.js

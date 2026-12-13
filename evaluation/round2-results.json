@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "labelProvenance": "agent-reviewed; human review pending",
+  "methodology": "Deterministic engine plus supplied, evidence-quoted model-proposal fixtures. No live AI provider calls. Agent-reviewed expected outcomes are not human-reviewed ground truth; results measure agreement with this small reviewed set only.",
+  "requestCases": 8,
+  "overallStatusAgreement": {
+    "matches": 56,
+    "compared": 56,
+    "fraction": 1
+  },
+  "perCategory": {
+    "type": {
+      "compared": 8,
+      "matches": 8,
+      "fraction": 1
+    },
+    "style": {
+      "compared": 8,
+      "matches": 8,
+      "fraction": 1
+    },
+    "deadline": {
+      "compared": 8,
+      "matches": 8,
+      "fraction": 1
+    },
+    "scope": {
+      "compared": 8,
+      "matches": 8,
+      "fraction": 1
+    },
+    "budget": {
+      "compared": 8,
+      "matches": 8,
+      "fraction": 1
+    },
+    "content": {
+      "compared": 8,
+      "matches": 8,
+      "fraction": 1
+    },
+    "audience": {
+      "compared": 8,
+      "matches": 8,
+      "fraction": 1
+    }
+  },
+  "confirmedRequirementPrecisionAgainstReviewedLabels": {
+    "correctConfirmed": 14,
+    "actualConfirmed": 14,
+    "fraction": 1
+  },
+  "expectedConfirmedCount": 14,
+  "evidenceQuoteValidity": {
+    "valid": 23,
+    "checked": 23,
+    "fraction": 1
+  },
+  "riskBandAgreement": {
+    "matches": 8,
+    "compared": 8
+  },
+  "casesWithDifferences": 0,
+  "scopeCases": [
+    {
+      "id": "E07",
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "E08",
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "E09",
+      "passed": true,
+      "mismatches": []
+    }
+  ],
+  "replyCases": [
+    {
+      "id": "E11",
+      "passed": true,
+      "actual": "unclear",
+      "undoRestored": true
+    }
+  ],
+  "unsupportedProposalCases": [
+    {
+      "id": "E12",
+      "passed": true,
+      "droppedCount": 1
+    },
+    {
+      "id": "E13",
+      "passed": true,
+      "droppedCount": 1
+    }
+  ],
+  "differences": []
+}

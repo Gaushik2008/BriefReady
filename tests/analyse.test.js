@@ -18,6 +18,19 @@ describe('analyse', () => {
     expect(r.counts.confirmed).toBe(3);
     expect(JSON.parse(f.mock.calls[0][1].body).text).toMatch(/online store/);
   });
+  it('preserves locally found vague clues and reports server-rejected proposals', async () => {
+    const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => ({ items: [], droppedCount: 2 }) }));
+    const result = await analyse('Build a modern website quickly.', { fetchImpl });
+    expect(result.statuses.style).toBe('unclear');
+    expect(result.statuses.deadline).toBe('unclear');
+    expect(result.droppedCount).toBe(2);
+  });
+  it('falls back when the server reports that every proposal was rejected', async () => {
+    const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => ({ items: [], droppedCount: 1 }) }));
+    const result = await analyse('Budget £900', { fetchImpl });
+    expect(result.notice).toContain('rules only');
+    expect(result.statuses.budget).toBe('confirmed');
+  });
   it('falls back to rules only, with a notice, when the AI step fails', async () => {
     const down = vi.fn(async () => ({ ok: false, status: 502, json: async () => ({}) }));
     const r = await analyse('Budget \u20B920,000 in 5 days', { fetchImpl: down });

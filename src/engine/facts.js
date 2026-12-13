@@ -140,6 +140,8 @@ const POSITIVE_ACTION = /\b(?:add|include|including|build|create|plus)\b/i; // "
 function negated(prefix) {
   let last = null;
   for (const m of prefix.matchAll(NEG_WORDS)) {
+    // "Not only X, but also Y" adds X; the word "not" is not an exclusion.
+    if (/^not$/i.test(m[0]) && /^\s+(?:only|just)\b/i.test(prefix.slice(m.index + m[0].length))) continue;
     if (NEG_BARE.test(m[0]) && prefix.length - (m.index + m[0].length) > 30) continue;
     last = m;
   }

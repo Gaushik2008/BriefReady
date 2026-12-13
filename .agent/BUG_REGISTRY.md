@@ -1,24 +1,9 @@
 # Bug registry
 
-| ID | Severity | Finding | State | Evidence / regression test | Fix commit |
-|---|---|---|---|---|---|
-| BR-B001 | P1 | Conditional rules and duplicate rule offsets could produce unsupported or mismatched evidence | Fixed | `tests/evidence.test.js` | `e404d30` |
-| BR-B002 | P1 | Explicitly withdrawn requirements were not downgraded | Fixed | `tests/replyLoop.test.jsx` | `e404d30` |
-| BR-B003 | P1 | Equivalent facts could be presented as contradictions | Fixed | `tests/evidence.test.js` | `e404d30` |
-| BR-B004 | P1 | Late conflict replies could resolve out of chronological order | Fixed | `tests/replyLoop.test.jsx` | `e404d30` |
-| BR-B005 | P1 | Edited brief/checklist state could be lost across reply refresh and undo | Fixed | `tests/brief.test.jsx`, browser workflow | `e404d30` |
-| BR-B006 | P1 | Timeout fallback could replace an edited workspace without confirmation | Fixed | `e2e/workspace.pw.js` | `e404d30` |
-| BR-B007 | P2 | Retry-After could precede the active quota-window reset | Fixed | `tests/extract.test.js` | `e404d30` |
-| BR-B008 | P2 | Mobile Confirmed status wrapped awkwardly | Fixed | Mobile screenshot review, axe | `62aa108` |
-| BR-B009 | P1 | Exact but category-neutral AI quote could confirm an unsupported decision | Fixed | `tests/roadmapPhase1.test.js`; neutral style/audience quote regression | Round 2 integration |
-| BR-B010 | P1 | Topic classifier marked an explicitly excluded feature as included | Fixed | `tests/round2Regression.test.js`; no-shipping store case | Round 2 integration |
-| BR-B011 | P2 | Sentence-level uncertainty hid a definite adjacent feature addition | Fixed | `tests/round2Regression.test.js`; future blog plus current payments | Round 2 integration |
-| BR-B012 | P2 | A budget range was classified as competing amounts | Fixed | `tests/round2Regression.test.js`; between-range vs or-alternative | Round 2 integration |
-| BR-B013 | P1 | A reply such as "add an admin dashboard" could confirm a different project type | Fixed | `tests/finalFixes.test.js`; type remains unconfirmed and admin remains scope | `930a399` |
-| BR-B014 | P1 | A feature explicitly deferred in a later reply remained current scope and in the brief | Fixed | `tests/finalFixes.test.js`; deferred payment leaves current scope | `930a399` |
-
-Earlier baseline observed production matching only 2/5 historical fixtures; those fixture differences require human classification and are not automatically labeled defects.
-
-The independent readiness audit's proposed conflict-action issue was not reproduced: each readiness dimension sets its conflict-specific `action`, and `nextActions` returns that same property. It is not registered as a defect.
-
-New confirmed issues are appended with a reproducible case and resolution status. Do not record secrets or real client requests.
+| ID | Priority | Defect | Root cause | Fix | Verification | Status |
+|---|---|---|---|---|---|---|
+| BUG-001 | P1 | “site look better and faster” could create an unclear delivery deadline | Context-insensitive `fast(er)` matching | Guard performance context unless deadline cue exists | Focused regression + full 253 tests | Fixed |
+| BUG-002 | P1 | Explicit revision from fixed budget to flexible remained confirmed | Lower status rank ignored even with change cue | Apply explicit same-clause Confirmed→Unclear change and make undoable | Reply/audit/undo regression + full suite | Fixed |
+| BUG-003 | P1 | “Not only payments…” excluded payments | Bare `not` matched before additive “only” | Exempt “not only/just” from negation | Additive/exclusion regression + full suite | Fixed |
+| BUG-004 | P1 | Transient NIM failures had no retry; empty all-rejected 200 looked successful | Single attempt and no empty/rejected guard | One bounded retry, error classification, invalid extraction fallback | Mocked API and analyse regressions | Fixed locally; production unverified |
+| BUG-005 | P2 | Historical labels could be mistaken for accuracy ground truth | Five expected labels lack independent human adjudication | Preserve historical set; separate explicitly agent-reviewed evaluation | Reproducible 14-case script and output | Addressed/documented |

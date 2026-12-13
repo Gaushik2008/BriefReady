@@ -79,6 +79,7 @@ describe('api/extract', () => {
     const res = await call(createHandler({ fetchImpl: provider, env }), { body: { text: 'hi' } });
     expect(res.code).toBe(504);
     expect(res.body.error).not.toContain('internal');
+    expect(provider).toHaveBeenCalledTimes(1);
   });
 
   it('blocks provider evidence that is not present or miscategorised', async () => {
@@ -96,6 +97,48 @@ describe('api/extract', () => {
     expect(res.body.items).toHaveLength(1);
     expect(JSON.stringify(res.body)).not.toContain('"k"');
     expect(f.mock.calls[0][1].headers.Authorization).toBe('Bearer k');
+  });
+  it('retries a transient provider response once, honours Retry-After, and logs no request content', async () => {
+    const events = [];
+    const sleeps = [];
+    let calls = 0;
+    const provider = vi.fn(async () => {
+      calls++;
+      if (calls === 1) return new Response('busy', { status: 429, headers: { 'Retry-After': '1' } });
+      return Response.json({ choices: [{ message: { content: '{"items":[]}' } }] });
+    });
+    const requestText = 'Confidential client phrase: launch by 15 March';
+    const res = await call(createHandler({ fetchImpl: provider, env, sleepImpl: async (ms) => sleeps.push(ms), logEvent: (event) => events.push(event) }), { body: { text: requestText } });
+    expect(res.code).toBe(200);
+    expect(provider).toHaveBeenCalledTimes(2);
+    expect(sleeps).toEqual([1000]);
+    expect(events.at(-1)).toMatchObject({ outcome: 'success', attempts: 2, upstreamStatus: 200 });
+    expect(JSON.stringify(events)).not.toContain(requestText);
+    expect(JSON.stringify(events)).not.toContain('Bearer');
+  });
+  it('does not retry permanent authentication failures', async () => {
+    const provider = vi.fn(async () => new Response('private upstream body', { status: 401 }));
+    const res = await call(createHandler({ fetchImpl: provider, env, sleepImpl: async () => { throw new Error('must not sleep'); } }), { body: { text: 'hi' } });
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(res.code).toBe(502);
+    expect(res.body).not.toHaveProperty('private');
+  });
+  it('retries one transient network failure and then succeeds', async () => {
+    let calls = 0;
+    const provider = vi.fn(async () => {
+      calls++;
+      if (calls === 1) throw new TypeError('socket disconnected');
+      return Response.json({ choices: [{ message: { content: '{"items":[]}' } }] });
+    });
+    const res = await call(createHandler({ fetchImpl: provider, env, sleepImpl: async () => {} }), { body: { text: 'hi' } });
+    expect(res.code).toBe(200);
+    expect(provider).toHaveBeenCalledTimes(2);
+  });
+  it('rejects a response where every proposed item failed evidence validation', async () => {
+    const provider = llm('{"items":[{"decision":"budget","status":"confirmed","quote":"website"}]}');
+    const res = await call(createHandler({ fetchImpl: provider, env }), { body: { text: 'Build a website.' } });
+    expect(res.code).toBe(502);
+    expect(res.body.code).toBe('invalid_extraction');
   });
   it('rejects non-POST, empty, too long', async () => {
     const h = createHandler({ fetchImpl: llm('{}'), env });
@@ -123,7 +166,11 @@ describe('api/extract', () => {
     expect((await call(h, req('192.0.2.2'))).code).toBe(200);
   });
   it('500 when not configured, 502 on upstream failure or bad JSON', async () => {
-    expect((await call(createHandler({ env: {} }), { body: { text: 'hi' } })).code).toBe(500);
+    const events = [];
+    const missing = await call(createHandler({ env: {}, logEvent: (event) => events.push(event) }), { body: { text: 'hi' } });
+    expect(missing.code).toBe(500);
+    expect(events[0]).toMatchObject({ outcome: 'not_configured', missingKey: true, missingModel: true });
+    expect(JSON.stringify(events)).not.toContain('hi');
     const bad = vi.fn(async () => ({ ok: false }));
     expect((await call(createHandler({ fetchImpl: bad, env }), { body: { text: 'hi' } })).code).toBe(502);
     expect((await call(createHandler({ fetchImpl: llm('not json'), env }), { body: { text: 'hi' } })).code).toBe(502);

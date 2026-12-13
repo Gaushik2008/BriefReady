@@ -61,20 +61,22 @@ export function applyReply(loop, replyText, replyRows) {
     const conflict = before.status === 'confirmed' && rr.status === 'confirmed' && Boolean(before.quote) && conflicting(rr.id, before.quote, rr.quote);
     const change = conflict ? delta(before.quote, rr.quote) : null;
     // A change marker counts only in the same clause as the new value: one "actually" never authorises other changes.
-    const cue = conflict ? changeCue(replyText, rr.quote) : null;
+    const explicitRevision = before.status === 'confirmed' && rr.status === 'unclear'
+      && before.quote !== rr.quote && Boolean(changeCue(replyText, rr.quote));
+    const cue = conflict || explicitRevision ? changeCue(replyText, rr.quote) : null;
     if (conflict && !cue) {
       conflicts.push({ id: `r${n}-${rr.id}-conflict`, reply: n, decision: rr.id, label: before.label, previous: before.quote, incoming: rr.quote, delta: change, resolved: null });
       continue;
     }
     // Otherwise only real progress is recorded: never downgrade a decision, never log a rewording of the same fact.
     const withdrawal = rr.withdrawn && before.status === 'confirmed';
-    if (!conflict && !withdrawal && RANK[rr.status] <= RANK[before.status]) continue;
+    if (!conflict && !explicitRevision && !withdrawal && RANK[rr.status] <= RANK[before.status]) continue;
     changes.push({
       id: `r${n}-${rr.id}`,
       reply: n,
       decision: rr.id,
       label: before.label,
-      kind: conflict ? 'changed' : 'resolved',
+      kind: conflict || explicitRevision ? 'changed' : 'resolved',
       cue,
       delta: change,
       before: { ...before },
@@ -137,10 +139,12 @@ export function auditTrail(loop) {
         changeId: c.id,
         undone: c.undone,
         text:
-          c.kind === 'changed'
-            ? `Reply ${rep.n} · ${c.label} changed from "${c.before.quote}" to "${c.after.quote}"${c.delta ? ` (${c.delta})` : ''}`
+          c.kind === 'changed' && c.before.status !== c.after.status
+            ? `Reply ${rep.n} · ${c.label}: ${WORD[c.before.status]} → ${WORD[c.after.status]}${c.cue ? ` (${c.cue})` : ''}`
+            : c.kind === 'changed'
+              ? `Reply ${rep.n} · ${c.label} changed from "${c.before.quote}" to "${c.after.quote}"${c.delta ? ` (${c.delta})` : ''}`
             : `Reply ${rep.n} · ${c.label}: ${WORD[c.before.status]} → ${WORD[c.after.status]}`,
-        quote: c.kind === 'changed' ? null : c.after.quote,
+        quote: c.kind === 'changed' && c.before.status === c.after.status ? null : c.after.quote,
       });
     }
     for (const k of (loop.conflicts ?? []).filter((x) => x.reply === rep.n)) {
