@@ -1,6 +1,6 @@
 # BriefReady Round 2 verification report
 
-**Snapshot:** candidate `90bcbe1` integrates `origin/main` through `930a399` with the existing release branch. Local verification and fresh GitHub/Vercel deployment checks passed. The preview app redirects to SSO, preventing interactive inspection; production smoke after promotion remains pending.
+**Snapshot:** PR #1 merged to `main` as `de9f6a2` on 2026-12-13. Vercel reported production deployment complete; the public site returned HTTP 200. This report includes post-deploy synthetic smoke results.
 
 ## Findings and fixes
 
@@ -20,11 +20,12 @@ The latest upstream main commit exposed two additional Round 2 defects during a 
 | `npm audit --audit-level=high` | Passed; zero vulnerabilities |
 | `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome npm run test:e2e -- --project=chromium` | 5 passed |
 | `E2E_ALL_BROWSERS=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome npm run test:e2e -- --project=firefox` | 5 passed |
-| Equivalent WebKit run | Blocked at browser launch: host lacks `libicu74`, `libevent-2.1-7t64`, and `libavif16` |
+| GitHub Actions `verify` | Passed on the merged PR head | Clean install, lint, 243 tests, build, dependency audit; Playwright passed 15/15 scenarios across Chromium, Firefox and WebKit |
+| Local WebKit run | Blocked at browser launch: host lacks `libicu74`, `libevent-2.1-7t64`, and `libavif16` | Remote CI installed WebKit and passed the full Playwright workflow |
 | `git diff --check` | Passed after removing trailing whitespace |
-| `npm run live-check -- https://brief-ready-xi-teal.vercel.app/` | 2 of 5 matched historical expected labels, 1 differed, 2 used AI-unavailable fallback. Exit status 1 because 3 did not match the static oracle. |
+| `npm run live-check -- https://brief-ready-xi-teal.vercel.app/` (after production promotion) | 1 of 5 matched historical expected labels, 1 differed, 3 used AI-unavailable fallback. Exit status 1 because 4 did not match the static oracle. |
 
-The production smoke check sent only the repository’s five public synthetic requests. The production endpoint is reachable. Fallback preserved usable classifications, but two failures and two classification differences mean production AI quality is **not fully verified**. The reference labels are historical targets, not human-reviewed ground truth.
+The post-deploy smoke check sent only the repository’s five public synthetic requests. The production endpoint is reachable and the rules fallback returned usable results. Three requests could not be refined by AI, and one classification differed from the historical target. Production AI reliability and classification quality are **not fully verified**. The reference labels are not human-reviewed ground truth, so a difference is evidence for review rather than automatically a defect.
 
 ## Screenshots
 
@@ -32,8 +33,8 @@ Authentic screenshots from the browser run are in [`screenshots/round2/`](screen
 
 ## Deployment and blockers
 
-No production deployment was triggered before this report update. The latest `main` through `930a399` and the reviewed fixes are integrated in candidate `90bcbe1`. Fresh GitHub verification and Vercel deployment statuses succeeded, and GitHub reports the PR clean/mergeable. The preview redirects to SSO and could not be manually reviewed. Production model availability and independent quality labels remain external limitations; post-promotion smoke is pending.
+PR #1 was merged to `main` at `de9f6a2` after local checks and fresh GitHub/Vercel checks passed. Vercel reported the production deployment complete; the public site returned HTTP 200 and supplied the configured security headers. The Vercel preview redirects to SSO, so it could not be manually reviewed. Production model availability and independently reviewed quality labels remain external limitations.
 
 ## Next steps
 
-Refresh the feature PR against current main, verify fresh CI and preview deployment, review the model-unavailable telemetry without reading client content, then merge/publish only with all automated checks green. Do not implement Round 3 commitments as part of this release.
+For follow-up, inspect provider configuration/telemetry through authorized Vercel/NVIDIA access without reading client request bodies, and evaluate the five synthetic fixtures with human-reviewed expected classifications. Do not implement Round 3 commitments as part of this release.

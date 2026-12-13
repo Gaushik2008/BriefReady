@@ -42,8 +42,8 @@
 - [x] Bound requests, provider execution and output. Audit upgrade results.
 - [x] Measure accessibility, assets and loading. Add public metadata.
 - [x] Update documentation and enforce reproducible checks in CI.
-- [ ] Verify the clean release candidate and attempt PR/preview.
-- [ ] Perform independent review and rerun targeted checks.
+- [x] Verify the clean release candidate and PR deployment checks; preview is SSO-gated.
+- [x] Perform independent review and rerun targeted checks.
 
 ## Phase 2 — Core engine correctness
 
@@ -263,11 +263,9 @@
 
 ## Overall evidence and limitations
 
-The development screenshots are available on the working machine at `/tmp/briefready-before.png`, `/tmp/briefready-after.png`, `/tmp/briefready-mobile.png`, and `/tmp/briefready-results-mobile.png`. The local mobile Lighthouse scores after changes were 100 Performance, 100 Accessibility, 100 Best Practices, and 100 SEO; LCP 1.357 s, CLS 0, TBT 0 ms. These are lab results, not field data. Axe reported zero automated violations on the checked landing states and five mobile workspace tabs. No real-user study, screen-reader certification, physical-device testing, or verified NVIDIA provider run was available. The production website was not changed; release remains a draft PR for review.
+Historical checkpoint before the Round 2 integration: screenshots at `/tmp/briefready-before.png`, `/tmp/briefready-after.png`, `/tmp/briefready-mobile.png`, and `/tmp/briefready-results-mobile.png`; local mobile Lighthouse scores 100/100/100/100 with LCP 1.357 s, CLS 0, TBT 0 ms; axe reported zero automated violations on the checked landing states and five mobile workspace tabs. These are lab/automated results, not field research or screen-reader certification. The final production state is recorded in the Round 2 section below.
 
-The independent review found and fixed eight concrete correctness issues (seven evidence/reply/draft findings plus a quota-window Retry-After defect). Final local verification passed 226 unit/integration tests, 4 current Chromium browser scenarios, and the earlier 8-scenario Chromium/Firefox browser run. Lint, production build, and dependency audit passed. GitHub Actions `verify` and Vercel's deployment status succeeded for the pushed branch; the PR is draft and has a clean merge state. Vercel created a Ready preview, but its URL redirects to SSO, preventing unauthenticated browser verification. Independent quality assessment: **8/10**. The remaining gap is externally controlled verification (preview credentials/provider behavior, local WebKit and real-user/field measurements), not a claimed production release.
-
-An adjacent Ecosystem checkout was also verified without editing it: committed snapshot `eaf8e86` passed 130 Python tests and six Node tests. Its working tree was clean at the time of inspection; the report records its own phase 12. This verification is separate from the BriefReady PR.
+Historical checkpoint before final Round 2 integration: the independent review found and fixed eight correctness issues (seven evidence/reply/draft findings plus a quota-window Retry-After defect). The updated final verification and release state are documented below.
 
 ## Round 2 integration on current main
 
@@ -275,8 +273,22 @@ The feature branch was reconciled with `origin/main` at `21cdc37`, which had int
 
 Three read-only independent audits found four reproducible defects: category-neutral verbatim quotes could confirm an unrelated AI decision; explicit shipping exclusion could appear included; sentence-wide uncertainty could hide a definite second scope change; and a valid budget range could be interpreted as contradictory amounts. These are fixed with regressions. The proposed readiness action issue was inspected and did not reproduce. The integration also fixed a 320px overflow from the request controls, made them at least 44px tall, cleared the input after starting over, and adjusted the skip link to target the request field on the landing page.
 
-**Current verification:** `npm test` passed 240 tests (27 files); `npm run lint`, `npm run build`, and `npm audit --audit-level=high` passed with zero vulnerabilities. The build is 248.43 kB JS (79.23 kB gzip) and 20.64 kB CSS (4.80 kB gzip). Five Chromium and five Firefox browser scenarios passed, including widths 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920 across five tabs. WebKit could not start because host libraries `libicu74`, `libevent-2.1-7t64`, and `libavif16` are missing.
+**Current verification:** `npm test` passed 243 tests (28 files); `npm run lint`, `npm run build`, and `npm audit --audit-level=high` passed with zero vulnerabilities. The build is 249.80 kB JS (79.47 kB gzip) and 20.64 kB CSS (4.80 kB gzip). Five Chromium and five Firefox browser scenarios passed locally, including widths 320–1920 px. GitHub Actions installed Chromium, Firefox and WebKit, then passed the complete Playwright workflow.
 
-**Production smoke:** The current public endpoint was exercised with five synthetic reference requests. Two matched the old target labels, one returned a different classification, and two used the deterministic fallback after AI unavailability. The fallback stayed usable. These targets are not human-reviewed truth, and current production AI reliability remains incomplete. No production deployment was triggered by this work.
+**Production smoke:** After PR #1 merged as `de9f6a2`, Vercel reported the production deployment complete and the public site returned HTTP 200. Five repository synthetic requests produced 1 historical-label match, 1 different classification and 3 AI-unavailable fallbacks. The deterministic fallback remained usable. Targets are not human-reviewed truth, and production AI reliability remains incomplete.
 
-The current judge evidence is in [ROUND2_VERIFICATION_REPORT.md](ROUND2_VERIFICATION_REPORT.md), [ROUND2_FEATURE_MATRIX.md](ROUND2_FEATURE_MATRIX.md), [ROUND2_DEMO_GUIDE.md](ROUND2_DEMO_GUIDE.md), and [screenshots/round2/](screenshots/round2/). Candidate commit `90bcbe1` passed a clean install, 243 tests, lint, build, dependency audit, and five browser scenarios each in Chromium and Firefox. Fresh GitHub and Vercel checks passed; the preview app redirects to SSO. Production AI reliability remains an external limitation.
+The current judge evidence is in [ROUND2_VERIFICATION_REPORT.md](ROUND2_VERIFICATION_REPORT.md), [ROUND2_FEATURE_MATRIX.md](ROUND2_FEATURE_MATRIX.md), [ROUND2_DEMO_GUIDE.md](ROUND2_DEMO_GUIDE.md), and [screenshots/round2/](screenshots/round2/). PR #1 was merged to `main` as `de9f6a2`. Clean install, 243 tests, lint, build, dependency audit, and GitHub CI across Chromium/Firefox/WebKit passed. The production deployment completed and returned HTTP 200. The preview app redirects to SSO; post-deploy smoke found intermittent AI unavailability, and production AI behavior remains an external limitation.
+
+## Phase 9–10 — Release and independent final review
+
+**Status:** Completed for repository-controlled work; external provider diagnostics and human review of fixture labels remain limited.
+
+**Implemented:** Merged PR #1 to `main`; reconciled the latest upstream `930a399`; preserved local-first extraction and added regressions for evidence-category mismatch, shipping exclusions, clause-local uncertainty, budget ranges, feature/type confusion and deferred scope. Updated the feature matrix, demo guide, verification report, development report and persistent `.agent/` status.
+
+**Verification:** 243 unit/integration tests across 28 files; lint, production build and dependency audit passed. GitHub Actions `verify` passed, including browser installation and Playwright 15/15 across Chromium, Firefox and WebKit. Vercel reported production deployment complete. The public site returned HTTP 200 with security headers. Post-deploy live-check ran five synthetic fixtures: one matched historical expectations, one differed and three used rules-only fallback; the command returned exit 1 because the reference oracle did not match four cases.
+
+**Remaining issues:** NVIDIA NIM availability was intermittent during smoke; access to Vercel/provider diagnostics is unavailable in this session. The Vercel preview redirects to SSO. Historical fixture labels are not independently reviewed. Earlier Lighthouse and axe lab results were not rerun against the final deployed build; no field or screen-reader study was performed. GitHub Actions reports that the v4 checkout/setup-node actions are being forced to Node 24 because Node 20 is deprecated; this is a maintenance warning, not a failed check.
+
+**Commit:** PR merge `de9f6a21593083ec3fe38acad359819c0ff07bf9` (source head `73478d0`).
+
+**Evidence-based quality assessment:** 8/10. Core workflows, regression coverage, privacy fallback and production deployment have strong automated and release evidence. The score is held below 9 by intermittent production AI unavailability, an SSO-gated preview, and lack of human-reviewed extraction labels or real-user studies.

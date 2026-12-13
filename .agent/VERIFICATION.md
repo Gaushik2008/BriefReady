@@ -28,6 +28,6 @@
 
 `npm ci` was run successfully before the current integrated verification. A parallel Chromium/Firefox attempt collided on the shared preview port 4173; the sequential reruns listed above both passed. No test result is inferred from the failed concurrent invocation.
 
-Candidate `90bcbe1` (integrating latest main through `930a399`) passed 243 unit/integration tests, lint, build, audit, Chromium/Firefox 5/5 each, fresh GitHub `verify`, Vercel deployment, and Vercel Preview Comments. GitHub reports the PR clean and mergeable. The preview deployment redirects to SSO, preventing interactive preview review. Production smoke after promotion is pending.
+Candidate `90bcbe1` (integrating latest main through `930a399`) passed 243 unit/integration tests, lint, build, audit, Chromium/Firefox 5/5 each, fresh GitHub `verify`, Vercel deployment, and Vercel Preview Comments. CI installed Chromium, Firefox, and WebKit and passed Playwright 15/15. PR #1 merged as `de9f6a2`; its production Vercel status succeeded. The public site returned HTTP 200 with security headers. Post-deploy smoke: 1/5 historical matches, 1 classification difference, and 3 AI-unavailable fallbacks. Preview redirects to SSO. Historical labels are not human-reviewed ground truth.
 
 Never upgrade a check to production-verified without testing that exact deployed application and workflow.
