@@ -1,3 +1,4 @@
+import { internalConflicts } from '../src/engine/conflicts.js';
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
@@ -88,4 +89,9 @@ describe('delivery planning', () => {
     expect(html).toContain('Payment provider');
     expect(html).not.toContain('NaN');
   });
+});
+
+it('distinguishes intervals from competing budget offers across the workspace', () => {
+  expect(internalConflicts('Budget €900–€1200.')).toEqual([]);
+  expect(internalConflicts('Budget €900 or €1200.')).toHaveLength(1);
 });

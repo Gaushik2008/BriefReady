@@ -5,7 +5,6 @@ import Review from '../src/Review.jsx';
 import { analyseFast, analyse, clearAnalysisCache } from '../src/engine/analyse.js';
 import { labelRequest } from '../src/engine/labeller.js';
 import { createLoop, applyReply, currentRows } from '../src/engine/replyLoop.js';
-import { internalConflicts } from '../src/engine/conflicts.js';
 import { createHandler } from '../api/extract.js';
 
 const propose = (decision, quote) => ({ decision, quote, source: 'llm', status: 'confirmed' });
@@ -90,6 +89,6 @@ it.each(['SaaS application', 'e-commerce platform'])('keeps the complete product
 });
 
 it('distinguishes a bounded interval from competing figures', () => {
-  expect(internalConflicts('Budget £200–£450')).toEqual([]);
-  expect(internalConflicts('Budget £200 or £450')).toHaveLength(1);
+  expect(analyseFast('Budget £200–£450').rows.find(r => r.id === 'budget').evidence.conflicts).toEqual([]);
+  expect(analyseFast('Budget £200 or £450').rows.find(r => r.id === 'budget').evidence.conflicts).toHaveLength(2);
 });

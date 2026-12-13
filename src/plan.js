@@ -128,21 +128,10 @@ export function estimate(rows = [], loop, settings = {}) {
       .filter(Boolean)
       .join('\n');
   const messages = [original, ...(loop?.replies ?? []).map((r) => r.text ?? '')];
-  // The shared detector recognises "from X to Y" but also flags bare X–Y ranges.
-  const budgetQuote = rows.find((r) => r.id === 'budget' && r.status === 'confirmed')?.quote ?? '';
-  let rangeQuote;
-  const internal = internalConflicts(original).filter((c) => {
-    if (c.decision !== 'budget' || c.quotes.length !== 2) return true;
-    const [a, b] = c.quotes;
-    const start = original.indexOf(a);
-    const end = original.indexOf(b, start + a.length);
-    const gap = original.slice(start + a.length, end);
-    if (start < 0 || end < 0 || !/^\s*(?:to|–|-)\s*$/i.test(gap)) return true;
-    const span = original.slice(start, end + b.length);
-    if (!budgetQuote || !(span.includes(budgetQuote) || budgetQuote.includes(span))) return true;
-    rangeQuote = span;
-    return false;
-  });
+  const ranges = [];
+  const internal = internalConflicts(original, ranges);
+  const budgetQuote = rows.find(r => r.id === 'budget' && r.status === 'confirmed')?.quote;
+  const rangeQuote = budgetQuote && ranges.find(span => span.startsWith(budgetQuote));
   const conflicts = [...internal, ...(loop?.conflicts ?? []).filter((c) => !c.resolved)];
   const type = detectProjectType(original);
   const topics = type ? coverTopics(messages.join('\n'), type.id) : [];

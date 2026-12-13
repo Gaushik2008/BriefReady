@@ -6,7 +6,7 @@ import { factKey } from './facts.js';
 const LABEL = { deadline: 'deadline', budget: 'budget', scope: 'page or section count' };
 const HEAD = { deadline: 'Deadline', budget: 'Budget', scope: 'Scope' };
 
-export function internalConflicts(text) {
+export function internalConflicts(text, budgetRanges = []) {
   const out = [];
   const by = {};
   for (const it of extractRules(text)) (by[it.decision] ??= []).push(it);
@@ -19,6 +19,7 @@ export function internalConflicts(text) {
       const separator = next && text.slice(it.index + it.quote.length, next.index).trim();
       const between = /\bbetween\s*$/i.test(text.slice(Math.max(0, it.index - 24), it.index));
       if (decision === 'budget' && next && (/^(?:[-–—]|to)$/i.test(separator) || (between && /^and$/i.test(separator)))) {
+        budgetRanges.push(text.slice(it.index, next.index + next.quote.length));
         const key = `range:${factKey(it.quote)}:${factKey(next.quote)}`;
         seen.set(key, text.slice(it.index, next.index + next.quote.length));
         i++;
