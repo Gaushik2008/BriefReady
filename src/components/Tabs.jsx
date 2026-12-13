@@ -12,7 +12,7 @@ export default function Tabs({ tabs, active, onChange, label }) {
     refs.current[tabs[next].id]?.focus();
   }
   return (
-    <div role="tablist" aria-label={label} className="no-print flex gap-1 overflow-x-auto border-b border-slate-200">
+    <div role="tablist" aria-label={label} className="no-print flex flex-wrap gap-x-1 gap-y-0.5 border-b border-slate-200">
       {tabs.map((t, i) => {
         const on = t.id === active;
         return (
@@ -27,7 +27,7 @@ export default function Tabs({ tabs, active, onChange, label }) {
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(t.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`-mb-px shrink-0 border-b-2 px-4 py-3 text-base font-semibold ${on ? 'border-accent text-ink' : 'border-transparent text-slate-600 hover:text-ink'}`}
+            className={`-mb-px shrink-0 border-b-2 px-2.5 py-3 text-sm font-semibold sm:px-4 sm:text-base ${on ? 'border-accent text-ink' : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-ink'}`}
           >
             {t.label}
             {t.badge != null && t.badge !== '' && (

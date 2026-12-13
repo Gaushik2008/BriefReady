@@ -19,7 +19,11 @@ describe('buildQuestions', () => {
     expect(q.map((x) => x.priority)).toEqual(['P1', 'P1', 'P1', 'P2', 'P2', 'P3']);
   });
   it('quotes the client in the style question', () => {
-    expect(buildQuestions(rows).at(-1).text).toBe('You said "modern": can you share two or three sites you like, or one you dislike?');
+    expect(buildQuestions(rows).at(-1).text).toMatch(/^You said "modern": .*share a design/);
+  });
+  it('asks the specific conflict question instead of the generic decision question', () => {
+    const conflict = { id: 'conflict-budget', decision: 'budget', priority: 'P1', text: 'Which amount applies?' };
+    expect(buildQuestions(rows, [conflict]).filter(({ id }) => id.includes('budget'))).toEqual([conflict]);
   });
   it('asks nothing about confirmed decisions', () => {
     expect(buildQuestions(rows).map((x) => x.id)).not.toContain('type');

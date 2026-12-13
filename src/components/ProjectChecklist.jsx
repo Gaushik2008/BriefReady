@@ -2,6 +2,7 @@ const BADGE = {
   confirmed: { text: 'Confirmed', cls: 'bg-green-700 text-white' },
   unclear: { text: 'Unclear', cls: 'bg-yellow-300 text-ink' },
   missing: { text: 'Missing', cls: 'bg-red-700 text-white' },
+  excluded: { text: 'Excluded', cls: 'bg-slate-200 text-ink' },
 };
 
 // Project-type checklist: topics that matter for this kind of project, each grounded in the client's words.

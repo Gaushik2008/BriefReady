@@ -4,6 +4,7 @@ import { labelRequest } from './labeller.js';
 import { vagueItems } from './vague.js';
 import { keywordExtract } from './keywords.js';
 import { detectProjectType } from './projectTypes.js';
+import { readItems } from './extraction.js';
 
 export const MAX_INPUT_CHARS = 4000;
 export const TIMEOUT_MS = 25000;
@@ -55,7 +56,8 @@ export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extrac
       signal: ctrl.signal,
     });
     if (res.ok) {
-      llmItems = (await res.json()).items ?? [];
+      const payload = await res.json();
+      llmItems = readItems(payload?.items);
       cache.set(clean, llmItems);
       if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
     } else if (res.status === 429 || res.status === 413 || res.status === 400) {

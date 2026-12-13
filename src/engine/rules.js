@@ -36,7 +36,11 @@ export function extractRules(text) {
     for (const m of text.matchAll(re)) {
       const quote = m[0].trim();
       if (!quote) continue;
-      found.push({ decision, status: 'confirmed', quote, source: 'rules', index: m.index });
+      const ambiguousDate = decision === 'deadline' && /\d\/\d/.test(quote);
+      const duration = decision === 'deadline' && /(?:days?|weeks?|months?|hours?)$/i.test(quote);
+      const before = text.slice(0, m.index);
+      if (duration && /\b(?:for|past|last)\s*$/i.test(before)) continue;
+      found.push({ decision, status: ambiguousDate ? 'unclear' : 'confirmed', quote, source: 'rules', index: m.index });
     }
   }
   // Drop a match fully inside another match of a different rule (e.g. a day count inside a date phrase).

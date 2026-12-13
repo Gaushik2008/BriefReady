@@ -10,6 +10,23 @@ const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const UNIT = /^(day|week|month|hour|page|section|screen)s?$/;
 const SUFFIX = /^(lakhs?|lacs?|crores?|k)$/;
+const CURRENCY = [
+  ['₹', /₹|\b(?:rs|inr|rupees?)\b/i],
+  ['£', /£|\b(?:gbp|pounds? sterling)\b/i],
+  ['€', /€|\b(?:eur|euros?)\b/i],
+  ['USD ', /\busd\b/i],
+  ['$', /\$|\bdollars?\b/i],
+];
+
+function money(quote) {
+  const currency = CURRENCY.find(([, pattern]) => pattern.test(quote))?.[0];
+  const value = /([+\-−]?)\s*(?:\p{Sc}\s*)?(\d+(?:,\d+)*(?:\.\d+)?)\s*(k|lakhs?|lacs?|crores?|m)?\b/iu.exec(quote);
+  if (!currency || !value) return null;
+  const unit = value[3]?.toLowerCase() ?? '';
+  const factor = unit === 'k' ? 1_000 : /^la/.test(unit) ? 100_000 : /^crore/.test(unit) ? 10_000_000 : unit === 'm' ? 1_000_000 : 1;
+  const amount = Number(value[2].replaceAll(',', '')) * factor * (/[−-]/.test(value[1]) ? -1 : 1);
+  return Number.isFinite(amount) ? { currency, amount } : null;
+}
 
 function parse(quote) {
   const out = { nums: [], units: [], months: [], suffixes: [] };
@@ -26,8 +43,10 @@ function parse(quote) {
 }
 
 export function factKey(quote) {
+  const price = money(quote ?? '');
+  if (price) return price.currency + price.amount;
   const p = parse(quote);
-  return [...p.nums.map(String), ...p.units, ...p.months, ...p.suffixes].sort().join('|');
+  return [...p.nums.map(String), ...p.units, ...p.months, ...p.suffixes].join('|');
 }
 
 const THEME = /\b(dark|light)\b/i;
@@ -47,6 +66,14 @@ export function conflicting(decision, before, after) {
 
 // "+2 pages", "+4 weeks", "-₹5,000". Only for one number each, with the same unit; otherwise null.
 export function delta(before, after) {
+  const previous = money(before);
+  const incoming = money(after);
+  if (previous || incoming) {
+    if (!previous || !incoming || previous.currency !== incoming.currency || previous.amount === incoming.amount) return null;
+    const change = incoming.amount - previous.amount;
+    const locale = incoming.currency === '₹' ? 'en-IN' : 'en-US';
+    return (change > 0 ? '+' : '-') + incoming.currency + Math.abs(change).toLocaleString(locale);
+  }
   const a = parse(before);
   const b = parse(after);
   if (a.nums.length !== 1 || b.nums.length !== 1 || a.months.length || b.months.length) return null;
@@ -55,8 +82,6 @@ export function delta(before, after) {
   if (d === 0) return null;
   const sign = d > 0 ? '+' : '-';
   const n = Math.abs(d);
-  const money = /(?:₹|\brs\.?\b|\binr\b)/i.test(`${before} ${after}`) ? '₹' : /\$/.test(`${before} ${after}`) ? '$' : null;
-  if (money) return `${sign}${money}${n.toLocaleString('en-IN')}`;
   const unit = a.units[0];
   const suffix = a.suffixes[0] ?? '';
   const label = unit ? ` ${unit}${n === 1 ? '' : 's'}` : suffix ? ` ${suffix}` : '';
@@ -77,16 +102,20 @@ export function splitSentences(text) {
 
 const CLAUSE_BREAK = /,\s*(?:and|but|also|plus)\s+|\s+(?:and also|but|also|plus)\s+|\s+and\s+(?=(?:the|our|my|we|please)\b)/i;
 
-function clauseAt(text, index) {
+function clauseBoundsAt(text, index) {
   const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
   if (!sentence) return null;
   let pos = sentence.start;
   for (const part of sentence.text.split(CLAUSE_BREAK)) {
     const at = text.indexOf(part, pos);
-    if (at >= 0 && index >= at && index < at + part.length) return part;
+    if (at >= 0 && index >= at && index < at + part.length) return { text: part, start: at };
     if (at >= 0) pos = at + part.length;
   }
-  return sentence.text;
+  return { text: sentence.text, start: sentence.start };
+}
+
+function clauseAt(text, index) {
+  return clauseBoundsAt(text, index)?.text ?? null;
 }
 
 export const CHANGE_MARKERS = /\b(actually|instead|rather|changed?|change of plan|revis(?:ed|ion)|updated?|no longer|correction|scratch that)\b/i;
@@ -107,7 +136,6 @@ const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|may be|
 const NEG_WORDS = /\b(?:don'?t|do not|doesn'?t|does not|won'?t|will not|no need|not need(?:ed)?|isn'?t needed|skip|drop|remove|exclude|excluding|cancel|scrap|instead of|rather than|no|not|without|never|nor)\b/gi;
 const NEG_BARE = /^(?:no|not|without|never|nor)$/i; // short negators only reach a few words ("no payments"), not across a list
 const POSITIVE_ACTION = /\b(?:add|include|including|build|create|plus)\b/i; // "skip the blog, ADD payments" resets the negation
-const CONTRAST = /\b(but|however|although|though|except)\b(?!.*\b(but|however|although|though|except)\b)/i;
 
 function negated(prefix) {
   let last = null;
@@ -121,11 +149,9 @@ function negated(prefix) {
 
 // kind of one feature mention at `index` in `text`: 'new' | 'excluded' | 'future'
 export function classifyMention(text, index) {
-  const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
-  if (!sentence) return 'new';
-  if (UNSURE.test(sentence.text)) return 'future';
-  let prefix = text.slice(sentence.start, index);
-  const cut = CONTRAST.exec(prefix);
-  if (cut) prefix = prefix.slice(cut.index + cut[0].length);
+  const clause = clauseBoundsAt(text, index);
+  if (!clause) return 'new';
+  if (UNSURE.test(clause.text)) return 'future';
+  const prefix = text.slice(clause.start, index);
   return negated(prefix) ? 'excluded' : 'new';
 }

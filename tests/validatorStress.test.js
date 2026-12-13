@@ -60,7 +60,8 @@ describe('validator under stress (README section 17: invented items stay at zero
     expect(leaked.map((c) => c.quote)).toEqual([]);
   });
 
-  it('still accepts a letter typo on a non-numeric quote as approximate', () => {
-    expect(validateQuote('modern websit', 'Build a modern website quickly.').match).toBe('approximate');
+  it('rejects a letter change while accepting case normalisation', () => {
+    expect(validateQuote('modern websit', 'Build a modern website quickly.').valid).toBe(false);
+    expect(validateQuote('MODERN WEBSITE', 'Build a modern website quickly.').quote).toBe('modern website');
   });
 });

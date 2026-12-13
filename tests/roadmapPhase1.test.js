@@ -7,7 +7,6 @@ import { changeCue, conflicting, delta } from '../src/engine/facts.js';
 import { supportsDecision } from '../src/engine/support.js';
 import { conflictQuestions, internalConflicts } from '../src/engine/conflicts.js';
 import { coverTopics, detectProjectType, topicQuestions } from '../src/engine/projectTypes.js';
-import { buildQuestions } from '../src/engine/questions.js';
 
 const row = (loop, id) => currentRows(loop).find((r) => r.id === id);
 const start = (text) => createLoop(labelRequest(text, []).rows, text);
@@ -130,12 +129,14 @@ describe('semantic evidence: a quote must support its decision', () => {
     expect(supportsDecision('scope', '₹50,000').ok).toBe(false);
     expect(supportsDecision('style', 'within three weeks').ok).toBe(false);
   });
-  it('accepts fitting and neutral quotes', () => {
+  it('accepts only category-relevant quotes', () => {
     expect(supportsDecision('budget', 'around ₹60,000').ok).toBe(true);
     expect(supportsDecision('budget', 'affordable').ok).toBe(true);
     expect(supportsDecision('deadline', 'ASAP').ok).toBe(true);
     expect(supportsDecision('scope', '3 sections').ok).toBe(true);
     expect(supportsDecision('audience', 'our bakery').ok).toBe(true);
+    expect(supportsDecision('style', 'Build a website').ok).toBe(false);
+    expect(supportsDecision('audience', 'Build a website').ok).toBe(false);
   });
   it('drops a mislabelled AI item with a reason, and counts it', () => {
     const text = 'Build a modern website quickly.';
@@ -145,6 +146,15 @@ describe('semantic evidence: a quote must support its decision', () => {
     expect(r.rows.find((x) => x.id === 'type').status).toBe('confirmed');
     expect(r.droppedCount).toBe(2);
     expect(r.dropped.map((d) => d.reason).join(' ')).toMatch(/budget or price/);
+  });
+  it('does not let a real but irrelevant quote confirm another category', () => {
+    const result = labelRequest('Build a website for a bakery.', [
+      L('style', 'confirmed', 'Build a website'),
+      L('audience', 'confirmed', 'Build a website'),
+    ]);
+    expect(result.statuses.style).toBe('missing');
+    expect(result.statuses.audience).toBe('missing');
+    expect(result.droppedCount).toBe(2);
   });
   it('never applies to rule-built items', () => {
     const r = labelRequest('Budget ₹20,000 in 5 days', []);

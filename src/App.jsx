@@ -20,7 +20,7 @@ import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
 import { analyse, analyseFast } from './engine/analyse.js';
-import { createBrief, mergeBrief } from './engine/brief.js';
+import { createBrief, updateDraft } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
 import { applyReply, auditTrail, createLoop, currentRows, resolveConflict, statusesOf, toggleChange, scopeState } from './engine/replyLoop.js';
@@ -29,17 +29,7 @@ import { acceptanceCriteria } from './engine/acceptance.js';
 import ScopePanel from './components/ScopePanel.jsx';
 import { conflictQuestions, internalConflicts } from './engine/conflicts.js';
 import { computeRisk } from './engine/risk.js';
-
-function downloadText(name, content) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
-  const el = document.createElement('a');
-  el.href = url;
-  el.download = name;
-  document.body.appendChild(el);
-  el.click();
-  el.remove();
-  URL.revokeObjectURL(url);
-}
+import { download } from './download.js';
 
 function summarise(rows) {
   const counts = { confirmed: 0, unclear: 0, missing: 0 };
@@ -52,9 +42,12 @@ export default function App() {
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null); // first analysis: notice, dropped count
   const [loop, setLoop] = useState(null);
-  const [brief, setBrief] = useState([]);
+  const [draft, setDraft] = useState(() => ({ items: [], history: new Map() }));
+  const brief = draft.items;
   const [replyError, setReplyError] = useState(null);
+  const [replyNotice, setReplyNotice] = useState(null);
   const resultsRef = useRef(null);
+  const inputRef = useRef(null);
   const firstResult = useRef(false);
   const inFlight = useRef(false);
   const runToken = useRef(0);
@@ -98,26 +91,26 @@ export default function App() {
 
   function changeLoop(next) {
     setLoop(next);
-    setBrief((old) => mergeBrief(old, currentRows(next)));
+    setDraft((current) => updateDraft(current, currentRows(next)));
   }
 
   // The default read is instant and stays in the browser: exact numbers, dates and keywords. No network.
   function run(text) {
+    if (inFlight.current) return;
     setError(null);
     setReplyError(null);
+    setReplyNotice(null);
     try {
       const f = analyseFast(text);
+      if (result && !window.confirm('Replace this analysis and its draft, replies and audit history?')) return;
       runToken.current += 1;
       setResult(f);
       setLoop(createLoop(f.rows, f.text));
-      setBrief(createBrief(f.rows));
+      setDraft({ items: createBrief(f.rows), history: new Map() });
       setTab('overview');
       setEditing(false);
       setAi('idle');
     } catch (e) {
-      setResult(null);
-      setLoop(null);
-      setBrief([]);
       setError(e.message || 'Something went wrong. Try again.');
     }
   }
@@ -134,9 +127,14 @@ export default function App() {
     try {
       const full = await analyse(result.text);
       if (token === runToken.current) {
+        if (full.notice) {
+          setError(full.notice);
+          setAi('failed');
+          return;
+        }
         setResult(full);
         setLoop(createLoop(full.rows, full.text));
-        setBrief((old) => mergeBrief(old, full.rows));
+        setDraft((current) => updateDraft(current, full.rows));
         setAi('done');
       }
     } catch (e) {
@@ -153,9 +151,11 @@ export default function App() {
     inFlight.current = true;
     setBusy(true);
     setReplyError(null);
+    setReplyNotice(null);
     try {
       const r = analyseFast(text); // same rules, keywords and validator, run against the reply text; instant
       changeLoop(applyReply(loop, text.trim(), r.rows));
+      setReplyNotice('Reply reviewed. See the audit trail for changes.');
       return true;
     } catch (e) {
       setReplyError(e.message || 'Could not read the reply. Try again.');
@@ -164,6 +164,20 @@ export default function App() {
       inFlight.current = false;
       setBusy(false);
     }
+  }
+
+  function reset() {
+    if (inFlight.current || !window.confirm('Start over and clear this draft, replies and audit history?')) return;
+    runToken.current += 1;
+    setResult(null);
+    setLoop(null);
+    setDraft({ items: [], history: new Map() });
+    setEditing(false);
+    setError(null);
+    setReplyError(null);
+    setReplyNotice(null);
+    setAi('idle');
+    requestAnimationFrame(() => inputRef.current?.focus());
   }
 
   const tabs = [
@@ -185,8 +199,8 @@ export default function App() {
 
   return (
     <>
-      <a href="#results" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">
-        Skip to results
+      <a href={loop ? '#results' : '#request'} className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">
+        Skip to {loop ? 'results' : 'client request'}
       </a>
       <main className="mx-auto max-w-5xl px-5 pb-16 pt-8 sm:px-8">
         <header className="no-print">
@@ -202,17 +216,18 @@ export default function App() {
         </header>
 
         {loop && (
-          <div className="no-print mt-4 flex items-center gap-3 border-b border-slate-200 pb-3 text-sm">
+          <div className="no-print mt-4 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3 text-sm">
             <span className="shrink-0 font-semibold text-ink">Request</span>
             <span className="min-w-0 flex-1 truncate font-serif text-base text-slate-600">{result?.text}</span>
-            <button type="button" aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="shrink-0 rounded border border-slate-400 bg-white px-3 py-1.5 text-ink hover:border-accent">
+            <button type="button" aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="min-h-11 shrink-0 rounded border border-slate-400 bg-white px-3 py-2 text-ink hover:border-accent">
               {editing ? 'Close' : 'Edit request'}
             </button>
+            <button type="button" onClick={reset} disabled={busy} className="min-h-11 shrink-0 rounded border border-slate-400 bg-white px-3 py-2 text-ink hover:border-accent disabled:opacity-50">Start new</button>
           </div>
         )}
 
         <div id="request-box" hidden={Boolean(loop) && !editing} className="no-print mt-6">
-          <RequestInput onSubmit={run} busy={busy} />
+          <RequestInput key={result?.text ?? 'new'} initialText={editing ? result?.text ?? '' : ''} inputRef={inputRef} onSubmit={run} busy={busy} />
         </div>
 
         {!loop && (
@@ -236,7 +251,7 @@ export default function App() {
           {result?.notice && <p role="status" className="rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-yellow-900">{result.notice}</p>}
           {loop && (
             <p className="no-print flex flex-wrap items-center gap-3 text-sm text-slate-600" role="status">
-              {ai === 'running' ? 'Refining with AI...' : ai === 'done' ? 'Refined with AI.' : 'Instant read in your browser: exact numbers, dates and keywords. Nothing was sent anywhere.'}
+              {ai === 'running' ? 'Refining with AI…' : ai === 'done' ? 'Refined with AI.' : ai === 'failed' ? 'AI refinement failed. Your instant read is still available.' : 'Instant read in your browser: exact numbers, dates and keywords. Nothing was sent anywhere.'}
               {ai !== 'running' && ai !== 'done' && loop.replies.length === 0 && (
                 <button type="button" onClick={refine} disabled={busy} className="rounded border border-accent px-3 py-1 font-medium text-accent disabled:opacity-50">
                   Refine with AI
@@ -273,12 +288,12 @@ export default function App() {
 
               <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" hidden={tab !== 'questions'} className="space-y-8 pt-8">
                 <QuestionList questions={questions} />
-                <ReplyLoop error={replyError} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />
+                <ReplyLoop error={replyError} notice={replyNotice} trail={trail} busy={busy} onReply={reply} onToggle={(id) => changeLoop(toggleChange(loop, id))} onResolve={(id, choice) => changeLoop(resolveConflict(loop, id, choice))} />
                 <NextButton to="brief">Next: the brief</NextButton>
               </div>
 
               <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden={tab !== 'brief'} className="space-y-8 pt-8">
-                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => downloadText('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
+                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => download('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
                 <DownloadBrief
                   data={buildExport({
                     request: result?.text ?? '',
@@ -297,7 +312,7 @@ export default function App() {
               {/* Everything else, one click away. */}
               <div role="tabpanel" id="panel-scope" aria-labelledby="tab-scope" hidden={tab !== 'scope'} className="space-y-8 pt-8">
                 {boundaries && <ScopePanel boundaries={boundaries} criteria={criteria} />}
-                <BriefEditor brief={brief} onChange={setBrief} />
+                <BriefEditor brief={brief} onChange={(items) => setDraft((current) => ({ ...current, items }))} />
               </div>
 
               <div role="tabpanel" id="panel-details" aria-labelledby="tab-details" hidden={tab !== 'details'} className="space-y-8 pt-8">

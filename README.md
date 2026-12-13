@@ -4,7 +4,9 @@
 
 Paste a client's project request and get a draft brief that separates what was **stated** from what is **vague** or **missing**, with every stated point tied to the client's own words.
 
-**Team:** SoloLeveling · **Lead & developer:** Gaushik Kumar G · **Status:** Phases 0 to 3 built and tested; Phase 4 (real-user testing, deploy) pending
+**Team:** SoloLeveling · **Lead & developer:** Gaushik Kumar G
+
+See the [Round 2 feature matrix](ROUND2_FEATURE_MATRIX.md), [demo guide](ROUND2_DEMO_GUIDE.md), and [verification report](ROUND2_VERIFICATION_REPORT.md) for implemented behavior, judge walkthrough and evidence. The [development report](DEVELOPMENT_REPORT.md) retains the implementation and rollout history.
 
 ---
 
@@ -68,7 +70,7 @@ Given a client's pasted request, BriefReady:
 4. Produces a **prioritised list of questions** to send the client as they are.
 5. Lets you paste the client's reply and see exactly what changed, with an audit trail.
 
-**Core rule: no quote, no guess.** Nothing is invented. Gaps are shown as *Missing* and read "To be confirmed".
+**Core rule: no quote, no guess.** Extracted decisions carry source text, or they stay *Missing* and read "To be confirmed". Review how each quote was interpreted before relying on it.
 
 ## 3. Who It Is For
 
@@ -184,7 +186,7 @@ Use these as fixtures for unit and observation tests:
 |---|---|---|---|---|
 | 1 | "Add AI to our app." | 0 · 1 · 6 | 7 | 97 |
 | 2 | "Build a modern website quickly." | 1 · 2 · 4 | 6 | 80 |
-| 3 | "Make my site look better and faster." | 2 · 2 · 3 | 5 | 67 |
+| 3 | "Make my site look better and faster." | 1 · 3 · 3 | 6 | 70 |
 | 4 | "We need an online store for our bakery, launch by 15 March, budget ₹50,000." | 3 · 2 · 2 | 4 | 37 |
 | 5 | "Redesign our landing page to the attached brand guide: 3 sections, 5 working days, ₹20,000." | 5 · 1 · 1 | 2 | 20 |
 
@@ -205,11 +207,12 @@ The validator must avoid false drops while still blocking invented requirements.
 
 | Case | Behaviour |
 |---|---|
-| Typo, odd spacing, curly quotes | Text and quote are normalised (case, spaces, punctuation, Unicode), then fuzzy-matched at **90% similarity or better**. Kept and marked "approximate match". |
-| Inflection ("pay" vs "payments") | Words are compared by stem so a changed ending still matches. The brief always shows the original words from the request. |
-| Split phrase ("launch … by 15 March") | A quote may be up to **two fragments joined by "…"**. Each must match, in order. |
-| Invented requirement ("needs a booking system") | No fragment found, so the item is dropped. "2 items dropped" is shown; the user can add one by hand. |
-| Numbers and dates ("8 sections" vs "3 sections") | Any fragment containing a digit must match exactly. One changed digit is a different fact, not a typo, so it is never fuzzy-matched. |
+| Case, whitespace and Unicode presentation | Matching accepts formatting equivalents and returns a slice of the original request. |
+| Changed words, even small edits | Rejected. The validator does not use stemming or edit distance. |
+| Split phrase ("launch … by 15 March") | At most two fragments must occur in order. The displayed evidence includes the original words between them. |
+| Unrelated or invented evidence | Rejected when the quote is absent or the category check detects a mismatch. The results include the drop count. |
+| Quantities, dates and currencies | The comparison preserves signs, currency symbols and date separators. Recognised thousands grouping may be normalised. |
+| Ambiguous or disputed evidence | Rules and contextual checks use Unclear for detected alternatives, negation and qualifiers. They are heuristic and can miss unusual phrasing. |
 
 ## 9. Reply Loop and Audit Trail
 
@@ -278,10 +281,10 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 |---|---|
 | Front end | React + Vite + Tailwind CSS |
 | Back end | One Vercel serverless function |
-| LLM | One LLM API (NVIDIA NIM planned), strict JSON output, provider swappable |
+| LLM | NVIDIA NIM chat completions, bounded response and validated JSON |
 | Deterministic logic | Rules for numbers, dates, currencies, page counts |
 | Hosting | Vercel |
-| Sharing | Copy, email and WhatsApp share links (no inbox access) |
+| Sharing | Copy questions for email or messaging, download Markdown or text, or print the client brief to PDF |
 
 **Data sources:** only the text the user pastes (held in memory), the fixed seven-decision checklist, and PMI figures on the evidence slides. No scraping, no stored client data.
 
@@ -289,14 +292,14 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 
 | Area | Commitments |
 |---|---|
-| **Privacy** | Nothing stored: no accounts, no database. Warning not to paste passwords, keys or personal data. Use an LLM setting that does not train on API data. |
-| **Security** | API key stays in the serverless function. HTTPS only, input length cap, rate limit. Pasted text is treated as data, never instructions (prompt-injection safe). Output rendered as plain text. |
-| **Accuracy** | Validator drops any item whose quote is not in the request. Dropped items are counted and shown. Missing items read "To be confirmed". |
+| **Privacy** | BriefReady has no accounts, database, request logging or browser persistence. When enabled, extraction sends text to NVIDIA. Check your provider agreement and retention settings before processing sensitive client material. |
+| **Security** | Server-side credentials, same-origin browser calls, JSON-only input, request and response caps, timeouts, bounded per-instance rate limit and plain-text rendering. JSON separation and evidence checks reduce prompt injection risk. They do not provide immunity. |
+| **Accuracy** | Original quote spans and category checks catch unsupported evidence. Read each quote and clarify contradictions before quoting. Missing items read "To be confirmed". |
 | **Human oversight** | Every line is editable. Nothing is sent automatically; the user copies and sends. The risk score advises; the user decides whether to quote. |
 
 ## 14. Getting Started
 
-> Without `NVIDIA_API_KEY` and `LLM_MODEL` the app still runs, using the deterministic rules only, and says so on screen. Run `npm test` before every push.
+Use Node.js 22. The quick read works in the browser without credentials or a network request. `Refine with AI` requires `NVIDIA_API_KEY` and `LLM_MODEL`; if unavailable, the quick read stays on screen and the UI explains the failure.
 
 ```bash
 # 1. Clone
@@ -304,7 +307,7 @@ git clone https://github.com/Gaushik2008/BriefReady.git
 cd BriefReady
 
 # 2. Install
-npm install
+npm ci
 
 # 3. Configure environment (never commit this file)
 cp .env.example .env
@@ -317,14 +320,23 @@ npx vercel dev
 npm run build
 ```
 
-Environment variables (proposed):
+`npm run dev` runs the UI in rules-only mode without Vercel. The Vercel CLI links the app and serves both the UI and API. Set server variables on the intended Vercel environment (Preview or Production) and keep the key out of any `VITE_*` variable.
+
+Server environment variables:
 
 | Variable | Purpose |
 |---|---|
 | `NVIDIA_API_KEY` | LLM provider key; server-side only |
-| `LLM_MODEL` | Model name and version, logged on selection |
-| `MAX_INPUT_CHARS` | Input length cap |
-| `RATE_LIMIT_PER_MIN` | Per-client rate limit |
+| `LLM_MODEL` | Model ID enabled for the NVIDIA NIM account |
+| `MAX_INPUT_CHARS` | Optional server cap, default and maximum 4,000 UTF-16 code units |
+| `RATE_LIMIT_PER_MIN` | Optional requests per minute per IP and function instance, default 10, maximum 120 |
+| `LLM_MAX_TOKENS` | Optional output limit, default 2,000, maximum 4,000 |
+| `LLM_TIMEOUT_MS` | Optional provider deadline, default 20,000 ms, maximum 25,000 ms |
+| `LLM_EXTRA_BODY` | Optional JSON; only `chat_template_kwargs` is accepted from it |
+
+Run `npm run lint`, `npm test`, and `npm run build` before a pull request. For browser tests, run `npx playwright install chromium` and `npm run test:e2e`. With Firefox and WebKit installed, run `E2E_ALL_BROWSERS=1 npm run test:e2e`. A local Chromium can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. The browser tests intercept extraction and need no provider key.
+
+For release, verify the Vercel preview exercises the Node function and real NVIDIA model, then run `npm run live-check -- https://your-preview.example` with the synthetic fixtures. The reference targets predate independent reviewer validation. Investigate differences rather than calibrating to one model run. For a deployment-wide request limit use a Vercel Firewall rule if available for the project and verify it in Preview. The in-process limiter cannot enforce a global quota across instances. Roll back by promoting the previous verified Vercel deployment or reverting the merged release and redeploying. Export any active draft before reloading.
 
 ## 15. Proposed Project Structure
 
@@ -338,7 +350,7 @@ BriefReady/
 ├── src/
 │   ├── engine/
 │   │   ├── rules.js          # Numbers, dates, currencies, page counts
-│   │   ├── validator.js      # Normalise, fuzzy match (90%), stem match, split quotes
+│   │   ├── validator.js      # Normalise and locate exact source spans
 │   │   ├── checklist.js      # Seven decisions, weights, priorities
 │   │   ├── risk.js           # Risk = 100 × Σ(w × s) ÷ Σw, bands
 │   │   ├── questions.js      # Prioritised question builder
@@ -375,10 +387,10 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 1. **Checklist module:** define the seven decisions, weights and priorities.
 2. **Rules module:** detect explicit numbers, dates, currencies and page counts.
 3. **Serverless function:** call the LLM with the extraction prompt; return strict JSON, each point with a quote; enforce input length cap, rate limit and HTTPS.
-4. **Validator module:** normalise text, fuzzy match at ≥ 90%, stem comparison, two-fragment quotes joined by "…", count dropped items, mark "approximate match".
+4. **Validator module:** normalise formatting, resolve up to two fragments to the original text, and report dropped evidence.
 5. **Labeller:** merge rules and LLM output, assign Confirmed / Unclear / Missing, fill gaps from the checklist as Missing ("To be confirmed").
 
-**Done when:** all five reference requests produce the expected C · U · M counts and no invented items pass the validator.
+**Done when:** all five synthetic fixtures match the documented deterministic expectations and no invented items pass the validator. Historical model-derived labels are reference targets, not independent reviewer truth.
 
 ### Phase 2: Brief, checklist, questions (30%) ✅ done
 
@@ -404,7 +416,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 
 1. Run the five test requests and compare with reviewer labels.
 2. Run usability tests (see [section 17](#17-testing-and-success-targets)).
-3. Tune the 90% similarity and stem rules; track false drops; keep invented items at zero.
+3. Review quote normalization against human-labelled requests; keep altered facts and unsupported quotes rejected.
 4. Calibrate risk weights against freelancers' own "would you quote?" answers.
 5. Rewrite any question testers rate unclear.
 6. Accessibility, error states, empty states, final copy review, deploy to Vercel.
@@ -485,4 +497,3 @@ The default read is instant and never leaves the browser. Measured on a laptop w
 - **What the instant read can miss.** It recognises exact numbers and dates, vague words, named features, page lists, a dark theme or brand guide, "customers should be able to ...", and similar plain statements. Unusual phrasing needs the AI step. It never confirms anything it cannot quote.
 - **Repeat AI reads are instant.** An AI answer for a text already refined in this tab is cached in memory.
 - **The AI call fails fast.** The function stops waiting on the model after `LLM_TIMEOUT_MS` (default 20000). Optional environment settings: `LLM_MAX_TOKENS` (default 2000) and `LLM_EXTRA_BODY`, a JSON object merged into the model request, for example `{"chat_template_kwargs":{"enable_thinking":false}}` to turn off reasoning on models that support it (model-specific; check with `npm run live-check`). The biggest lever is the model: a smaller, non-reasoning model answers in a fraction of the time.
-- The bounded edit distance in the validator is property-tested against the plain version (3000 random pairs, zero disagreements).

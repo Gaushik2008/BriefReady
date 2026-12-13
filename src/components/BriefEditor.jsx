@@ -14,7 +14,7 @@ export function BriefList({ brief, onChange }) {
               {it.manual && <span className="ml-2 text-xs font-normal text-slate-600">(added by you)</span>}
               {it.edited && <span className="ml-2 text-xs font-normal text-slate-600">(edited)</span>}
             </label>
-            <label className="flex items-center gap-1 text-xs text-slate-600">
+            <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-sm text-slate-600">
               <input type="checkbox" aria-label={`Mark ${it.label} as checked`} checked={it.done} onChange={() => onChange(toggleDone(brief, it.id))} />
               Checked
             </label>
@@ -73,11 +73,11 @@ export default function BriefEditor({ brief, onChange }) {
       <form onSubmit={add} className="mt-4 flex flex-wrap items-end gap-2" aria-label="Add a line by hand">
         <div>
           <label htmlFor="add-label" className="block text-xs font-medium text-ink">Label</label>
-          <input id="add-label" value={label} onChange={(e) => setLabel(e.target.value)} className="rounded border border-slate-200 px-2 py-1" />
+          <input id="add-label" value={label} onChange={(e) => setLabel(e.target.value)} className="min-h-11 w-full rounded border border-slate-300 px-2 py-1" />
         </div>
-        <div className="grow">
+        <div className="min-w-0 grow">
           <label htmlFor="add-text" className="block text-xs font-medium text-ink">What the client said</label>
-          <input id="add-text" value={text} onChange={(e) => setText(e.target.value)} className="w-full rounded border border-slate-200 px-2 py-1" />
+          <input id="add-text" value={text} onChange={(e) => setText(e.target.value)} className="min-h-11 w-full rounded border border-slate-300 px-2 py-1" />
         </div>
         <button type="submit" disabled={!canAdd} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">
           Add line

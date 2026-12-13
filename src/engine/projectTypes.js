@@ -3,6 +3,8 @@
 // and the matched words are shown as the quote. A topic the client did not mention is Missing, never assumed.
 // The seven core decisions (and the risk score) are separate; topics are an additional, transparent checklist.
 
+import { classifyMention } from './facts.js';
+
 export const MAX_TOPIC_QUESTIONS = 7;
 
 const NUM = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)';
@@ -390,6 +392,13 @@ function distinctMatches(re, text, limit = 2) {
   return found;
 }
 
+function classifiedMatches(re, text) {
+  const flags = re.flags.includes('g') ? re.flags : `${re.flags}g`;
+  return Array.from(text.matchAll(new RegExp(re.source, flags)), (m) => ({
+    quote: m[0], kind: classifyMention(text, m.index),
+  }));
+}
+
 // The first matching type wins; order in PROJECT_TYPES goes from most to least specific.
 export function detectProjectType(text) {
   for (const t of PROJECT_TYPES) {
@@ -405,9 +414,19 @@ export function coverTopics(text, typeId) {
   return [...type.topics, ...COMMON_TOPICS].map((t) => {
     const spec = t.specific ? distinctMatches(t.specific, text) : [];
     const ment = t.mention ? distinctMatches(t.mention, text) : [];
+    const mentions = [...(t.specific ? classifiedMatches(t.specific, text) : []), ...(t.mention ? classifiedMatches(t.mention, text) : [])];
+    const uniqueMentions = [...new Map(mentions.map((m) => [m.quote.toLowerCase(), m])).values()];
+    const positive = uniqueMentions.filter((m) => m.kind !== 'excluded');
+    const excluded = uniqueMentions.length > 0 && positive.length === 0;
     let status = 'missing';
     let quote = null;
-    if (spec.length) {
+    if (excluded) {
+      status = 'excluded';
+      quote = uniqueMentions[0].quote;
+    } else if (uniqueMentions.some((m) => m.kind === 'future') || uniqueMentions.some((m) => m.kind === 'excluded')) {
+      status = 'unclear';
+      quote = uniqueMentions.map((m) => m.quote).slice(0, 2).join(' … ');
+    } else if (spec.length) {
       status = 'confirmed';
       quote = spec.join(' … ');
     } else if (ment.length) {
@@ -418,7 +437,7 @@ export function coverTopics(text, typeId) {
       id: t.id,
       label: t.label,
       priority: t.priority,
-      ask: t.ask !== false && Boolean(t.question),
+      ask: t.ask !== false && status !== 'excluded' && Boolean(t.question),
       status,
       quote,
       question: t.question ?? null,
@@ -433,7 +452,7 @@ const RANK = { P1: 0, P2: 1, P3: 2 };
 // Extra client questions from the type checklist: open topics only, ordered by priority, capped.
 export function topicQuestions(topics) {
   return topics
-    .filter((t) => t.ask && t.status !== 'confirmed')
+    .filter((t) => t.ask && t.status !== 'confirmed' && t.status !== 'excluded')
     .map((t, order) => ({ t, order }))
     .sort((a, b) => RANK[a.t.priority] - RANK[b.t.priority] || a.order - b.order)
     .slice(0, MAX_TOPIC_QUESTIONS)

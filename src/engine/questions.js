@@ -4,7 +4,7 @@ import { DECISIONS, PRIORITY_ORDER } from './checklist.js';
 
 const TEXT = {
   deadline: 'By what date must this be live, and is that date fixed (an event, a launch) or flexible?',
-  scope: 'Which pages and features are needed at launch: for example contact form, online payments, blog, login?',
+  scope: 'Which pages, screens or features should be included in the first release?',
   budget: 'What budget range have you set for this project?',
   content: 'Do you already have the text, logo and photos, or should I create or source them?',
   audience: 'Who will use it, and what should a visitor do on it: call, book, buy?',
@@ -15,7 +15,7 @@ const WHY = {
   deadline: 'The deadline decides how much can be built and what it costs.',
   scope: 'Scope is the main driver of effort; unlisted features become unpaid extras.',
   budget: 'It tells me whether the project is viable before I quote.',
-  content: 'Unclear ownership of text and images is the most common cause of delays.',
+  content: 'Assigning ownership lets us plan when the text and images will be ready.',
   audience: 'Who uses it and what they should do shapes the whole structure.',
   type: 'Everything else depends on what is being built.',
   style: 'Words like "modern" mean different things to different people.',
@@ -23,7 +23,9 @@ const WHY = {
 
 function styleQuestion(quote) {
   const lead = quote ? `You said "${quote}": ` : '';
-  return `${lead}can you share two or three sites you like, or one you dislike?`;
+  return quote
+    ? `${lead}can you share a design you like and tell me what you like about it?`
+    : 'Can you share a design you like and tell me what you like about it?';
 }
 
 // Core questions (one per Unclear or Missing decision) plus optional type-specific `extra` questions.
@@ -31,7 +33,8 @@ function styleQuestion(quote) {
 export function buildQuestions(rows, extra = []) {
   const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
   const rank = (p) => (p ? PRIORITY_ORDER.indexOf(p) : PRIORITY_ORDER.length);
-  const core = DECISIONS.filter((d) => (byId[d.id]?.status ?? 'missing') !== 'confirmed').map((d) => ({
+  const covered = new Set(extra.map(({ decision }) => decision));
+  const core = DECISIONS.filter((d) => !covered.has(d.id) && (byId[d.id]?.status ?? 'missing') !== 'confirmed').map((d) => ({
     id: d.id,
     label: d.label,
     priority: d.priority,
