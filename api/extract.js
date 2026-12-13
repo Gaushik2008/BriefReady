@@ -36,7 +36,20 @@ async function readProvider(response) {
   return JSON.parse(Buffer.concat(chunks, bytes).toString('utf8'));
 }
 
-export function createHandler({ fetchImpl = fetch, env = process.env, now = () => Date.now() } = {}) {
+const RETRYABLE_STATUS = new Set([408, 429, 500, 502, 503, 504]);
+
+function retryDelay(response, attempt, random) {
+  const raw = response?.headers?.get?.('retry-after');
+  if (raw) {
+    const seconds = Number(raw);
+    const date = Date.parse(raw);
+    const ms = Number.isFinite(seconds) ? seconds * 1000 : Number.isFinite(date) ? Math.max(0, date - Date.now()) : NaN;
+    if (Number.isFinite(ms)) return Math.max(0, ms);
+  }
+  return 100 * (2 ** (attempt - 1)) + Math.floor(random() * 100);
+}
+
+export function createHandler({ fetchImpl = fetch, env = process.env, now = () => Date.now(), clock = () => performance.now(), sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), random = Math.random, logEvent = (event) => console.info(JSON.stringify(event)) } = {}) {
   const hits = new Map();
   let nextSweep = 0;
 
@@ -71,7 +84,11 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
 
     const apiKey = env.NVIDIA_API_KEY;
     const model = env.LLM_MODEL;
-    if (!apiKey || !model) return res.status(500).json({ error: 'Extraction is not configured.' });
+    if (!apiKey || !model) {
+      const requestId = globalThis.crypto?.randomUUID?.() ?? `req-${Math.floor(random() * 1e12).toString(36)}`;
+      try { logEvent({ event: 'nim_extraction', requestId, outcome: 'not_configured', missingKey: !apiKey, missingModel: !model }); } catch { /* diagnostics must not affect the response */ }
+      return res.status(500).json({ error: 'Extraction is not configured.', code: 'not_configured', requestId });
+    }
 
     const limit = positiveInt(env.RATE_LIMIT_PER_MIN, 10, 120);
     const forwarded = env.VERCEL === '1' ? req.headers?.['x-vercel-forwarded-for'] ?? req.headers?.['x-forwarded-for'] : null;
@@ -92,31 +109,66 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
     hits.set(ip, window);
 
     const timeout = positiveInt(env.LLM_TIMEOUT_MS, 20_000, 25_000);
+    const started = clock();
+    const requestId = globalThis.crypto?.randomUUID?.() ?? `req-${Math.floor(random() * 1e12).toString(36)}`;
+    let attempts = 0;
+    const emit = (outcome, upstreamStatus = null) => {
+      try { logEvent({ event: 'nim_extraction', requestId, outcome, attempts, upstreamStatus, elapsedMs: Math.max(0, Math.round(clock() - started)) }); } catch { /* diagnostics must not affect the response */ }
+    };
     const signal = AbortSignal.timeout(timeout);
+    let upstreamStatus = null;
     try {
-      const upstream = await fetchImpl(NIM_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model,
-          messages: buildMessages(text),
-          ...extraBody(env),
-          temperature: 0,
-          max_tokens: positiveInt(env.LLM_MAX_TOKENS, 2000, 4000),
-        }),
-        signal,
-        redirect: 'error',
-      });
-      if (!upstream.ok) return res.status(502).json({ error: 'The extraction service failed. Try again.' });
+      let upstream;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        attempts = attempt;
+        try {
+          upstream = await fetchImpl(NIM_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+            body: JSON.stringify({
+              model,
+              messages: buildMessages(text),
+              ...extraBody(env),
+              temperature: 0,
+              max_tokens: positiveInt(env.LLM_MAX_TOKENS, 2000, 4000),
+            }),
+            signal,
+            redirect: 'error',
+          });
+        } catch (error) {
+          if (signal.aborted || error?.name === 'TimeoutError' || !(error instanceof TypeError) || attempt === 2) throw error;
+          const wait = retryDelay(null, attempt, random);
+          if (timeout - (clock() - started) <= wait + 500) throw error;
+          await sleepImpl(wait);
+          continue;
+        }
+        upstreamStatus = upstream.status;
+        if (upstream.ok || !RETRYABLE_STATUS.has(upstream.status) || attempt === 2) break;
+        const wait = retryDelay(upstream, attempt, random);
+        if (timeout - (clock() - started) <= wait + 500) break;
+        await sleepImpl(wait);
+      }
+      if (!upstream?.ok) {
+        const retryable = RETRYABLE_STATUS.has(upstream?.status);
+        emit(retryable ? 'provider_unavailable' : 'provider_rejected', upstreamStatus);
+        return res.status(retryable ? 503 : 502).json({ error: 'The extraction service is unavailable. Your local analysis is still available.', code: retryable ? 'provider_unavailable' : 'provider_rejected', requestId });
+      }
       const data = await readProvider(upstream);
       const { kept, droppedCount } = validateItems(parseModelJson(data?.choices?.[0]?.message?.content), text);
       const items = kept.map(({ decision, status, quote, source }) => ({ decision, status, quote, source }));
-      return res.status(200).json({ items, droppedCount, promptVersion: PROMPT_VERSION });
+      if (droppedCount > 0 && items.length === 0) {
+        emit('invalid_extraction', upstreamStatus);
+        return res.status(502).json({ error: 'The extraction could not be validated. Your local analysis is still available.', code: 'invalid_extraction', requestId });
+      }
+      emit(droppedCount ? 'success_with_rejected_items' : 'success', upstreamStatus);
+      return res.status(200).json({ items, droppedCount, promptVersion: PROMPT_VERSION, requestId });
     } catch (error) {
       if (signal.aborted || error?.name === 'TimeoutError') {
-        return res.status(504).json({ error: 'The extraction service took too long.' });
+        emit('timeout', upstreamStatus);
+        return res.status(504).json({ error: 'The extraction service took too long. Your local analysis is still available.', code: 'provider_timeout', requestId });
       }
-      return res.status(502).json({ error: 'Could not read the extraction result. Try again.' });
+      emit('invalid_response', upstreamStatus);
+      return res.status(502).json({ error: 'The extraction response could not be validated. Your local analysis is still available.', code: 'invalid_response', requestId });
     }
   };
 }

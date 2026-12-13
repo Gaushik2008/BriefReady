@@ -12,13 +12,24 @@ Use the public app at <https://brief-ready-xi-teal.vercel.app/> if it loads for 
 6. Download the brief as Markdown and plain text. `Save as PDF` opens the browser print dialog.
 7. Optionally click **Refine with AI** before adding a reply. Explain that this sends the pasted request to the configured NVIDIA NIM service. If unavailable, the instant read remains visible.
 
+## Three-reply judge scenario
+
+Start with `Build a modern website quickly.` Then enter these replies in sequence:
+
+1. `Budget ₹50,000. Launch within six weeks. I need five pages and a contact form.`
+2. `Also add payments and an admin dashboard.`
+3. `Actually, the budget is ₹40,000. Payments can wait until phase two.`
+
+Verify the seven decisions after the first request; evidence-backed deadline, scope and budget after reply 1; new scope after reply 2; and the explicitly revised budget plus payments moved to later phase after reply 3. Undo the budget change, inspect the client brief, download Markdown and text, then reset. The recorded E2E scenario covers this flow in Chromium. The live AI refinement is optional and is not required to demonstrate the deterministic reply workflow.
+
 ## Conflict demonstration
 
 Start with `Build a portfolio website. Finish within two weeks.` Submit `We can finish in six weeks. Maybe add a blog later, but add payment integration now.` The audit should show a pending deadline conflict, payment processing as new scope, and the blog as a future idea. Choose **Use the new value** or keep the original; the tool does not choose silently.
 
 ## Honest notes
 
-- Production verification used five public reference fixtures. Two matched the historical targets, one returned a different classification, and two AI calls fell back to deterministic results. Do not claim the live model matches all five.
+- The last production smoke used five public synthetic fixtures after `de9f6a2`: two received AI refinement and three used fallback. One refined result matched historical labels and one differed. The latest deployed baseline `64bf975` was not re-smoked; do not describe the older result as current-production AI accuracy.
 - The reference targets are not independently reviewed ground truth; risk weights are judgment, not calibrated probability.
+- The current 14-case evaluation is deterministic, agent-reviewed and separate from the five historical fixtures. It does not measure NVIDIA model accuracy.
 - AI refinement transmits the chosen request to NVIDIA NIM. Client replies are analyzed in-browser. No app account or persistent brief storage exists.
 - The PDF action delegates to the browser print dialog.

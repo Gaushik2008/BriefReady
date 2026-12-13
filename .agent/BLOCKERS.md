@@ -1,12 +1,11 @@
-# External blockers and limitations
+# Blockers
 
-| ID | Blocker | Impact | Workaround / next step | State |
-|---|---|---|---|---|
-| BR-X001 | Vercel preview deployment redirects to SSO | Cannot interactively review the preview URL; production deployment was verified independently | Use GitHub CI, Vercel deployment status and public production smoke as separate evidence | Open |
-| BR-X002 | No NVIDIA/Vercel dashboard access for provider diagnostics | Cannot inspect credential configuration or provider-side failure details | Preserve local fallback; review configuration and provider telemetry using authorized dashboard access without reading request bodies | Open |
-| BR-X003 | Local WebKit runtime unavailable on this host | Cannot run WebKit interactively on this workstation | GitHub CI installed WebKit and passed the full Playwright workflow; local host dependencies remain unavailable | Limited |
-| BR-X004 | No field performance or usability study | Lab metrics cannot demonstrate real-user performance or product fit | Report lab metrics only; collect real-user evidence separately | Open |
-| BR-X005 | Production AI refinement was unavailable on 3 of 5 post-deploy synthetic checks | Live AI behavior is intermittent; deterministic fallback worked, but AI refinement is not consistently production-verified | Review provider configuration through authorized dashboard without accessing client request bodies; maintain fallback | Open |
-| BR-X006 | WebKit runtime cannot launch without host system libraries | Local WebKit unavailable | Remote CI covered WebKit successfully; no additional local install required for acceptance | Limited |
+## External service access
 
-Do not store credentials, prompt secrets, or confidential client text here.
+- **Vercel/NVIDIA diagnostics:** no authorized dashboard session or sanitized function log access established. Cannot attribute the historical intermittent provider failures to key/model configuration, provider throttling, network or latency. Minimum external action: authorized operator inspects Vercel function status and NVIDIA dashboard for the exact production deployment, without reading client request bodies or printing credentials.
+- **Vercel preview:** previous preview was SSO-gated. Candidate preview status is pending PR push and Vercel checks.
+- **Production AI credentials:** not available in this workspace. No candidate live NIM call has been made.
+- **WebKit local run:** Chromium and Firefox passed 6/6 each. Playwright WebKit binary is installed, but this Zorin 17/Jammy host lacks Ubuntu 24 fallback runtime libs `libicu74`, `libevent-2.1-7t64`, `libavif16`; WebKit candidate tests are blocked before launch. GitHub CI installs dependencies and remains the supported verification route.
+- **Human review/usability:** no independent human labels or freelancer sessions available. Synthetic evaluation is explicitly agent-reviewed.
+
+No blockers permit bypassing authentication, CI protections or release policy.

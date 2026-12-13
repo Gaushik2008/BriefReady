@@ -1,12 +1,80 @@
-# Round 2 task backlog
+# Task backlog
 
-| ID | Priority | Task | Dependencies | Status | Root cause / solution | Files | Verification / result | Commit |
-|---|---|---|---|---|---|---|---|---|
-| BR2-001 | P1 | Reconcile feature branch with latest main | None | Completed | Preserve local-first analysis, reviewed safeguards, and latest reply/scope fixes | Git tree | Merged through `930a399`; full regression 243 passed | `de9f6a2` |
-| BR2-002 | P1 | Establish integrated baseline | BR2-001 | Completed | Verify checks against current target | package/config/tests | Clean install; 243 tests, lint, build, zero npm audit findings | `de9f6a2` |
-| BR2-003 | P1 | AI/evidence independent audit | BR2-001 | Completed | Category and source validation | api, prompts, engine, tests | Neutral evidence rejected; mocked API contract passes; live service intermittent with fallback | `de9f6a2` |
-| BR2-004 | P1 | Risk/readiness/reply/scope audit | BR2-001 | Completed | Verify formulas and edge cases | engine, tests, README | Shipping exclusion, adjacent uncertainty, budget range, feature/type and deferred-scope regressions fixed | `de9f6a2` |
-| BR2-005 | P1 | Frontend and judge-flow audit | BR2-001 | Completed | E2E complete flows and responsive matrix | App, components, e2e | Local Chromium/Firefox 5/5 each; remote CI Playwright passed after installing Chromium, Firefox and WebKit | `de9f6a2` |
-| BR2-006 | P2 | Persistent verification/submission artifacts | BR2-001 | Completed | Publish evidence and distinguish external blockers | `.agent`, ROUND2_*.md, screenshots | Matrix, guide, report and 4 screenshots created | `de9f6a2` |
-| BR2-007 | P1 | Integrate, test and publish to target branch | BR2-002..006 | Completed | Merge only after local suite and fresh remote release gates pass | GitHub/Vercel | PR #1 merged; GitHub checks and Vercel production deployment succeeded; HTTP 200. Live smoke 1/5 match, 1 differs, 3 AI-unavailable fallbacks. | `de9f6a2` |
-| BR2-008 | P2 | Remove deprecated GitHub Actions runtime warning | BR2-007 | Completed | Move CI actions from Node 20 releases to official Node 24 releases | `.github/workflows/checks.yml`, `AI_USE_LOG.md` | Commit `8a0f847` passed the full main workflow, including 15/15 Playwright tests; no Node 20 deprecation warning in run log | `8a0f847` |
+## BR-001 — Fix website performance wording classified as deadline
+
+- **Priority:** P1; **Dependencies:** none; **Status:** complete.
+- **Root cause:** deadline support treated any “faster” in an entire sentence as delivery timing.
+- **Solution:** reject the performance-only phrase when site/page/load/performance context exists and no delivery cue exists.
+- **Files:** `src/engine/labeller.js`, `tests/finalReliability.test.js`, `tests/labeller.test.js`.
+- **Verification:** regression rejects “site look better and faster”; accepts “finish faster”; full suite 253/253.
+- **Commit:** pending.
+- **Limitations:** heuristic context; uncommon wording still needs human review.
+
+## BR-002 — Apply explicit Confirmed-to-Unclear reply revision with undo
+
+- **Priority:** P1; **Dependencies:** reply analysis; **Status:** complete.
+- **Root cause:** lower-ranked Unclear updates were always ignored unless they were withdrawals; only Confirmed-to-Confirmed changes could use change cues.
+- **Solution:** same-clause explicit revision cues apply the Unclear state, record an audit change and preserve undo.
+- **Files:** `src/engine/replyLoop.js`, `tests/finalReliability.test.js`.
+- **Verification:** flexible budget replaces fixed amount; audit says Confirmed → Unclear; undo restores original quote; full suite 253/253.
+- **Commit:** pending.
+- **Limitations:** requires explicit recognized cue such as “Actually”.
+
+## BR-003 — Treat “not only” scope language as additive
+
+- **Priority:** P1; **Dependencies:** mention parser; **Status:** complete.
+- **Root cause:** bare `not` negator incorrectly excluded the feature before “only”.
+- **Solution:** ignore `not` when it governs “only” or “just”; preserve ordinary negation.
+- **Files:** `src/engine/facts.js`, `tests/finalReliability.test.js`.
+- **Verification:** payments/admin become new scope; “do not need payments” stays excluded; full suite 253/253.
+- **Commit:** pending.
+- **Limitations:** keyword/clause-level scope parser remains heuristic.
+
+## BR-004 — Bound NIM transient retry and safe response recovery
+
+- **Priority:** P1; **Dependencies:** Vercel/NIM API; **Status:** implemented, mocked verification complete.
+- **Root cause:** one upstream transient error ended optional refinement; all-dropped 200 responses looked like successful empty output; diagnostics were absent.
+- **Solution:** one capped retry for selected transient statuses/network `TypeError`; obey `Retry-After` within total timeout; no retry on auth, invalid payload or timeout; generic error codes; safe empty-invalid rejection; metadata-only diagnostic event; preserve local keywords and server drop count.
+- **Files:** `api/extract.js`, `src/engine/analyse.js`, `tests/extract.test.js`, `tests/analyse.test.js`.
+- **Verification:** transient network and 429 recovery, one-attempt auth/timeout failure, all-dropped rejection, no sensitive diagnostic content and fallback tests pass; full suite 253/253.
+- **Commit:** pending.
+- **Limitations:** NVIDIA/Vercel sanitized logs and credentials unavailable; production provider cause and candidate runtime remain unverified.
+
+## BR-005 — Reproducible separate Round 2 evaluation
+
+- **Priority:** P2; **Dependencies:** engine contracts; **Status:** complete.
+- **Root cause:** five historical expected labels were being treated too much like accuracy truth.
+- **Solution:** preserve historical fixtures; add 14 agent-reviewed cases and a deterministic evaluation script/report.
+- **Files:** `evaluation/round2-reviewed-cases.json`, `evaluation/round2-results.json`, `scripts/evaluate-round2.mjs`, `package.json`.
+- **Verification:** 56/56 category agreements, 23/23 evidence quote checks, 8/8 risk bands, scope 3/3, reply/undo 1/1, unsupported proposals 2/2.
+- **Commit:** pending.
+- **Limitations:** small agent-reviewed synthetic set; not human ground truth and not live model accuracy.
+
+## BR-006 — Full product journey, docs and submission artifacts
+
+- **Priority:** P2; **Dependencies:** BR-001–005; **Status:** locally complete; PR/release checks pending.
+- **Solution:** add a 3-reply Chromium/Firefox journey; capture current app screenshots; update feature matrix/reports/demo/AI log; revise exactly 15 slides and export PDF.
+- **Files:** `e2e/workspace.pw.js`, `screenshots/round2/*`, docs and final presentation artifacts.
+- **Verification:** Chromium 6/6 and Firefox 6/6; WebKit blocked by host libs; 15-slide PDF and editable deck rendered and inspected.
+- **Commit:** pending.
+- **Limitations:** current deck uses authentic local build screenshot; deployment not current candidate.
+
+## BR-007 — Release, deployment and production smoke
+
+- **Priority:** P0/P1 release gate; **Dependencies:** BR-001–006; **Status:** pending.
+- **Root cause:** none; external GitHub/Vercel access must be checked.
+- **Solution:** push branch, PR checks, merge under authorized workflow, verify deployment commit and run one bounded production smoke.
+- **Files:** release status and verification report.
+- **Verification:** pending.
+- **Commit:** pending.
+- **Limitations:** SSO/credentials or required review may block deployment; do not bypass.
+
+## BR-008 — Remove unsupported lint dependency pairing
+
+- **Priority:** P2; **Dependencies:** none; **Status:** complete.
+- **Root cause:** clean install warned that ESLint 9.39.5 was unsupported; `eslint-plugin-react@7.37.5` capped its ESLint peer at v9 although the only configured React rule was JSX-variable usage.
+- **Solution:** move to ESLint 10.17, remove the plugin and rely on core JSX reference handling.
+- **Files:** `eslint.config.js`, `package.json`, `package-lock.json`, `README.md`, `AI_USE_LOG.md`.
+- **Verification:** fresh `npm ci` no warning, `npm run lint` passed, 253 tests passed, audit zero.
+- **Commit:** pending.
+- **Limitations:** no additional React-specific lint rules were active before or after.

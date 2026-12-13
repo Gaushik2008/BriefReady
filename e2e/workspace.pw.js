@@ -99,6 +99,38 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
   expect(errors).toEqual([]);
 });
 
+test('judge journey: vague request, three replies, undo, exports and reset', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await start(page, 'Build a modern website quickly.');
+  await expect(page.getByRole('rowheader')).toHaveCount(7);
+  await page.getByRole('tab', { name: /^Questions/ }).click();
+  await page.getByLabel('Client reply', { exact: true }).fill('Budget ₹50,000. Launch within six weeks. I need five pages and a contact form.');
+  await page.getByRole('button', { name: 'Update from reply' }).click();
+  await expect(page.getByText(/Budget: Missing → Confirmed/)).toBeVisible();
+  await page.getByLabel('Client reply', { exact: true }).fill('Also add payments and an admin dashboard.');
+  await page.getByRole('button', { name: 'Update from reply' }).click();
+  await expect(page.getByText(/New scope: Online payments/)).toBeVisible();
+  await expect(page.getByRole('tab', { name: /^Overview/ })).toBeVisible();
+  await page.getByLabel('Client reply', { exact: true }).fill('Actually, the budget is ₹40,000. Payments can wait until phase two.');
+  await page.getByRole('button', { name: 'Update from reply' }).click();
+  await expect(page.getByText(/Budget changed from "Budget ₹50,000" to "budget is ₹40,000"/)).toBeVisible();
+  await expect(page.getByText(/Possible future scope, not counted: Online payments/)).toBeVisible();
+  const undoBudget = page.getByRole('button', { name: /Undo:.*Budget/ }).last();
+  await undoBudget.click();
+  await expect(page.getByRole('button', { name: /Redo:.*Budget/ })).toBeVisible();
+  await page.getByRole('tab', { name: /^Brief/ }).click();
+  await expect(page.getByText(/Online payments: "Payments"/)).toBeVisible();
+  await page.screenshot({ path: 'screenshots/round2/client-brief-1280.png' });
+  for (const [label, filename] of [['Download Markdown', 'briefready-brief.md'], ['Download text', 'briefready-brief.txt']]) {
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: label, exact: true }).click()]);
+    expect(file.suggestedFilename()).toBe(filename);
+  }
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.getByRole('button', { name: 'Start new' }).click();
+  await expect(page.getByLabel('Client request', { exact: true })).toHaveValue('');
+});
+
 test('invalid input, single submission, replacement failure and clipboard failure', async ({ page }) => {
   let calls = 0;
   await page.addInitScript(() => {

@@ -52,6 +52,11 @@ function review(item, text, rules) {
   }
   const context = text.slice(start, end).trim();
   if (INSTRUCTION.test(context)) return null;
+  // "Faster" often describes website performance, not a delivery date. Require a
+  // delivery cue before treating performance language as deadline evidence.
+  if (item.decision === 'deadline' && /\bfast(?:er)?\b/i.test(context)
+      && /\b(?:site|website|page|load(?:ing)?|performance|response time|speed)\b/i.test(context)
+      && !/\b(?:finish|complete|deliver|launch|deadline|by\s|within\s|turnaround|timeline)\b/i.test(context)) return null;
   const approximateBudget = item.decision === 'budget' && /\b(?:budget|range)\b/i.test(context);
   const withdrawn = NEGATION.test(context);
   if (withdrawn || UNCERTAINTY.test(context) || (!approximateBudget && APPROXIMATION.test(context))) {

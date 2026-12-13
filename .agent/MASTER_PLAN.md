@@ -1,24 +1,15 @@
-# BriefReady Round 2 stabilization plan
+# Final release stabilization plan
 
-## Mission
+**Project:** BriefReady / SoloLeveling
+**Scope:** Round 2 final stabilization. The three named Round 3 systems remain future commitments.
+**Base:** `main` at `64bf975`; current branch `feature/final-release-hardening`.
 
-Verify and stabilize all existing Round 2 functionality while keeping the three Round 3 commitments in the roadmap. Treat source quotes and uncertainty as product invariants: no quote, no guess. Do not persist client briefs or add accounts or unrelated services.
+1. Verify baseline and inspect AI, engine, UI, QA, deployment and submission claims. **Done.**
+2. Fix reproducible deadline wording, reply revision, scope negation and AI response reliability defects. **Implemented and locally verified.**
+3. Add separate agent-reviewed evaluation fixtures without altering the historical five. **Done; not human ground truth.**
+4. Execute product journey and supported browser/responsive checks. **Chromium and Firefox pass; local WebKit blocked by host libraries.**
+5. Run quality gates, synchronize documentation, capture authentic screenshots, create the 15-slide editable/PDF deliverables. **Local gates pass; rendered 15-slide deck and PDF inspected.**
+6. Push branch, use authorized PR/check workflow, merge/deploy only after checks, and perform bounded production smoke. **Pending remote access/checks.**
+7. Final independent review and evidence-based handoff. **Pending release result.**
 
-## Work order
-
-1. Reconcile the release branch with current `origin/main`; preserve both the newer instant/local-first workflow and reviewed evidence/security fixes.
-2. Establish a reproducible install, test, lint and build baseline on the integrated tree.
-3. Independently audit extraction/AI, classification/risk/readiness/reply logic, and UI/workflows.
-4. Fix only reproducible in-scope defects and add regression tests.
-5. Run full unit/integration, browser, build, lint, dependency and privacy checks.
-6. Verify a fresh Vercel preview and public production demo where access allows.
-7. Produce feature matrix, demo guide, verification report, screenshots and final blocker list.
-8. Merge/push to `main` and release only after review and required checks pass; run production smoke checks after deployment.
-
-## Acceptance
-
-All seven decisions are classified with quote-backed evidence; risk/readiness are deterministic and bounded; questions, contradictions, scope changes, reply analysis, conflict resolution, undo, editable brief/checklist and exports work; AI failure retains usable local results; no secrets or client requests are persisted; mobile and keyboard workflows remain usable. Every claim in final artifacts must cite actual test/deployment evidence.
-
-## Out of scope
-
-Round 3 commitments, accounts, subscriptions, billing, databases, persistent client-brief storage, broad AI-chat features and unrelated redesigns.
+No production deployment is claimed for the current candidate until verified by deployed commit and public smoke.

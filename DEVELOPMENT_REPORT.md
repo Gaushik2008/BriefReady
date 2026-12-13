@@ -1,5 +1,7 @@
 # BriefReady development report
 
+> **Latest release-hardening checkpoint (2026-12-13):** The sections below are chronological history and some counts describe older checkpoints. The current candidate is `feature/final-release-hardening`, branched from main `64bf975`; it is not yet deployed. Current verification is recorded at the end of this file and in `ROUND2_VERIFICATION_REPORT.md`.
+
 ## Phase 1 — Comprehensive audit and baseline
 
 **Status:** Completed. The release branch includes the current upstream baseline, `65c2693`.
@@ -292,3 +294,19 @@ The current judge evidence is in [ROUND2_VERIFICATION_REPORT.md](ROUND2_VERIFICA
 **Commit:** PR merge `de9f6a21593083ec3fe38acad359819c0ff07bf9` (source head `73478d0`).
 
 **Evidence-based quality assessment:** 8/10. Core workflows, regression coverage, privacy fallback and production deployment have strong automated and release evidence. The score is held below 9 by intermittent production AI unavailability, an SSO-gated preview, and lack of human-reviewed extraction labels or real-user studies.
+
+## Final release-hardening candidate — 2026-12-13
+
+**Status:** Local implementation and release artifacts complete; remote PR, deployment and production smoke pending.
+
+**Findings and fixes:** Reproduced and fixed three P1 engine defects: website-performance “faster” misclassified as delivery timing; explicit fixed-budget-to-flexible revision ignored; “not only” treated as scope exclusion. Hardened the NIM path with a single bounded retry for selected transient failures, `Retry-After` support within the route budget, permanent-error non-retry, safe all-rejected fallback, partial-drop propagation, local-keyword preservation and request-content-free diagnostic events.
+
+**Files changed:** `api/extract.js`; `src/engine/{analyse,facts,labeller,replyLoop}.js`; API/engine tests and a new Playwright judge journey; separate evaluation fixtures/runner/results; `README.md`, `DEVELOPMENT_REPORT.md`, Round 2 reports and AI log; screenshots; final editable PPTX/PDF; persistent `.agent/` records.
+
+**Tests executed and results:** `npm test` — 253 passed across 29 files; ESLint 10.17 `npm run lint` passed; `npm run build` passed (250.82 kB JS, 79.82 kB gzip; 20.64 kB CSS, 4.80 kB gzip); `npm audit --audit-level=high` — 0 vulnerabilities; `npm run evaluate:round2` — 14 agent-reviewed synthetic cases, 56/56 category agreement, 23/23 evidence checks, 8/8 risk bands, 3/3 scope cases, 1/1 reply/undo, 2/2 unsupported proposal cases; Chromium 6/6 and Firefox 6/6 E2E passed. WebKit could not launch because the host lacks `libicu74`, `libevent-2.1-7t64`, and `libavif16`. `git diff --check` passed.
+
+**Presentation:** `BriefReady_International_Final_Editable.pptx` and `BriefReady_International_Final_Editable.pdf` render to exactly 15 slides/pages. The client-brief slide contains a current authentic browser screenshot. Stale fuzzy-match, dependency and test-count claims were corrected. All three complete Round 3 systems remain future commitments.
+
+**Production and blockers:** Production baseline `64bf975` returned HTTP 200. The last five-request AI smoke was after `de9f6a2`: two refinements, three fallbacks; of the two refinements, one matched and one differed from historical non-human-reviewed labels. Neither `64bf975` nor this candidate was AI-smoked. Vercel CLI/dashboard access and sanitized NIM logs are unavailable; the candidate is not deployed. Human-review labels and freelancer studies remain open.
+
+**Commit and next phase:** Candidate commit/PR creation pending final diff review. After push, wait for GitHub checks; merge only after required checks pass, then verify Vercel’s exact deployed commit and perform one bounded synthetic production smoke if available. Do not describe baseline evidence as candidate verification.
