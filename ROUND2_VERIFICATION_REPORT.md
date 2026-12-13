@@ -1,6 +1,6 @@
 # BriefReady Round 2 verification report
 
-**Snapshot:** latest candidate integrates `origin/main` through `930a399` with the existing release branch. Local verification is complete; the latest merge commit and fresh remote CI/preview checks are pending.
+**Snapshot:** candidate `90bcbe1` integrates `origin/main` through `930a399` with the existing release branch. Local verification and fresh GitHub/Vercel deployment checks passed. The preview app redirects to SSO, preventing interactive inspection; production smoke after promotion remains pending.
 
 ## Findings and fixes
 
@@ -32,7 +32,7 @@ Authentic screenshots from the browser run are in [`screenshots/round2/`](screen
 
 ## Deployment and blockers
 
-No production deployment was triggered. The latest `main` through `930a399` and the reviewed fixes are integrated locally. Vercel reported successful deployment for the previous pushed candidate, but its preview redirects to SSO and could not be manually reviewed. This newer merge still needs to be pushed and checked by fresh CI/preview before merge/release. Production model availability and independent quality labels remain external limitations.
+No production deployment was triggered before this report update. The latest `main` through `930a399` and the reviewed fixes are integrated in candidate `90bcbe1`. Fresh GitHub verification and Vercel deployment statuses succeeded, and GitHub reports the PR clean/mergeable. The preview redirects to SSO and could not be manually reviewed. Production model availability and independent quality labels remain external limitations; post-promotion smoke is pending.
 
 ## Next steps
 

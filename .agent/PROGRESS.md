@@ -21,4 +21,4 @@
 
 ## Current status and next action
 
-The previous verified candidate is `ce7097b` plus verification record `6d9eb1e`; both are pushed. Latest `main` commit `930a399` is now merged locally and must be committed and pushed before refreshing PR #1. The earlier PR Vercel status succeeded but is stale for this merge. Production changes remain gated; public smoke showed intermittent AI unavailability while local fallback remains usable.
+Latest candidate commit `90bcbe1` is pushed to the feature branch and includes `origin/main` through `930a399`. Fresh GitHub `verify`, Vercel deployment and Vercel Preview Comments all succeeded; GitHub reports the PR clean and mergeable. The preview is deployed but SSO prevents interactive inspection. Next: make PR #1 ready, merge under the user's explicit authorization, and run production smoke checks. The pre-release production smoke had intermittent AI unavailability; local fallback remains usable.

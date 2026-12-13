@@ -28,6 +28,6 @@
 
 `npm ci` was run successfully before the current integrated verification. A parallel Chromium/Firefox attempt collided on the shared preview port 4173; the sequential reruns listed above both passed. No test result is inferred from the failed concurrent invocation.
 
-The former candidate at `ce7097b` was pushed; its Vercel deployment status succeeded, but interactive preview access is SSO-gated. The branch subsequently merged `origin/main` at `930a399`; that new tree passed 243 unit/integration tests, lint, build, audit, and Chromium/Firefox 5/5 each. The merge commit and its remote CI/deployment checks are pending.
+Candidate `90bcbe1` (integrating latest main through `930a399`) passed 243 unit/integration tests, lint, build, audit, Chromium/Firefox 5/5 each, fresh GitHub `verify`, Vercel deployment, and Vercel Preview Comments. GitHub reports the PR clean and mergeable. The preview deployment redirects to SSO, preventing interactive preview review. Production smoke after promotion is pending.
 
 Never upgrade a check to production-verified without testing that exact deployed application and workflow.
