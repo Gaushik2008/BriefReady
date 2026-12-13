@@ -28,7 +28,7 @@ Start with `Build a portfolio website. Finish within two weeks.` Submit `We can 
 
 ## Honest notes
 
-- The last production smoke used five public synthetic fixtures after `de9f6a2`: two received AI refinement and three used fallback. One refined result matched historical labels and one differed. The latest deployed baseline `64bf975` was not re-smoked; do not describe the older result as current-production AI accuracy.
+- The latest production smoke used five repository synthetic fixtures on merged `dabe13c`: one received AI refinement and four used rules-only fallback. Exact historical label/risk agreement was 2/5. The historical targets are not human-reviewed truth, and this result is a small availability snapshot, not a model-accuracy estimate.
 - The reference targets are not independently reviewed ground truth; risk weights are judgment, not calibrated probability.
 - The current 14-case evaluation is deterministic, agent-reviewed and separate from the five historical fixtures. It does not measure NVIDIA model accuracy.
 - AI refinement transmits the chosen request to NVIDIA NIM. Client replies are analyzed in-browser. No app account or persistent brief storage exists.

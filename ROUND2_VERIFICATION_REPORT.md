@@ -1,8 +1,8 @@
 # BriefReady Round 2 verification report
 
-**Verification snapshot:** 2026-12-13. The current deployed `main` baseline is `64bf975`; the release-hardening changes in this worktree are on `feature/final-release-hardening` and are **not yet deployed**. The older production AI smoke is from the `de9f6a2` release and is not evidence of behavior on `64bf975` or this candidate.
+**Verification snapshot:** 2026-12-13. Release PR [#2](https://github.com/Gaushik2008/BriefReady/pull/2) merged as `dabe13c399698a3b5946d6666ed6cb7288b388fb`; GitHub Actions and Vercel both reported success for the release. The production alias returned HTTP 200 and was exercised with the repository’s five synthetic requests. The earlier `de9f6a2` smoke is retained as separate historical evidence.
 
-## Findings and fixes in this candidate
+## Findings and fixes in the release
 
 Three reproducible engine defects were fixed with regression tests:
 
@@ -22,26 +22,26 @@ AI request handling now retries once, at most, for selected transient upstream s
 | `npm run lint` | Passed on final candidate with ESLint 10.17.0 |
 | `npm run build` | Passed; 250.82 kB JS (79.82 kB gzip), 20.64 kB CSS (4.80 kB gzip) |
 | `npm audit --audit-level=high` | Final candidate passed; zero vulnerabilities |
-| Chromium Playwright | **6/6 passed**, including the three-reply judge journey and responsive matrix at 9 widths; used `/usr/bin/google-chrome` |
-| Firefox Playwright | **6/6 passed**, including the three-reply judge journey and responsive matrix at 9 widths |
-| WebKit Playwright | Binary downloaded; all six cases blocked before launch because this host lacks `libicu74`, `libevent-2.1-7t64`, and `libavif16` |
-| GitHub Actions | Latest recorded main run passed before this candidate; candidate workflow pending push |
-| Production HTTP | Public production returned HTTP 200 on the deployed baseline; candidate is not deployed |
-| Production AI | Last recorded smoke after `de9f6a2`: 2/5 refined, 3/5 fell back; among refined outputs 1 matched and 1 differed from historical labels. Labels were not reviewed ground truth. `64bf975` has not been re-smoked. |
+| Chromium Playwright | **6/6 passed locally**, including the three-reply judge journey and responsive matrix at 9 widths |
+| Firefox Playwright | **6/6 passed locally**, including the three-reply judge journey and responsive matrix at 9 widths |
+| WebKit Playwright | **6/6 passed in GitHub Actions**; local launch remains blocked by missing Ubuntu runtime libraries |
+| GitHub Actions | PR #2 and merged `main` commit both passed: clean install, lint, 253 tests, build, audit and **18/18 E2E across all three browsers** |
+| Production deployment | Vercel reported success for `dabe13c`; public production alias returned HTTP 200 after merge |
+| Production AI smoke | Five synthetic requests on `dabe13c`: **1/5 AI-refined, 4/5 rules-only fallback**. Exact historical label/risk agreement was 2/5; one refined output matched, three fallbacks differed, and one fallback matched. Historical labels are not human-reviewed truth. |
 | `git diff --check` | Passed |
 
 The historical five-request fixture set and expected labels remain unchanged. The newly added evaluation set is separate and explicitly marked agent-reviewed, with human review pending. It tests deterministic merging/validation, scope classification, reply state, evidence validity and risk-band agreement; it does **not** estimate NVIDIA model accuracy or production availability.
 
 ## Screenshots and presentation
 
-Current browser captures from the candidate workflow are in [`screenshots/round2/`](screenshots/round2/), including `landing-320.png`, `results-390.png`, `results-1280.png` and `client-brief-1280.png`. The editable PowerPoint and generated PDF each contain exactly 15 slides. The client-brief slide includes an authentic local browser screenshot. Presentation metrics distinguish current local verification from the deployed baseline and preserve all three Round 3 commitments.
+Browser captures from the release workflow are in [`screenshots/round2/`](screenshots/round2/), including `landing-320.png`, `results-390.png`, `results-1280.png` and `client-brief-1280.png`. The editable PowerPoint and generated PDF each contain exactly 15 slides. The client-brief slide includes an authentic local browser screenshot from the deployed source commit. Presentation metrics reflect the merged release and preserve all three Round 3 commitments.
 
 ## Production and external blockers
 
-- Authorized Vercel/NVIDIA dashboard diagnostics were not available. The intermittent provider cause (credentials/model configuration, throttling, provider failure or latency) cannot be identified without sanitized provider/function status logs.
-- Vercel preview remains SSO-gated. No new preview or production deployment has been verified.
+- Authorized Vercel/NVIDIA dashboard diagnostics were not available. The intermittent provider cause (credentials/model configuration, throttling, provider failure or latency) cannot be identified without sanitized provider/function status logs. The latest five-case production smoke still shows significant AI unavailability; local fallback continued to work.
+- Vercel preview is Ready but redirects to SSO, so preview UI interaction could not be independently performed. Production is public, deployed and smoke-tested.
 - Human-reviewed extraction labels and freelancer usability sessions remain unavailable.
-- Candidate Chromium and Firefox each passed all six scenarios, including the complete reply/undo/export journey. Local WebKit is blocked before launch by host libraries. Candidate CI remains pending push; CI from the deployed baseline is not substituted for a candidate run.
+- The exact merged candidate passed all 18 CI browser scenarios across Chromium, Firefox and WebKit, including the complete reply/undo/export journey. Local WebKit remains blocked before launch by host libraries.
 
 ## Reproduction
 

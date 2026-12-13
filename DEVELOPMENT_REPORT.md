@@ -1,6 +1,6 @@
 # BriefReady development report
 
-> **Latest release-hardening checkpoint (2026-12-13):** The sections below are chronological history and some counts describe older checkpoints. The current candidate is `feature/final-release-hardening`, branched from main `64bf975`; it is not yet deployed. Current verification is recorded at the end of this file and in `ROUND2_VERIFICATION_REPORT.md`.
+> **Latest release-hardening checkpoint (2026-12-13):** The sections below are chronological history and some counts describe older checkpoints. PR #2 merged the Round 2 hardening to `main` as `dabe13c399698a3b5946d6666ed6cb7288b388fb`; GitHub CI and Vercel deployment reported success. Current verification and the five-case production smoke are recorded at the end of this file and in `ROUND2_VERIFICATION_REPORT.md`.
 
 ## Phase 1 — Comprehensive audit and baseline
 
@@ -295,18 +295,20 @@ The current judge evidence is in [ROUND2_VERIFICATION_REPORT.md](ROUND2_VERIFICA
 
 **Evidence-based quality assessment:** 8/10. Core workflows, regression coverage, privacy fallback and production deployment have strong automated and release evidence. The score is held below 9 by intermittent production AI unavailability, an SSO-gated preview, and lack of human-reviewed extraction labels or real-user studies.
 
-## Final release-hardening candidate — 2026-12-13
+## Final release hardening — 2026-12-13
 
-**Status:** Local implementation and release artifacts complete; remote PR, deployment and production smoke pending.
+**Status:** Merged to `main`; Vercel deployment and public production HTTP smoke verified.
 
 **Findings and fixes:** Reproduced and fixed three P1 engine defects: website-performance “faster” misclassified as delivery timing; explicit fixed-budget-to-flexible revision ignored; “not only” treated as scope exclusion. Hardened the NIM path with a single bounded retry for selected transient failures, `Retry-After` support within the route budget, permanent-error non-retry, safe all-rejected fallback, partial-drop propagation, local-keyword preservation and request-content-free diagnostic events.
 
 **Files changed:** `api/extract.js`; `src/engine/{analyse,facts,labeller,replyLoop}.js`; API/engine tests and a new Playwright judge journey; separate evaluation fixtures/runner/results; `README.md`, `DEVELOPMENT_REPORT.md`, Round 2 reports and AI log; screenshots; final editable PPTX/PDF; persistent `.agent/` records.
 
-**Tests executed and results:** `npm test` — 253 passed across 29 files; ESLint 10.17 `npm run lint` passed; `npm run build` passed (250.82 kB JS, 79.82 kB gzip; 20.64 kB CSS, 4.80 kB gzip); `npm audit --audit-level=high` — 0 vulnerabilities; `npm run evaluate:round2` — 14 agent-reviewed synthetic cases, 56/56 category agreement, 23/23 evidence checks, 8/8 risk bands, 3/3 scope cases, 1/1 reply/undo, 2/2 unsupported proposal cases; Chromium 6/6 and Firefox 6/6 E2E passed. WebKit could not launch because the host lacks `libicu74`, `libevent-2.1-7t64`, and `libavif16`. `git diff --check` passed.
+**Tests executed and results:** `npm ci` passed with 234 installed/235 audited and no peer/deprecation warning; `npm test` — 253 passed across 29 files; ESLint 10.17 `npm run lint` passed; `npm run build` passed (250.82 kB JS, 79.82 kB gzip; 20.64 kB CSS, 4.80 kB gzip); `npm audit --audit-level=high` — 0 vulnerabilities; `npm run evaluate:round2` — 14 agent-reviewed synthetic cases, 56/56 category agreement, 23/23 evidence checks, 8/8 risk bands, 3/3 scope cases, 1/1 reply/undo, 2/2 unsupported proposal cases. Local Chromium/Firefox passed 12/12; PR and main GitHub Actions passed all checks and 18/18 E2E across Chromium, Firefox and WebKit. `git diff --check` passed.
 
 **Presentation:** `BriefReady_International_Final_Editable.pptx` and `BriefReady_International_Final_Editable.pdf` render to exactly 15 slides/pages. The client-brief slide contains a current authentic browser screenshot. Stale fuzzy-match, dependency and test-count claims were corrected. All three complete Round 3 systems remain future commitments.
 
-**Production and blockers:** Production baseline `64bf975` returned HTTP 200. The last five-request AI smoke was after `de9f6a2`: two refinements, three fallbacks; of the two refinements, one matched and one differed from historical non-human-reviewed labels. Neither `64bf975` nor this candidate was AI-smoked. Vercel CLI/dashboard access and sanitized NIM logs are unavailable; the candidate is not deployed. Human-review labels and freelancer studies remain open.
+**Production and blockers:** PR #2 merged as `dabe13c399698a3b5946d6666ed6cb7288b388fb`; GitHub recorded Vercel deployment success for that commit and the production alias returned HTTP 200. One bounded five-request smoke produced 1 AI refinement and 4 rules-only fallbacks. Two of five exactly matched historical status/risk labels; one refined case matched and three fallback cases differed, while one fallback matched. Targets are not human-reviewed truth. Authorized Vercel/NVIDIA diagnostics are unavailable, so the provider-side cause remains undiagnosed. Human-reviewed labels and freelancer studies remain open.
 
-**Commit and next phase:** Candidate commit/PR creation pending final diff review. After push, wait for GitHub checks; merge only after required checks pass, then verify Vercel’s exact deployed commit and perform one bounded synthetic production smoke if available. Do not describe baseline evidence as candidate verification.
+**Commit and next phase:** Source commit `75eaedd67adae5f422e2f478a9fa763399a6e206`; PR #2 merged to `main` as `dabe13c399698a3b5946d6666ed6cb7288b388fb`. GitHub Actions passed on PR and main. Vercel reported the deployment completed; public production was smoke-tested. Remaining work is external diagnosis of intermittent NIM availability and human evaluation; the preview URL remains SSO-gated.
+
+**Independent quality assessment:** 7.5/10. The verified code has focused regression coverage, strong local/CI gates, a functional privacy-preserving fallback and a successful production deployment. The score is limited by the production sample’s 1/5 optional AI refinement rate, unavailable provider diagnostics, the SSO-gated preview and the lack of independent human labels/usability sessions. The five historical fixture outcomes are not treated as accuracy ground truth.
