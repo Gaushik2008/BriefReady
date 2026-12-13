@@ -12,7 +12,17 @@ export function internalConflicts(text) {
   for (const it of extractRules(text)) (by[it.decision] ??= []).push(it);
   for (const decision of Object.keys(LABEL)) {
     const seen = new Map();
-    for (const it of by[decision] ?? []) {
+    const items = by[decision] ?? [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const next = items[i + 1];
+      if (decision === 'budget' && next && /\b(?:between|from)\s*$/i.test(text.slice(Math.max(0, it.index - 24), it.index)) &&
+          /\b(?:and|to)\b/i.test(text.slice(it.index + it.quote.length, next.index))) {
+        const key = `range:${factKey(it.quote)}:${factKey(next.quote)}`;
+        seen.set(key, text.slice(it.index, next.index + next.quote.length));
+        i++;
+        continue;
+      }
       const key = factKey(it.quote);
       if (key && !seen.has(key)) seen.set(key, it.quote);
     }

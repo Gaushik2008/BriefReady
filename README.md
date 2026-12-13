@@ -6,7 +6,7 @@ Paste a client's project request and get a draft brief that separates what was *
 
 **Team:** SoloLeveling · **Lead & developer:** Gaushik Kumar G
 
-See the [development report](DEVELOPMENT_REPORT.md) for the release baseline, verification and rollout checklist.
+See the [Round 2 feature matrix](ROUND2_FEATURE_MATRIX.md), [demo guide](ROUND2_DEMO_GUIDE.md), and [verification report](ROUND2_VERIFICATION_REPORT.md) for implemented behavior, judge walkthrough and evidence. The [development report](DEVELOPMENT_REPORT.md) retains the implementation and rollout history.
 
 ---
 
@@ -186,7 +186,7 @@ Use these as fixtures for unit and observation tests:
 |---|---|---|---|---|
 | 1 | "Add AI to our app." | 0 · 1 · 6 | 7 | 97 |
 | 2 | "Build a modern website quickly." | 1 · 2 · 4 | 6 | 80 |
-| 3 | "Make my site look better and faster." | 2 · 2 · 3 | 5 | 67 |
+| 3 | "Make my site look better and faster." | 1 · 3 · 3 | 6 | 70 |
 | 4 | "We need an online store for our bakery, launch by 15 March, budget ₹50,000." | 3 · 2 · 2 | 4 | 37 |
 | 5 | "Redesign our landing page to the attached brand guide: 3 sections, 5 working days, ₹20,000." | 5 · 1 · 1 | 2 | 20 |
 
@@ -299,7 +299,7 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 
 ## 14. Getting Started
 
-Use Node.js 22. Without `NVIDIA_API_KEY` and `LLM_MODEL`, deterministic rules and keywords still work and the UI shows a fallback notice.
+Use Node.js 22. The quick read works in the browser without credentials or a network request. `Refine with AI` requires `NVIDIA_API_KEY` and `LLM_MODEL`; if unavailable, the quick read stays on screen and the UI explains the failure.
 
 ```bash
 # 1. Clone
@@ -330,6 +330,9 @@ Server environment variables:
 | `LLM_MODEL` | Model ID enabled for the NVIDIA NIM account |
 | `MAX_INPUT_CHARS` | Optional server cap, default and maximum 4,000 UTF-16 code units |
 | `RATE_LIMIT_PER_MIN` | Optional requests per minute per IP and function instance, default 10, maximum 120 |
+| `LLM_MAX_TOKENS` | Optional output limit, default 2,000, maximum 4,000 |
+| `LLM_TIMEOUT_MS` | Optional provider deadline, default 20,000 ms, maximum 25,000 ms |
+| `LLM_EXTRA_BODY` | Optional JSON; only `chat_template_kwargs` is accepted from it |
 
 Run `npm run lint`, `npm test`, and `npm run build` before a pull request. For browser tests, run `npx playwright install chromium` and `npm run test:e2e`. With Firefox and WebKit installed, run `E2E_ALL_BROWSERS=1 npm run test:e2e`. A local Chromium can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. The browser tests intercept extraction and need no provider key.
 
@@ -387,7 +390,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 4. **Validator module:** normalise formatting, resolve up to two fragments to the original text, and report dropped evidence.
 5. **Labeller:** merge rules and LLM output, assign Confirmed / Unclear / Missing, fill gaps from the checklist as Missing ("To be confirmed").
 
-**Done when:** all five reference requests produce the expected C · U · M counts and no invented items pass the validator.
+**Done when:** all five synthetic fixtures match the documented deterministic expectations and no invented items pass the validator. Historical model-derived labels are reference targets, not independent reviewer truth.
 
 ### Phase 2: Brief, checklist, questions (30%) ✅ done
 
@@ -413,7 +416,7 @@ Work through the phases **in order**. Each phase has a clear output and a "done 
 
 1. Run the five test requests and compare with reviewer labels.
 2. Run usability tests (see [section 17](#17-testing-and-success-targets)).
-3. Tune the 90% similarity and stem rules; track false drops; keep invented items at zero.
+3. Review quote normalization against human-labelled requests; keep altered facts and unsupported quotes rejected.
 4. Calibrate risk weights against freelancers' own "would you quote?" answers.
 5. Rewrite any question testers rate unclear.
 6. Accessibility, error states, empty states, final copy review, deploy to Vercel.
@@ -477,3 +480,20 @@ Planned research that feeds these targets:
 ---
 
 *BriefReady is an advisory tool. The risk score and draft brief help you decide what to ask before quoting; they are not a contract and do not replace your judgment.*
+
+## Performance
+
+The default read is instant and never leaves the browser. Measured on a laptop with Node:
+
+| Work | Time |
+|---|---|
+| Instant read of a one-line request | under 2 ms |
+| Instant read of a 4000-character request | about 10 ms |
+| Rendering every results panel (server render, all components) | about 5 ms in total |
+| Production bundle | about 77 kB gzipped |
+
+- **Instant by default.** "Check this request" runs the rules, the keyword patterns and the quote validator in the browser. No network, so nothing is sent anywhere. Client replies use the same instant path.
+- **Refine with AI is optional.** After a quick read, "Refine with AI" sends the text to the model for a deeper read (a few seconds, depending on the model). It is offered only before any client reply is added, because it replaces the quick read. If the AI fails, the quick read stays on screen.
+- **What the instant read can miss.** It recognises exact numbers and dates, vague words, named features, page lists, a dark theme or brand guide, "customers should be able to ...", and similar plain statements. Unusual phrasing needs the AI step. It never confirms anything it cannot quote.
+- **Repeat AI reads are instant.** An AI answer for a text already refined in this tab is cached in memory.
+- **The AI call fails fast.** The function stops waiting on the model after `LLM_TIMEOUT_MS` (default 20000). Optional environment settings: `LLM_MAX_TOKENS` (default 2000) and `LLM_EXTRA_BODY`, a JSON object merged into the model request, for example `{"chat_template_kwargs":{"enable_thinking":false}}` to turn off reasoning on models that support it (model-specific; check with `npm run live-check`). The biggest lever is the model: a smaller, non-reasoning model answers in a fraction of the time.

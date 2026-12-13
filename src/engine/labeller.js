@@ -18,7 +18,7 @@ const IDS = new Set(DECISIONS.map(({ id }) => id));
 // a style needs something concrete, not only taste words like "modern". Otherwise it is Unclear, with the reason.
 // Rule-built items are exempt: they only exist because the pattern found a date, amount or count.
 const SPECIFIC_TIME = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:tomorrow|today|tonight|this|next)\s+(?:week|month|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i;
-const VAGUE_STYLE = /\b(?:modern|attractive|professional|clean|sleek|stylish|beautiful|good[- ]looking|premium|eye[- ]catching|classy|trendy|nice|better)\b/i;
+const VAGUE_STYLE = /\b(?:modern|attractive|professional|clean|sleek|stylish|beautiful|good[- ]looking|premium|eye[- ]catching|classy|trendy|nice|better|look)\b/i;
 const CONCRETE_STYLE = /\b(?:dark|light)\b|colou?rs?|theme|brand|guide|fonts?|palette|minimal|reference|similar to|\.com\b|\blike\s+[A-Z]/;
 
 export function enforceSpecificity(item) {

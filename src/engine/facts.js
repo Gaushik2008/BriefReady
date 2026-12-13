@@ -102,16 +102,20 @@ export function splitSentences(text) {
 
 const CLAUSE_BREAK = /,\s*(?:and|but|also|plus)\s+|\s+(?:and also|but|also|plus)\s+|\s+and\s+(?=(?:the|our|my|we|please)\b)/i;
 
-function clauseAt(text, index) {
+function clauseBoundsAt(text, index) {
   const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
   if (!sentence) return null;
   let pos = sentence.start;
   for (const part of sentence.text.split(CLAUSE_BREAK)) {
     const at = text.indexOf(part, pos);
-    if (at >= 0 && index >= at && index < at + part.length) return part;
+    if (at >= 0 && index >= at && index < at + part.length) return { text: part, start: at };
     if (at >= 0) pos = at + part.length;
   }
-  return sentence.text;
+  return { text: sentence.text, start: sentence.start };
+}
+
+function clauseAt(text, index) {
+  return clauseBoundsAt(text, index)?.text ?? null;
 }
 
 export const CHANGE_MARKERS = /\b(actually|instead|rather|changed?|change of plan|revis(?:ed|ion)|updated?|no longer|correction|scratch that)\b/i;
@@ -132,7 +136,6 @@ const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|may be|
 const NEG_WORDS = /\b(?:don'?t|do not|doesn'?t|does not|won'?t|will not|no need|not need(?:ed)?|isn'?t needed|skip|drop|remove|exclude|excluding|cancel|scrap|instead of|rather than|no|not|without|never|nor)\b/gi;
 const NEG_BARE = /^(?:no|not|without|never|nor)$/i; // short negators only reach a few words ("no payments"), not across a list
 const POSITIVE_ACTION = /\b(?:add|include|including|build|create|plus)\b/i; // "skip the blog, ADD payments" resets the negation
-const CONTRAST = /\b(but|however|although|though|except)\b(?!.*\b(but|however|although|though|except)\b)/i;
 
 function negated(prefix) {
   let last = null;
@@ -146,11 +149,9 @@ function negated(prefix) {
 
 // kind of one feature mention at `index` in `text`: 'new' | 'excluded' | 'future'
 export function classifyMention(text, index) {
-  const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
-  if (!sentence) return 'new';
-  if (UNSURE.test(sentence.text)) return 'future';
-  let prefix = text.slice(sentence.start, index);
-  const cut = CONTRAST.exec(prefix);
-  if (cut) prefix = prefix.slice(cut.index + cut[0].length);
+  const clause = clauseBoundsAt(text, index);
+  if (!clause) return 'new';
+  if (UNSURE.test(clause.text)) return 'future';
+  const prefix = text.slice(clause.start, index);
   return negated(prefix) ? 'excluded' : 'new';
 }

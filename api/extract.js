@@ -8,6 +8,18 @@ const MAX_PROVIDER_BYTES = 128 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_CLIENTS = 2048;
 
+function extraBody(env) {
+  try {
+    const value = JSON.parse(env.LLM_EXTRA_BODY || '{}');
+    const options = value?.chat_template_kwargs;
+    return options && typeof options === 'object' && !Array.isArray(options)
+      ? { chat_template_kwargs: options }
+      : {};
+  } catch {
+    return {};
+  }
+}
+
 function positiveInt(value, fallback, ceiling) {
   const number = Number(value);
   return Number.isSafeInteger(number) && number > 0 ? Math.min(number, ceiling) : fallback;
@@ -79,12 +91,19 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
     window.count++;
     hits.set(ip, window);
 
-    const signal = AbortSignal.timeout(20_000);
+    const timeout = positiveInt(env.LLM_TIMEOUT_MS, 20_000, 25_000);
+    const signal = AbortSignal.timeout(timeout);
     try {
       const upstream = await fetchImpl(NIM_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model, messages: buildMessages(text), temperature: 0, max_tokens: 2000 }),
+        body: JSON.stringify({
+          model,
+          messages: buildMessages(text),
+          ...extraBody(env),
+          temperature: 0,
+          max_tokens: positiveInt(env.LLM_MAX_TOKENS, 2000, 4000),
+        }),
         signal,
         redirect: 'error',
       });

@@ -2,22 +2,50 @@
 // If the AI step fails, the deterministic rules still run and the user is told.
 import { labelRequest } from './labeller.js';
 import { vagueItems } from './vague.js';
+import { keywordExtract } from './keywords.js';
 import { detectProjectType } from './projectTypes.js';
-import { MAX_INPUT_CHARS, readItems } from './extraction.js';
+import { readItems } from './extraction.js';
 
-export { MAX_INPUT_CHARS };
+export const MAX_INPUT_CHARS = 4000;
 export const TIMEOUT_MS = 25000;
 const FALLBACK_NOTICE =
   'AI extraction is unavailable right now. Showing the exact numbers and dates found by rules only, plus vague words flagged by keyword checks.';
 
-export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extract', timeoutMs = TIMEOUT_MS } = {}) {
+function cleanInput(text) {
   const clean = String(text ?? '').trim();
   if (!clean) throw new Error('Paste a client request first.');
   if (clean.length > MAX_INPUT_CHARS) throw new Error(`Request is too long (max ${MAX_INPUT_CHARS} characters).`);
+  return clean;
+}
+
+// Vague words as Unclear, plus a type only when the client wrote a specific phrase such as "online store" or "portfolio".
+// Generic "website" and "AI" are left to the AI. Never confirms anything else and never infers.
+function keywordItems(clean) {
+  const items = [...vagueItems(clean), ...keywordExtract(clean)];
+  const t = detectProjectType(clean);
+  if (t && t.id !== 'ai' && t.id !== 'website') items.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
+  return items;
+}
+
+// Instant read with no network: exact numbers, dates and keywords. The app shows this at once and refines it when the AI answers.
+export function analyseFast(text) {
+  const clean = cleanInput(text);
+  return { text: clean, notice: null, ...labelRequest(clean, keywordItems(clean)) };
+}
+
+// Successful AI answers for a text already checked in this tab, so a repeat is instant. Memory only; cleared on reload.
+const CACHE_MAX = 20;
+const cache = new Map();
+export function clearAnalysisCache() {
+  cache.clear();
+}
+
+export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extract', timeoutMs = TIMEOUT_MS } = {}) {
+  const clean = cleanInput(text);
+  if (cache.has(clean)) return { text: clean, notice: null, ...labelRequest(clean, cache.get(clean)) };
 
   let llmItems = [];
   let notice = null;
-  let serverDrops = 0;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -30,12 +58,10 @@ export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extrac
     if (res.ok) {
       const payload = await res.json();
       llmItems = readItems(payload?.items);
-      if (Number.isInteger(payload.droppedCount) && payload.droppedCount >= 0 && payload.droppedCount <= 20) {
-        serverDrops = payload.droppedCount;
-      }
+      cache.set(clean, llmItems);
+      if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
     } else if (res.status === 429 || res.status === 413 || res.status === 400) {
-      const body = await res.json().catch(() => null);
-      const msg = typeof body?.error === 'string' ? body.error.slice(0, 200) : null;
+      const msg = (await res.json().catch(() => ({}))).error;
       throw Object.assign(new Error(msg || 'The request was rejected.'), { fatal: true });
     } else {
       notice = FALLBACK_NOTICE;
@@ -46,12 +72,6 @@ export async function analyse(text, { fetchImpl = fetch, endpoint = '/api/extrac
   } finally {
     clearTimeout(timer);
   }
-  if (notice) {
-    llmItems = vagueItems(clean);
-    // A specific phrase such as "online store" or "portfolio" confirms the type; generic "website" and "AI" are left to the AI.
-    const t = detectProjectType(clean);
-    if (t && t.id !== 'ai' && t.id !== 'website') llmItems.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
-  }
-  const labelled = labelRequest(clean, llmItems);
-  return { text: clean, notice, ...labelled, droppedCount: labelled.droppedCount + serverDrops };
+  if (notice) llmItems = keywordItems(clean);
+  return { text: clean, notice, ...labelRequest(clean, llmItems) };
 }

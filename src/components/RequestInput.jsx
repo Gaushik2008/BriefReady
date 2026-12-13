@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MAX_INPUT_CHARS } from '../engine/analyse.js';
 import { EXAMPLES } from '../examples.js';
 
 export default function RequestInput({ initialText = '', inputRef, onSubmit, busy }) {
   const [text, setText] = useState(initialText);
+  useEffect(() => setText(initialText), [initialText]);
   const over = text.length > MAX_INPUT_CHARS;
   const empty = text.trim().length === 0;
 
@@ -39,7 +40,7 @@ export default function RequestInput({ initialText = '', inputRef, onSubmit, bus
         ))}
       </div>
       <p id="privacy" className="mt-4 text-sm text-slate-600">
-        AI analysis sends this text to our extraction provider. BriefReady keeps your draft in this tab. Remove passwords and private details before submitting.
+        No quote, no guess. This quick read stays in your browser. If you choose Refine with AI, the request is sent to our extraction provider. BriefReady does not store your draft. Remove passwords and private details before sending.
       </p>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span id="count" className={`text-sm ${over ? 'font-semibold text-red-700' : 'text-slate-600'}`}>

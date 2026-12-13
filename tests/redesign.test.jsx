@@ -40,7 +40,7 @@ describe('App landing state', () => {
   it('renders without crashing and shows the three-step explainer and the paste box', () => {
     expect(out).toContain('BriefReady');
     expect(out).toContain('Analyze request');
-    for (const step of ['Paste', 'Read', 'Ask']) expect(out).toContain(`</span>${step}</h2>`);
+    for (const step of ['Paste', 'Read', 'Ask']) expect(out).toContain(`>${step}</h2>`);
     expect(out).toContain('No quote, no guess.');
   });
   it('shows no results chrome before an analysis', () => {

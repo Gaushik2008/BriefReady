@@ -18,7 +18,6 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
       writeText: async (text) => { window.copiedQuestions = text; },
     } });
   });
-  await page.route('**/api/extract', (route) => route.fulfill({ json: { items: [] } }));
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to client request' })).toBeFocused();
@@ -30,7 +29,9 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
   await expect(page.getByRole('row', { name: /Scope/ })).toContainText('5 pages');
   await page.getByRole('row', { name: /Scope/ }).getByRole('button', { name: 'Why?' }).click();
   await expect(page.locator('#why-scope')).toBeVisible();
-  await testInfo.attach('workspace', { body: await page.screenshot(), contentType: 'image/png' });
+  const screenshot = await page.screenshot();
+  await testInfo.attach('workspace', { body: screenshot, contentType: 'image/png' });
+  await page.screenshot({ path: `screenshots/round2/results-${width}.png` });
 
   await page.getByRole('tab', { name: 'Scope' }).click();
   await page.getByRole('textbox', { name: 'Scope', exact: true }).fill('Five approved pages');
@@ -90,10 +91,9 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
   await page.getByRole('tab', { name: 'Details' }).click();
   await expect(page.getByText('Two readings of the gaps')).toBeVisible();
   page.once('dialog', (dialog) => dialog.dismiss());
-  await page.getByRole('button', { name: 'New analysis' }).click();
-  await expect(page.getByRole('tablist')).toBeVisible();
+  await page.getByRole('button', { name: 'Start new' }).click();
   page.once('dialog', (dialog) => dialog.accept());
-  await page.getByRole('button', { name: 'New analysis' }).click();
+  await page.getByRole('button', { name: 'Start new' }).click();
   await expect(page.getByLabel('Client request', { exact: true })).toHaveValue('');
   await expect(page.getByLabel('Client request', { exact: true })).toBeFocused();
   expect(errors).toEqual([]);
@@ -125,43 +125,50 @@ test('invalid input, single submission, replacement failure and clipboard failur
   await expect(submit).toBeDisabled();
   await expect(input).toHaveAttribute('aria-invalid', 'true');
   await input.fill(REQUEST + ' <example>');
-  await submit.dblclick();
-  await expect(page.getByText(/rules only/)).toBeVisible();
-  expect(calls).toBe(1);
+  await submit.click();
+  expect(calls).toBe(0);
   await expect(page.locator('example')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Edit request' }).click();
-  await input.fill('Need a new brief');
-  page.once('dialog', (dialog) => dialog.accept());
-  await submit.click();
-  await expect(page.getByRole('alert')).toBeVisible();
+  await page.getByRole('button', { name: 'Refine with AI' }).click();
+  await expect(page.getByRole('status')).toContainText('AI refinement failed');
+  expect(calls).toBe(1);
   await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
-  await expect(input).toHaveValue('Need a new brief');
-  const decide = async (dialog) => {
-    if (dialog.message().includes('rules-only results')) await dialog.dismiss();
-    else await dialog.accept();
-  };
-  page.on('dialog', decide);
-  await submit.click();
-  await expect(page.getByRole('alert')).toContainText('Your current draft is still open');
+  await page.getByRole('button', { name: 'Refine with AI' }).click();
+  await expect(page.getByRole('alert')).toContainText('Try again shortly.');
+  expect(calls).toBe(2);
   await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
-  await expect(input).toHaveValue('Need a new brief');
-  page.off('dialog', decide);
   await page.getByRole('tab', { name: /^Questions/ }).click();
   await page.getByRole('button', { name: 'Copy all' }).click();
   await expect(page.getByText(/Copy was blocked/)).toBeVisible();
 });
 
 test('all work areas fit the responsive width matrix', async ({ page }, testInfo) => {
-  await page.route('**/api/extract', (route) => route.fulfill({ json: { items: [] } }));
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto('/');
-  await testInfo.attach('landing-320', { body: await page.screenshot(), contentType: 'image/png' });
+  const landing = await page.screenshot();
+  await testInfo.attach('landing-320', { body: landing, contentType: 'image/png' });
+  await page.screenshot({ path: 'screenshots/round2/landing-320.png' });
   await start(page, 'Need a dark theme, 5 pages. ' + '超'.repeat(600));
   for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width === 768 ? 430 : 900 });
     for (const tab of [/^Overview/, /^Questions/, /^Brief/, /^Scope/, /^Details/]) {
       await page.getByRole('tab', { name: tab }).click();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth), String(width) + String(tab)).toBeLessThanOrEqual(width);
+      const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return { tag: el.tagName, id: el.id, className: typeof el.className === 'string' ? el.className : '', right: Math.round(r.right), width: Math.round(r.width), text: el.textContent?.trim().slice(0, 50) };
+      }).filter((el) => el.right > innerWidth + 1).slice(0, 8));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), JSON.stringify(overflow)).toBeLessThanOrEqual(width);
     }
   }
+});
+
+test('conflict resolution separates certain scope additions from future ideas', async ({ page }) => {
+  await page.goto('/');
+  await start(page, 'Build a portfolio website. Finish within two weeks.');
+  await page.getByRole('tab', { name: /^Questions/ }).click();
+  await page.getByLabel('Client reply', { exact: true }).fill('We can finish in six weeks. Maybe add a blog later, but add payment integration now.');
+  await page.getByRole('button', { name: 'Update from reply' }).click();
+  await expect(page.getByText('Reply 1 · Possible future scope, not counted: Blog')).toBeVisible();
+  await expect(page.getByText('Reply 1 · New scope: Online payments')).toBeVisible();
+  await page.getByRole('button', { name: /Use the new value:.*Deadline/ }).click();
+  await expect(page.getByText(/Deadline changed from "within two weeks" to "in six weeks"/)).toBeVisible();
 });

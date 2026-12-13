@@ -19,7 +19,7 @@ import ClientBrief from './components/ClientBrief.jsx';
 import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
-import { analyse } from './engine/analyse.js';
+import { analyse, analyseFast } from './engine/analyse.js';
 import { createBrief, updateDraft } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
@@ -48,7 +48,10 @@ export default function App() {
   const [replyNotice, setReplyNotice] = useState(null);
   const resultsRef = useRef(null);
   const inputRef = useRef(null);
+  const firstResult = useRef(false);
   const inFlight = useRef(false);
+  const runToken = useRef(0);
+  const [ai, setAi] = useState('idle'); // idle | running | done | failed
   const [tab, setTab] = useState('overview');
   const [editing, setEditing] = useState(false);
 
@@ -59,11 +62,7 @@ export default function App() {
   const allText = useMemo(() => [result?.text ?? '', ...(loop?.replies ?? []).map((r) => r.text)].join('\n'), [result, loop]);
   const type = useMemo(() => (result ? detectProjectType(result.text) : null), [result]);
   const topics = useMemo(() => (type ? coverTopics(allText, type.id) : []), [type, allText]);
-  const conflicts = useMemo(
-    () => (result ? internalConflicts(result.text).filter(({ decision }) => !rows.some((row) =>
-      row.id === decision && row.status === 'confirmed' && row.source === 'reply')) : []),
-    [result, rows],
-  );
+  const conflicts = useMemo(() => (result ? internalConflicts(result.text) : []), [result]);
   const questions = useMemo(() => buildQuestions(rows, [...conflictQuestions(conflicts), ...topicQuestions(topics)]), [rows, topics, conflicts]);
   const factors = useMemo(() => riskFactors(rows), [rows]);
   const boundaries = useMemo(
@@ -83,45 +82,64 @@ export default function App() {
 
   // After the first analysis, move focus to the results so keyboard and screen-reader users land on them.
   useEffect(() => {
-    if (result) resultsRef.current?.focus();
-  }, [result]);
-
-  useEffect(() => {
-    if (!result) return;
-    function warn(event) {
-      event.preventDefault();
-      event.returnValue = '';
+    if (loop && !firstResult.current) {
+      firstResult.current = true;
+      resultsRef.current?.focus();
     }
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [result]);
+    if (!loop) firstResult.current = false;
+  }, [loop]);
 
   function changeLoop(next) {
     setLoop(next);
     setDraft((current) => updateDraft(current, currentRows(next)));
   }
 
-  async function run(text) {
+  // The default read is instant and stays in the browser: exact numbers, dates and keywords. No network.
+  function run(text) {
     if (inFlight.current) return;
-    if (result && !window.confirm('Replace this analysis and its draft, replies and audit history?')) return;
-    inFlight.current = true;
-    setBusy(true);
     setError(null);
     setReplyError(null);
+    setReplyNotice(null);
     try {
-      const r = await analyse(text);
-      if (result && r.notice && !window.confirm('AI is unavailable. Replace the current draft with rules-only results?')) {
-        setError('AI is unavailable. Your current draft is still open. You can retry this request.');
-        return;
-      }
-      setResult(r);
-      setLoop(createLoop(r.rows, r.text));
-      setDraft({ items: createBrief(r.rows), history: new Map() });
-      setReplyNotice(null);
+      const f = analyseFast(text);
+      if (result && !window.confirm('Replace this analysis and its draft, replies and audit history?')) return;
+      runToken.current += 1;
+      setResult(f);
+      setLoop(createLoop(f.rows, f.text));
+      setDraft({ items: createBrief(f.rows), history: new Map() });
       setTab('overview');
       setEditing(false);
+      setAi('idle');
     } catch (e) {
       setError(e.message || 'Something went wrong. Try again.');
+    }
+  }
+
+  // Optional: send the text to the AI for a deeper read. Only offered before any client reply is added,
+  // because it replaces the quick read.
+  async function refine() {
+    if (inFlight.current || !loop || loop.replies.length > 0 || !result) return;
+    inFlight.current = true;
+    const token = runToken.current;
+    setBusy(true);
+    setAi('running');
+    setError(null);
+    try {
+      const full = await analyse(result.text);
+      if (token === runToken.current) {
+        if (full.notice) {
+          setError(full.notice);
+          setAi('failed');
+          return;
+        }
+        setResult(full);
+        setLoop(createLoop(full.rows, full.text));
+        setDraft((current) => updateDraft(current, full.rows));
+        setAi('done');
+      }
+    } catch (e) {
+      setError(e.message || 'The AI read failed. The quick read is still shown.');
+      setAi('failed');
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -135,9 +153,9 @@ export default function App() {
     setReplyError(null);
     setReplyNotice(null);
     try {
-      const r = await analyse(text);
-      changeLoop(applyReply(loop, r.text, r.rows));
-      setReplyNotice(r.notice ?? 'Reply reviewed. See the audit trail for changes.');
+      const r = analyseFast(text); // same rules, keywords and validator, run against the reply text; instant
+      changeLoop(applyReply(loop, text.trim(), r.rows));
+      setReplyNotice('Reply reviewed. See the audit trail for changes.');
       return true;
     } catch (e) {
       setReplyError(e.message || 'Could not read the reply. Try again.');
@@ -150,6 +168,7 @@ export default function App() {
 
   function reset() {
     if (inFlight.current || !window.confirm('Start over and clear this draft, replies and audit history?')) return;
+    runToken.current += 1;
     setResult(null);
     setLoop(null);
     setDraft({ items: [], history: new Map() });
@@ -157,6 +176,7 @@ export default function App() {
     setError(null);
     setReplyError(null);
     setReplyNotice(null);
+    setAi('idle');
     requestAnimationFrame(() => inputRef.current?.focus());
   }
 
@@ -169,7 +189,7 @@ export default function App() {
   ];
   const go = (id) => {
     setTab(id);
-    document.getElementById('tab-' + id)?.focus();
+    document.getElementById('results')?.scrollIntoView({ block: 'start' });
   };
   const NextButton = ({ to, children }) => (
     <div className="no-print flex justify-end border-t border-slate-200 pt-6">
@@ -179,46 +199,47 @@ export default function App() {
 
   return (
     <>
-      <a href={loop ? '#results' : '#request'} className="skip-link">
-        {loop ? 'Skip to results' : 'Skip to client request'}
+      <a href={loop ? '#results' : '#request'} className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">
+        Skip to {loop ? 'results' : 'client request'}
       </a>
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-8">
-        <header className="masthead no-print">
-          <p className="brand"><span aria-hidden="true">B</span>BriefReady</p>
-          {loop && <button type="button" className="subtle-button" disabled={busy} onClick={reset}>New analysis</button>}
+      <main className="mx-auto max-w-5xl px-5 pb-16 pt-8 sm:px-8">
+        <header className="no-print">
+          <h1 className={`font-serif font-bold tracking-tight text-ink ${loop ? 'text-3xl' : 'text-5xl'}`}>BriefReady</h1>
+          {!loop && (
+            <>
+              <p className="mt-2 font-serif text-2xl text-accent">Most tools fill in the blanks. BriefReady refuses to.</p>
+              <p className="mt-4 max-w-2xl text-lg text-ink">
+                Paste a vague client request. See what they actually said, in their own words, what is vague, and what they never mentioned.
+              </p>
+            </>
+          )}
         </header>
 
         {loop && (
-          <div className="no-print mt-5 flex items-center gap-3 border-b border-slate-200 pb-3 text-sm">
-            <h1 className="sr-only">Project brief workspace</h1>
+          <div className="no-print mt-4 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3 text-sm">
             <span className="shrink-0 font-semibold text-ink">Request</span>
             <span className="min-w-0 flex-1 truncate font-serif text-base text-slate-600">{result?.text}</span>
-            <button type="button" disabled={busy} aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="subtle-button shrink-0">
+            <button type="button" aria-expanded={editing} aria-controls="request-box" onClick={() => setEditing((v) => !v)} className="min-h-11 shrink-0 rounded border border-slate-400 bg-white px-3 py-2 text-ink hover:border-accent">
               {editing ? 'Close' : 'Edit request'}
             </button>
+            <button type="button" onClick={reset} disabled={busy} className="min-h-11 shrink-0 rounded border border-slate-400 bg-white px-3 py-2 text-ink hover:border-accent disabled:opacity-50">Start new</button>
           </div>
         )}
 
-        <div id="request-box" hidden={Boolean(loop) && !editing} className={loop ? 'no-print mt-6' : 'no-print intake-layout'}>
-          {!loop && (
-            <div className="intake-copy">
-              <h1>Know what’s agreed before you quote.</h1>
-              <p>Turn a client request into a brief you can check against their words, with the questions you still need to ask.</p>
-              <p className="intake-principle">No quote, no guess.</p>
-            </div>
-          )}
-          <RequestInput key={result ? 'existing' : 'initial'} initialText={result?.text} inputRef={inputRef} onSubmit={run} busy={busy} />
+        <div id="request-box" hidden={Boolean(loop) && !editing} className="no-print mt-6">
+          <RequestInput key={result?.text ?? 'new'} initialText={editing ? result?.text ?? '' : ''} inputRef={inputRef} onSubmit={run} busy={busy} />
         </div>
 
         {!loop && (
-          <ol className="no-print step-list">
+          <ol className="no-print mt-10 grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-3">
             {[
               ['Paste', 'A line or two from an email, WhatsApp message or call notes.'],
               ['Read', 'What was stated, what is vague and what was never said, each tied to the client\'s own words.'],
               ['Ask', 'Send the questions, paste the reply, and watch the brief firm up. Changes and conflicts are flagged, never silent.'],
             ].map(([t, d], i) => (
               <li key={t}>
-                <h2 className="text-lg font-bold text-ink"><span aria-hidden="true">{i + 1}. </span>{t}</h2>
+                <span className="font-serif text-4xl font-bold text-accent" aria-hidden="true">{i + 1}</span>
+                <h2 className="mt-1 font-serif text-xl font-bold text-ink">{t}</h2>
                 <p className="mt-1 text-sm text-slate-600">{d}</p>
               </li>
             ))}
@@ -228,7 +249,16 @@ export default function App() {
         <div className="mt-4 space-y-3">
           {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
           {result?.notice && <p role="status" className="rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-yellow-900">{result.notice}</p>}
-          {busy && !loop && <p role="status" className="text-sm text-slate-600">Reading the request...</p>}
+          {loop && (
+            <p className="no-print flex flex-wrap items-center gap-3 text-sm text-slate-600" role="status">
+              {ai === 'running' ? 'Refining with AI…' : ai === 'done' ? 'Refined with AI.' : ai === 'failed' ? 'AI refinement failed. Your instant read is still available.' : 'Instant read in your browser: exact numbers, dates and keywords. Nothing was sent anywhere.'}
+              {ai !== 'running' && ai !== 'done' && loop.replies.length === 0 && (
+                <button type="button" onClick={refine} disabled={busy} className="rounded border border-accent px-3 py-1 font-medium text-accent disabled:opacity-50">
+                  Refine with AI
+                </button>
+              )}
+            </p>
+          )}
         </div>
 
         <div id="results" ref={resultsRef} tabIndex={-1} className="outline-none">
@@ -263,7 +293,7 @@ export default function App() {
               </div>
 
               <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden={tab !== 'brief'} className="space-y-8 pt-8">
-                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => download('briefready-client-brief.md', 'text/markdown', toClientMarkdown(clientDoc))} />}
+                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => download('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
                 <DownloadBrief
                   data={buildExport({
                     request: result?.text ?? '',

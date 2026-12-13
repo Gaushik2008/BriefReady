@@ -42,6 +42,26 @@ describe('buildMessages', () => {
 });
 
 describe('api/extract', () => {
+  it('keeps prompt fields fixed while allowing bounded provider tuning', async () => {
+    let request;
+    const provider = vi.fn(async (_url, options) => {
+      request = JSON.parse(options.body);
+      return Response.json({ choices: [{ message: { content: '{"items":[]}' } }] });
+    });
+    const configured = {
+      ...env,
+      LLM_MAX_TOKENS: '50000',
+      LLM_EXTRA_BODY: JSON.stringify({
+        model: 'override', messages: [], temperature: 1, max_tokens: 1,
+        chat_template_kwargs: { enable_thinking: false },
+      }),
+    };
+    const response = await call(createHandler({ fetchImpl: provider, env: configured }), { body: { text: 'Build a website.' } });
+    expect(response.code).toBe(200);
+    expect(request).toMatchObject({ model: 'm', temperature: 0, max_tokens: 4000, chat_template_kwargs: { enable_thinking: false } });
+    expect(request.messages).toEqual(buildMessages('Build a website.'));
+  });
+
   it('validates bytes, media type and shape before contacting the provider', async () => {
     const provider = llm('{"items":[]}');
     const handler = createHandler({ fetchImpl: provider, env });
