@@ -7,6 +7,8 @@ const PAGE = '(?:home|about(?:\\s+us)?|services?|projects?|portfolio|work|pricin
 
 const PATTERNS = [
   { decision: 'style', status: 'confirmed', re: /\b(?:dark|light)\s+(?:theme|mode)\b|\bminimal(?:ist)?\b|\b(?:brand|colou?r)\s+(?:guide|guidelines|palette|scheme)\b|\bour\s+brand\s+colou?rs\b/gi },
+  // A named theme says what it should resemble, not how it should look, so it is Unclear.
+  { decision: 'style', status: 'unclear', re: /\b(?:[a-z]+[- ])?themed?\b|\b[a-z]+[- ]style(?:d)?\b/gi },
   { decision: 'scope', status: 'confirmed', re: new RegExp(`\\b${PAGE}(?:\\s*(?:,|and|&)\\s*${PAGE}){2,}\\b`, 'gi') },
   { decision: 'scope', status: 'confirmed', re: /\b(?:contact\s+form|whats\s?app\s+(?:button|chat|link)|booking\s+(?:form|system)|log-?in|sign-?up|shopping\s+cart|search\s+bar|gallery|testimonials?|newsletter\s+(?:sign-?up|form))\b/gi },
   { decision: 'audience', status: 'confirmed', re: /\b(?:customers|visitors|users|clients|students|patients)\s+(?:should|must|can|will|need to|want to)\s+be able to\s+[^.,;!?\n]{3,60}/gi },

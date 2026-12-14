@@ -376,6 +376,45 @@ export const PROJECT_TYPES = [
       },
     ],
   },
+  {
+    id: 'app',
+    label: 'App or game',
+    detect: /\b(app|apps|application|game|software|tool|extension|plugin|bot)\b/i,
+    topics: [
+      {
+        id: 'platforms',
+        label: 'Platform',
+        priority: 'P1',
+        mention: /\b(android|ios|iphone|ipad|web|browser|desktop|windows|mac|cross[- ]platform|pc)\b/i,
+        question: 'Where must it run: web browser, Android, iOS or desktop?',
+        why: 'The platform decides the tools, the effort and how it is published.',
+      },
+      {
+        id: 'features',
+        label: 'Core features',
+        priority: 'P1',
+        mention: /\b(features?|screens?|levels?|modes?|log-?in|accounts?|multiplayer|leaderboard|crafting|inventory|chat|payments?)\b/i,
+        question: 'What are the three most important things a user must be able to do in the first version?',
+        why: 'The feature list is the main driver of effort; without it nobody can estimate.',
+      },
+      {
+        id: 'accounts',
+        label: 'Accounts and data',
+        priority: 'P2',
+        mention: /\b(accounts?|log-?in|sign-?up|database|backend|server|save(?:s|d)?|online)\b/i,
+        question: 'Does it need user accounts, saved progress or a server, or can everything stay on the device?',
+        why: 'Accounts and a server add hosting, security and ongoing cost.',
+      },
+      {
+        id: 'assets',
+        label: 'Art, brand and licensing',
+        priority: 'P2',
+        mention: /\b(art|assets?|sprites?|textures?|graphics|licen[sc]e[sd]?|permission|original)\b/i,
+        question: 'Who supplies the art, names and sounds, and do you have permission to use any existing brand or franchise?',
+        why: 'Using another company\'s brand or assets can need a licence; original assets cost design time.',
+      },
+    ],
+  },
 ];
 
 function distinctMatches(re, text, limit = 2) {

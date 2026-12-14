@@ -52,3 +52,6 @@ Entries are chronological history, not claims that every intermediate implementa
 
 ## 2026-12-14 (auto AI read)
 - AI extraction now runs automatically after the instant read; "Refine with AI" button and the red/yellow AI-failure boxes removed (a neutral status line says whether the AI read ran). Accepted "ruppees"/"rupes" spellings as currency. Updated e2e test for the new flow (the e2e runner could not be executed in this sandbox; checked with a scripted Playwright run against a mocked /api/extract instead). Claude Sonnet 5.5, reviewed by the team lead.
+
+## 2026-12-14 (app and game requests)
+- Added a generic "App or game" project type (platform, core features, accounts, art/licensing questions) and an Unclear style pattern for named themes ("minecraft themed"). Added tests/appRequests.test.js. Claude Sonnet 5.5, reviewed by the team lead.
