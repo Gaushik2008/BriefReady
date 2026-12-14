@@ -18,12 +18,12 @@ function cleanInput(text) {
   return clean;
 }
 
-// Vague words as Unclear, plus a type only when the client wrote a specific phrase such as "online store" or "portfolio".
-// Generic "website" and "AI" are left to the AI. Never confirms anything else and never infers.
+// Vague words as Unclear, plus a type whenever the client named one ("website", "online store", "portfolio").
+// Generic "AI" is left to the AI; a stated "website" confirms the type. Never confirms anything else and never infers.
 function keywordItems(clean) {
   const items = [...vagueItems(clean), ...keywordExtract(clean)];
   const t = detectProjectType(clean);
-  if (t && t.id !== 'ai' && t.id !== 'website') items.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
+  if (t && t.id !== 'ai') items.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
   return items;
 }
 

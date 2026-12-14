@@ -327,7 +327,7 @@ Server environment variables:
 | Variable | Purpose |
 |---|---|
 | `NVIDIA_API_KEY` | LLM provider key; server-side only |
-| `LLM_MODEL` | Model ID enabled for the NVIDIA NIM account |
+| `LLM_MODEL` | Model ID enabled for the NVIDIA NIM account. Intended model: `nvidia/nemotron-3.5-lightning-30b-a3b` (NVIDIA Nemotron 3.5 Lightning, from its build.nvidia.com page). Set it in Vercel; confirm with `npm run live-check` |
 | `MAX_INPUT_CHARS` | Optional server cap, default and maximum 4,000 UTF-16 code units |
 | `RATE_LIMIT_PER_MIN` | Optional requests per minute per IP and function instance, default 10, maximum 120 |
 | `LLM_MAX_TOKENS` | Optional output limit, default 2,000, maximum 4,000 |
