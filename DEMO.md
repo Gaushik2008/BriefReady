@@ -10,7 +10,7 @@ Freelancers get one-line project requests like "Build me a modern website, deliv
 
 **0:00 Problem (20 s).** Paste "Build me a modern website. Make it professional and deliver it soon." Say: nobody can safely start this. Which pages? What price? Soon is when?
 
-**0:20 Analysis (30 s).** Click *Check this request*. Point at: the sentence with "modern" and "soon" marked vague, the blanks for scope, budget, content and audience, the risk reading (High: do not quote yet). Click a row to show its evidence: the exact words, or "not stated".
+**0:20 Analysis (30 s).** Click *Analyze request*. Point at: the sentence with "modern" and "soon" marked vague, the blanks for scope, budget, content and audience, the risk reading (High: do not quote yet). Click a row to show its evidence: the exact words, or "not stated".
 
 **0:50 Questions (30 s).** Scroll to the client questions. Priority 1 first (deadline, scope, budget), each with why it matters. Use *Copy P1 only*: this is a message you could send right now.
 

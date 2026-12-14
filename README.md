@@ -493,7 +493,7 @@ The default read is instant and never leaves the browser. Measured on a laptop w
 | Rendering every results panel (server render, all components) | about 5 ms in total |
 | Production bundle | about 77 kB gzipped |
 
-- **Instant by default.** "Check this request" runs the rules, the keyword patterns and the quote validator in the browser. No network, so nothing is sent anywhere. Client replies use the same instant path.
+- **Instant by default.** "Analyze request" runs the rules, the keyword patterns and the quote validator in the browser. No network, so nothing is sent anywhere. Client replies use the same instant path.
 - **Refine with AI is optional.** After a quick read, "Refine with AI" sends the text to the model for a deeper read (a few seconds, depending on the model). It is offered only before any client reply is added, because it replaces the quick read. If the AI fails, the quick read stays on screen.
 - **What the instant read can miss.** It recognises exact numbers and dates, vague words, named features, page lists, a dark theme or brand guide, "customers should be able to ...", and similar plain statements. Unusual phrasing needs the AI step. It never confirms anything it cannot quote.
 - **Repeat AI reads are instant.** An AI answer for a text already refined in this tab is cached in memory.
