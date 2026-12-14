@@ -4,8 +4,8 @@
 // Budget and Deadline need money/time evidence; every other AI classification needs words about that category.
 const NUMW = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|a couple of|few)';
 
-const MONEY_ANY = /(?:₹|\$|€|£|\brs\.?(?=\s|\d)|\binr\b|\busd\b|\brupees?\b|\bdollars?\b|\bbudget\b|\blakhs?\b|\blacs?\b|\bcrores?\b|\b\d+\s?k\b|\baffordable\b|\bcheap\w*\b|\blow[- ]cost\b|\bprice\b|\bpricing\b|\bcost\w*\b|\bfee\b|\bflexible\b|\bpay(?:ment)?\b)/i;
-const MONEY_STRONG = /(?:(?:₹|\$|€|£|\brs\.?|\binr\b|\busd\b)\s?\d|\d[\d,]*\s?(?:rupees|dollars|lakhs?|crores?|k\b))/i;
+const MONEY_ANY = /(?:₹|\$|€|£|\brs\.?(?=\s|\d)|\binr\b|\busd\b|\bru?pp?ees?\b|\bdollars?\b|\bbudget\b|\blakhs?\b|\blacs?\b|\bcrores?\b|\b\d+\s?k\b|\baffordable\b|\bcheap\w*\b|\blow[- ]cost\b|\bprice\b|\bpricing\b|\bcost\w*\b|\bfee\b|\bflexible\b|\bpay(?:ment)?\b)/i;
+const MONEY_STRONG = /(?:(?:₹|\$|€|£|\brs\.?|\binr\b|\busd\b)\s?\d|\d[\d,]*\s?(?:ru?pp?ees|dollars|lakhs?|crores?|k\b))/i;
 const TIME_ANY = new RegExp(
   `(?:\\b(?:jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\b|\\b${NUMW}\\s+(?:working\\s+|business\\s+)?(?:days?|weeks?|months?|hours?)\\b|\\b(?:asap|soon|quick(?:ly)?|urgent(?:ly)?|fast(?:er)?|immediately|deadline|tomorrow|today|tonight|next\\s+(?:week|month)|end of|by|before|within|until|launch|go live|live|ready|deliver\\w*|due|date|timeline|turnaround)\\b|\\b\\d{1,2}[/-]\\d{1,2}\\b)`,
   'i',

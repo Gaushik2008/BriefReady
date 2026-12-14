@@ -40,7 +40,7 @@ export default function RequestInput({ initialText = '', inputRef, onSubmit, bus
         ))}
       </div>
       <p id="privacy" className="mt-4 text-sm text-slate-600">
-        No quote, no guess. This quick read stays in your browser. If you choose Refine with AI, the request is sent to our extraction provider. BriefReady does not store your draft. Remove passwords and private details before sending.
+        No quote, no guess. A quick read appears instantly in your browser. The request is then sent to our AI extraction provider for a deeper read. BriefReady does not store your draft. Remove passwords and private details before sending.
       </p>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span id="count" className={`text-sm ${over ? 'font-semibold text-red-700' : 'text-slate-600'}`}>

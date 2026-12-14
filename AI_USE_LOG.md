@@ -49,3 +49,6 @@ Entries are chronological history, not claims that every intermediate implementa
 
 ## 2026-12-14 (verification pass)
 - Re-ran 255 tests (29 files) and the build; confirmed the built bundle contains the type/audience fix and the "Analyze request" label. Corrected two stale references to the old button label ("Check this request") in README.md and DEMO.md. Claude Sonnet 5.5, reviewed by the team lead.
+
+## 2026-12-14 (auto AI read)
+- AI extraction now runs automatically after the instant read; "Refine with AI" button and the red/yellow AI-failure boxes removed (a neutral status line says whether the AI read ran). Accepted "ruppees"/"rupes" spellings as currency. Updated e2e test for the new flow (the e2e runner could not be executed in this sandbox; checked with a scripted Playwright run against a mocked /api/extract instead). Claude Sonnet 5.5, reviewed by the team lead.

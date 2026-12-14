@@ -2,7 +2,7 @@
 // Every item quotes the client's exact words, and the validator still checks each quote against the text.
 // It confirms only what is stated concretely (a named feature, a named page list, a dark theme) and marks a
 // partial statement ("logo is attached") Unclear. It never infers. It will miss unusual
-// phrasing; "Refine with AI" is for that.
+// phrasing; the AI read is for that.
 const PAGE = '(?:home|about(?:\\s+us)?|services?|projects?|portfolio|work|pricing|blog|contact(?:\\s+us)?|faq|gallery|shop|products?|team|testimonials?)';
 
 const PATTERNS = [

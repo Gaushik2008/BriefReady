@@ -11,7 +11,7 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
 const UNIT = /^(day|week|month|hour|page|section|screen)s?$/;
 const SUFFIX = /^(lakhs?|lacs?|crores?|k)$/;
 const CURRENCY = [
-  ['₹', /₹|\b(?:rs|inr|rupees?)\b/i],
+  ['₹', /₹|\b(?:rs|inr|ru?pp?ees?)\b/i],
   ['£', /£|\b(?:gbp|pounds? sterling)\b/i],
   ['€', /€|\b(?:eur|euros?)\b/i],
   ['USD ', /\busd\b/i],
