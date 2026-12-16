@@ -46,3 +46,14 @@ Entries are chronological history, not claims that every intermediate implementa
 - 2026-12-13 (Claude, with Gaushik Kumar G): Ran the continuous demo ("Build a modern website quickly." plus three replies) on a local build and fixed two defects it exposed: (1) feature words in a reply ("admin dashboard", "blog") were being confirmed as the project type; (2) a feature added in one reply and deferred in a later one ("payments can wait until phase two") stayed in scope and in the client brief. Added `scopeState`, a "Later phase" section in the scope panel and brief, and `tests/finalFixes.test.js` (fails before the fix, passes after). Not changed or measured: the live AI path and the deployed site, which could not be reached from this environment.
 
 Round 3 • Codex and delegated agents implemented verification, estimates, local history, questions and reports. Generated the synthetic evaluation labels, example project, tests and editable presentation. Automated checks and agent review only. Independent review remains open.
+
+- 2026-12-14 (Claude, with Gaushik Kumar G): A request "Build a modern website quickly for dental clinic" showed Type as Missing. Changed the instant read so a stated "website" confirms the type (generic "AI" still does not) and "for dental clinic"-style phrases show Audience as Unclear (named, not yet defined). Updated three older tests that encoded the previous behaviour on purpose, and added regression tests. Set the intended model in `.env.example` and README to `nvidia/nemotron-3.5-lightning-30b-a3b`, taken from NVIDIA's catalog page; not verified against the deployed Vercel setting or a live call.
+
+## 2026-12-14 (verification pass)
+- Re-ran 255 tests (29 files) and the build; confirmed the built bundle contains the type/audience fix and the "Analyze request" label. Corrected two stale references to the old button label ("Check this request") in README.md and DEMO.md. Claude Sonnet 5.5, reviewed by the team lead.
+
+## 2026-12-14 (auto AI read)
+- AI extraction now runs automatically after the instant read; "Refine with AI" button and the red/yellow AI-failure boxes removed (a neutral status line says whether the AI read ran). Accepted "ruppees"/"rupes" spellings as currency. Updated e2e test for the new flow (the e2e runner could not be executed in this sandbox; checked with a scripted Playwright run against a mocked /api/extract instead). Claude Sonnet 5.5, reviewed by the team lead.
+
+## 2026-12-14 (app and game requests)
+- Added a generic "App or game" project type (platform, core features, accounts, art/licensing questions) and an Unclear style pattern for named themes ("minecraft themed"). Added tests/appRequests.test.js. Claude Sonnet 5.5, reviewed by the team lead.

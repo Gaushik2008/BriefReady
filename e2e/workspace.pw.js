@@ -158,15 +158,10 @@ test('invalid input, single submission, replacement failure and clipboard failur
   await expect(input).toHaveAttribute('aria-invalid', 'true');
   await input.fill(REQUEST + ' <example>');
   await submit.click();
-  expect(calls).toBe(0);
   await expect(page.locator('example')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Refine with AI' }).click();
-  await expect(page.getByRole('status')).toContainText('AI refinement failed');
+  await expect(page.getByRole('status').filter({ hasText: 'AI read was not available' })).toBeVisible();
   expect(calls).toBe(1);
-  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
-  await page.getByRole('button', { name: 'Refine with AI' }).click();
-  await expect(page.getByRole('alert')).toContainText('Try again shortly.');
-  expect(calls).toBe(2);
+  await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
   await page.getByRole('tab', { name: /^Questions/ }).click();
   await page.getByRole('button', { name: 'Copy all' }).click();

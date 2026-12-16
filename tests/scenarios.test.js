@@ -22,9 +22,10 @@ const never = (r) => r.rows.filter((x) => x.status !== 'missing').every((x) => r
 
 describe('Scenario 1: extremely vague request', () => {
   const text = 'Build a modern website for my business. Make it attractive and finish it quickly.';
-  it('with the AI down: nothing confirmed, vague words flagged, everything else missing, High risk', async () => {
+  it('with the AI down: only the stated type confirmed, vague words flagged, everything else missing, High risk', async () => {
     const r = await run(text);
-    expect(r.counts.confirmed).toBe(0);
+    expect(r.counts.confirmed).toBe(1);
+    expect(row(r, 'type')).toMatchObject({ status: 'confirmed', quote: 'website' });
     expect(row(r, 'style')).toMatchObject({ status: 'unclear', quote: 'modern' });
     expect(row(r, 'deadline')).toMatchObject({ status: 'unclear', quote: 'quickly' });
     for (const id of ['scope', 'budget', 'content', 'audience']) expect(row(r, id).status).toBe('missing');
@@ -112,10 +113,10 @@ describe('Scenario 3: e-commerce request', () => {
 });
 
 describe('no-AI fallback keeps the type consistent with the detected project type', () => {
-  it('confirms Type from "online store" but not from a bare "website"', async () => {
+  it('confirms Type from "online store" and from a plain "website"', async () => {
     const store = await run('Build an online store for clothing. Customers should browse products, add items to a cart and pay online.');
     expect(row(store, 'type')).toMatchObject({ status: 'confirmed', quote: 'online store' });
     const site = await run('Build a modern website for my business. Make it attractive and finish it quickly.');
-    expect(row(site, 'type').status).toBe('missing');
+    expect(row(site, 'type')).toMatchObject({ status: 'confirmed', quote: 'website' });
   });
 });

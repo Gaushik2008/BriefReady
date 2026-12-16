@@ -32,3 +32,17 @@ describe('a feature pushed to a later phase leaves the current scope', () => {
     expect(b.later.map((x) => x.label)).toEqual(['Online payments']);
   });
 });
+
+import { analyseFast } from '../src/engine/analyse.js';
+describe('a stated project type and audience are not left unconfirmed', () => {
+  const r = analyseFast('Build a modern website quickly for dental clinic');
+  const row = (id) => r.rows.find((x) => x.id === id);
+  it('confirms the type from the word "website"', () => {
+    expect(row('type').status).toBe('confirmed');
+    expect(row('type').quote.toLowerCase()).toContain('website');
+  });
+  it('shows "for dental clinic" as a partly stated audience', () => {
+    expect(row('audience').status).toBe('unclear');
+    expect(row('audience').quote).toBe('for dental clinic');
+  });
+});

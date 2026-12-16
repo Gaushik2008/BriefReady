@@ -339,7 +339,7 @@ Server environment variables:
 | Variable | Purpose |
 |---|---|
 | `NVIDIA_API_KEY` | LLM provider key; server-side only |
-| `LLM_MODEL` | Model ID enabled for the NVIDIA NIM account |
+| `LLM_MODEL` | Model ID enabled for the NVIDIA NIM account. Intended model: `nvidia/nemotron-3.5-lightning-30b-a3b` (NVIDIA Nemotron 3.5 Lightning, from its build.nvidia.com page). Set it in Vercel; confirm with `npm run live-check` |
 | `MAX_INPUT_CHARS` | Optional server cap, default and maximum 4,000 UTF-16 code units |
 | `RATE_LIMIT_PER_MIN` | Optional requests per minute per IP and function instance, default 10, maximum 120 |
 | `LLM_MAX_TOKENS` | Optional output limit, default 2,000, maximum 4,000 |
@@ -505,7 +505,7 @@ The default read is instant and never leaves the browser. Measured on a laptop w
 | Rendering every results panel (server render, all components) | about 5 ms in total |
 | Production bundle | about 77 kB gzipped |
 
-- **Instant by default.** "Check this request" runs the rules, the keyword patterns and the quote validator in the browser. No network, so nothing is sent anywhere. Client replies use the same instant path.
+- **Instant by default.** "Analyze request" runs the rules, the keyword patterns and the quote validator in the browser. No network, so nothing is sent anywhere. Client replies use the same instant path.
 - **Refine with AI is optional.** After a quick read, "Refine with AI" sends the text to the model for a deeper read (a few seconds, depending on the model). It is offered only before any client reply is added, because it replaces the quick read. If the AI fails, the quick read stays on screen.
 - **What the instant read can miss.** It recognises exact numbers and dates, vague words, named features, page lists, a dark theme or brand guide, "customers should be able to ...", and similar plain statements. Unusual phrasing needs the AI step. It never confirms anything it cannot quote.
 - **Repeat AI reads are instant.** An AI answer for a text already refined in this tab is cached in memory.

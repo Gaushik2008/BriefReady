@@ -143,6 +143,7 @@ export default function App() {
       setTab('overview');
       setEditing(false);
       setAi('idle');
+      refine(f.text, runToken.current);
     } catch (e) {
       setError(e.message || 'Something went wrong. Try again.');
     }
@@ -150,26 +151,22 @@ export default function App() {
 
   // Optional: send the text to the AI for a deeper read. Only offered before any client reply is added,
   // because it replaces the quick read.
-  async function refine() {
-    if (inFlight.current || !loop || loop.replies.length > 0 || !result) return;
+  async function refine(text, token) {
+    if (inFlight.current) return;
     inFlight.current = true;
-    const token = runToken.current;
     setBusy(true);
     setAi('running');
-    setError(null);
     try {
-      const full = await analyse(result.text);
-      if (token === runToken.current) {
-        if (full.notice) {
-          setError(full.notice);
-          setAi('failed');
-          return;
-        }
-        setResult(full);
-        setLoop(createLoop(full.rows, full.text));
-        setDraft((current) => updateDraft(current, full.rows));
-        setAi('done');
+      const full = await analyse(text);
+      if (token !== runToken.current) return;
+      if (full.notice) {
+        setAi('failed'); // keep the instant read; no error box
+        return;
       }
+      setResult(full);
+      setLoop(createLoop(full.rows, full.text));
+      setDraft((current) => updateDraft(current, full.rows));
+      setAi('done');
     } catch (e) {
       if (token !== runToken.current) return;
       setError(e.message || 'The AI read failed. The quick read is still shown.');
@@ -280,15 +277,9 @@ export default function App() {
 
         <div className="mt-4 space-y-3">
           {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
-          {result?.notice && <p role="status" className="rounded border border-yellow-400 bg-yellow-50 px-3 py-2 text-yellow-900">{result.notice}</p>}
           {loop && (
-            <p className="no-print flex flex-wrap items-center gap-3 text-sm text-slate-600" role="status">
-              {ai === 'running' ? 'Refining with AI…' : ai === 'done' ? 'Refined with AI.' : ai === 'failed' ? 'AI refinement failed. Your instant read is still available.' : 'Instant read in your browser: exact numbers, dates and keywords. Nothing was sent anywhere.'}
-              {ai !== 'running' && ai !== 'done' && loop.replies.length === 0 && (
-                <button type="button" onClick={refine} disabled={busy} className="rounded border border-accent px-3 py-1 font-medium text-accent disabled:opacity-50">
-                  Refine with AI
-                </button>
-              )}
+            <p className="no-print text-sm text-slate-600" role="status">
+              {ai === 'running' ? 'Reading with AI…' : ai === 'done' ? 'Read by AI, then checked against the client\'s exact words.' : ai === 'failed' ? 'AI read was not available, so this is the rules-based read of the exact words. Nothing unquoted is shown.' : ''}
             </p>
           )}
         </div>

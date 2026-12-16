@@ -38,9 +38,10 @@ describe('instant read: detailed request (scenario 2) without the AI', () => {
 });
 
 describe('instant read: stays conservative', () => {
-  it('confirms nothing for a vague request', () => {
+  it('confirms only the stated type for a vague request', () => {
     const r = analyseFast('Build a modern website for my business. Make it attractive and finish it quickly.');
-    expect(r.counts.confirmed).toBe(0);
+    expect(r.counts.confirmed).toBe(1);
+    expect(row(r, 'type')).toMatchObject({ status: 'confirmed', quote: 'website' });
     expect(row(r, 'style').status).toBe('unclear');
     expect(row(r, 'deadline').status).toBe('unclear');
     expect(row(r, 'budget').status).toBe('missing');
