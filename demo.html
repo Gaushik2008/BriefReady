@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BriefReady — Component Stress Test (Demo)</title>
+    <meta name="description" content="Stress test BriefReady components with worst-case data.">
+    <link rel="icon" type="image/svg+xml" href="/briefready.svg">
+    <script type="module">
+      import RefreshRuntime from '/@react-refresh'
+      RefreshRuntime.injectIntoGlobalHook(window)
+      window.$RefreshReg$ = () => {}
+      window.$RefreshSig$ = () => (type) => type
+      window.__vite_plugin_react_preamble_installed__ = true
+    </script>
+  </head>
+  <body class="bg-paper">
+    <div id="root"></div>
+    <noscript>BriefReady needs JavaScript to analyze requests and keep the draft in this tab.</noscript>
+    <script type="module" src="/src/DemoApp.jsx"></script>
+  </body>
+</html>

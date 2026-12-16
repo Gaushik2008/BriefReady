@@ -1,0 +1,2026 @@
+{
+  "schema": 2,
+  "id": "judge-demo-ecommerce-2026",
+  "name": "Judge Demo: E-commerce Website with AI Recommendations",
+  "archived": false,
+  "versions": [
+    {
+      "id": 1,
+      "date": "2026-12-15T10:00:00.000Z",
+      "approved": false,
+      "approver": "",
+      "restoredFrom": null,
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "replies": [],
+          "changes": [],
+          "conflicts": []
+        },
+        "result": {
+          "text": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "notice": null,
+          "candidates": [
+            {
+              "id": "style-keywords-28",
+              "category": "style",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "deadline-keywords-28",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "budget-keywords-42",
+              "category": "budget",
+              "proposedValue": "₹50,000",
+              "proposedStatus": "confirmed",
+              "quote": "budget is ₹50,000",
+              "start": 42,
+              "end": 60,
+              "source": "keywords",
+              "numbers": [
+                50000
+              ],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 42,
+                "end": 60
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "unclear",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 1,
+            "unclear": 2,
+            "missing": 4
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 71,
+            "weighted": 29,
+            "total": 15,
+            "band": "High",
+            "advice": "Do not quote yet"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [],
+        "answers": {}
+      }
+    },
+    {
+      "id": 2,
+      "date": "2026-12-15T10:05:00.000Z",
+      "approved": false,
+      "approver": "",
+      "restoredFrom": null,
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "replies": [
+            {
+              "n": 1,
+              "text": "I need 100 products, online payments, customer accounts and an admin dashboard. Launch within three weeks.",
+              "newScope": [
+                {
+                  "id": "products",
+                  "label": "Product catalog",
+                  "quote": "100 products",
+                  "why": "A catalog of 100 products requires database design, import tooling, search and filtering.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "payments",
+                  "label": "Online payments",
+                  "quote": "online payments",
+                  "why": "Payments add a gateway integration, security checks, refunds and failure handling.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "accounts",
+                  "label": "Customer accounts",
+                  "quote": "customer accounts",
+                  "why": "Accounts need authentication, profile management, order history and password recovery.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "admin",
+                  "label": "Admin dashboard",
+                  "quote": "admin dashboard",
+                  "why": "An admin area needs login, stored data and a second interface to build and test.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                }
+              ],
+              "futureScope": [],
+              "excludedScope": []
+            }
+          ],
+          "changes": [
+            {
+              "id": "r1-deadline",
+              "reply": 1,
+              "decision": "deadline",
+              "label": "Deadline",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "unclear",
+                "quote": "quickly",
+                "match": "exact",
+                "source": "keywords",
+                "evidence": {
+                  "strength": "Weak evidence",
+                  "reason": "The source leaves this decision open.",
+                  "conflicts": [],
+                  "start": 28
+                }
+              },
+              "after": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "confirmed",
+                "quote": "within three weeks",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 89
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-scope",
+              "reply": 1,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts and an admin dashboard",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "undone": false
+            }
+          ],
+          "conflicts": []
+        },
+        "result": {
+          "text": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "notice": null,
+          "candidates": [
+            {
+              "id": "style-keywords-28",
+              "category": "style",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "deadline-keywords-28",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "budget-keywords-42",
+              "category": "budget",
+              "proposedValue": "₹50,000",
+              "proposedStatus": "confirmed",
+              "quote": "budget is ₹50,000",
+              "start": 42,
+              "end": 60,
+              "source": "keywords",
+              "numbers": [
+                50000
+              ],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 42,
+                "end": 60
+              }
+            },
+            {
+              "id": "deadline-reply-89",
+              "category": "deadline",
+              "proposedValue": "within three weeks",
+              "proposedStatus": "confirmed",
+              "quote": "within three weeks",
+              "start": 89,
+              "end": 106,
+              "source": "reply",
+              "numbers": [],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 89,
+                "end": 106
+              }
+            },
+            {
+              "id": "scope-reply-12",
+              "category": "scope",
+              "proposedValue": "100 products, online payments, customer accounts and an admin dashboard",
+              "proposedStatus": "confirmed",
+              "quote": "100 products, online payments, customer accounts and an admin dashboard",
+              "start": 12,
+              "end": 77,
+              "source": "reply",
+              "numbers": [
+                100
+              ],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 12,
+                "end": 77
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "confirmed",
+              "quote": "within three weeks",
+              "match": "exact",
+              "source": "reply",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 89
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "confirmed",
+              "quote": "100 products, online payments, customer accounts and an admin dashboard",
+              "match": "exact",
+              "source": "reply",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 12
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "confirmed",
+            "scope": "confirmed",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 3,
+            "unclear": 1,
+            "missing": 3
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 51,
+            "weighted": 49,
+            "total": 15,
+            "band": "Medium",
+            "advice": "Ask first"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [
+          {
+            "id": "deadline",
+            "label": "Deadline",
+            "text": "within three weeks",
+            "original": "within three weeks",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "scope",
+            "label": "Scope",
+            "text": "100 products, online payments, customer accounts and an admin dashboard",
+            "original": "100 products, online payments, customer accounts and an admin dashboard",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "budget",
+            "label": "Budget",
+            "text": "budget is ₹50,000",
+            "original": "budget is ₹50,000",
+            "done": false,
+            "manual": false,
+            "edited": false
+          }
+        ],
+        "answers": {}
+      }
+    },
+    {
+      "id": 3,
+      "date": "2026-12-15T10:10:00.000Z",
+      "approved": true,
+      "approver": "Demo Reviewer",
+      "restoredFrom": null,
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "replies": [
+            {
+              "n": 1,
+              "text": "I need 100 products, online payments, customer accounts and an admin dashboard. Launch within three weeks.",
+              "newScope": [
+                {
+                  "id": "products",
+                  "label": "Product catalog",
+                  "quote": "100 products",
+                  "why": "A catalog of 100 products requires database design, import tooling, search and filtering.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "payments",
+                  "label": "Online payments",
+                  "quote": "online payments",
+                  "why": "Payments add a gateway integration, security checks, refunds and failure handling.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "accounts",
+                  "label": "Customer accounts",
+                  "quote": "customer accounts",
+                  "why": "Accounts need authentication, profile management, order history and password recovery.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "admin",
+                  "label": "Admin dashboard",
+                  "quote": "admin dashboard",
+                  "why": "An admin area needs login, stored data and a second interface to build and test.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                }
+              ],
+              "futureScope": [],
+              "excludedScope": []
+            },
+            {
+              "n": 2,
+              "text": "Also add AI product recommendations, but keep the same budget.",
+              "newScope": [
+                {
+                  "id": "ai-recommendations",
+                  "label": "AI product recommendations",
+                  "quote": "AI product recommendations",
+                  "why": "AI recommendations need ML model integration, training data pipeline, real-time inference and A/B testing infrastructure.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                }
+              ],
+              "futureScope": [],
+              "excludedScope": []
+            }
+          ],
+          "changes": [
+            {
+              "id": "r1-deadline",
+              "reply": 1,
+              "decision": "deadline",
+              "label": "Deadline",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "unclear",
+                "quote": "quickly",
+                "match": "exact",
+                "source": "keywords",
+                "evidence": {
+                  "strength": "Weak evidence",
+                  "reason": "The source leaves this decision open.",
+                  "conflicts": [],
+                  "start": 28
+                }
+              },
+              "after": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "confirmed",
+                "quote": "within three weeks",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 89
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-scope",
+              "reply": 1,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts and an admin dashboard",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r2-scope-ai",
+              "reply": 2,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "expanded",
+              "cue": "Also add",
+              "delta": "+ AI product recommendations",
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts and an admin dashboard",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts, admin dashboard and AI product recommendations",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "undone": false
+            }
+          ],
+          "conflicts": [
+            {
+              "id": "c1-budget-scope",
+              "previous": "Budget confirmed at ₹50,000 with scope: 100 products, online payments, customer accounts and an admin dashboard",
+              "incoming": "Add AI product recommendations but keep the same budget",
+              "resolved": "open",
+              "reply": 2
+            }
+          ]
+        },
+        "result": {
+          "text": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "notice": "Scope expanded after approval baseline recorded. Budget constraint unchanged.",
+          "candidates": [
+            {
+              "id": "style-keywords-28",
+              "category": "style",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "deadline-keywords-28",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "budget-keywords-42",
+              "category": "budget",
+              "proposedValue": "₹50,000",
+              "proposedStatus": "confirmed",
+              "quote": "budget is ₹50,000",
+              "start": 42,
+              "end": 60,
+              "source": "keywords",
+              "numbers": [
+                50000
+              ],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 42,
+                "end": 60
+              }
+            },
+            {
+              "id": "deadline-reply-89",
+              "category": "deadline",
+              "proposedValue": "within three weeks",
+              "proposedStatus": "confirmed",
+              "quote": "within three weeks",
+              "start": 89,
+              "end": 106,
+              "source": "reply",
+              "numbers": [],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 89,
+                "end": 106
+              }
+            },
+            {
+              "id": "scope-reply-12",
+              "category": "scope",
+              "proposedValue": "100 products, online payments, customer accounts and an admin dashboard",
+              "proposedStatus": "confirmed",
+              "quote": "100 products, online payments, customer accounts and an admin dashboard",
+              "start": 12,
+              "end": 77,
+              "source": "reply",
+              "numbers": [
+                100
+              ],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 12,
+                "end": 77
+              }
+            },
+            {
+              "id": "scope-reply2-12",
+              "category": "scope",
+              "proposedValue": "AI product recommendations",
+              "proposedStatus": "confirmed",
+              "quote": "AI product recommendations",
+              "start": 12,
+              "end": 35,
+              "source": "reply",
+              "numbers": [],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 12,
+                "end": 35
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "confirmed",
+              "quote": "within three weeks",
+              "match": "exact",
+              "source": "reply",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 89
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "confirmed",
+              "quote": "100 products, online payments, customer accounts, admin dashboard and AI product recommendations",
+              "match": "exact",
+              "source": "reply",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 12
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "confirmed",
+            "scope": "confirmed",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 3,
+            "unclear": 1,
+            "missing": 3
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 58,
+            "weighted": 42,
+            "total": 15,
+            "band": "Medium",
+            "advice": "Ask first"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [
+          {
+            "id": "deadline",
+            "label": "Deadline",
+            "text": "within three weeks",
+            "original": "within three weeks",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "scope",
+            "label": "Scope",
+            "text": "100 products, online payments, customer accounts, admin dashboard and AI product recommendations",
+            "original": "100 products, online payments, customer accounts, admin dashboard and AI product recommendations",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "budget",
+            "label": "Budget",
+            "text": "budget is ₹50,000",
+            "original": "budget is ₹50,000",
+            "done": false,
+            "manual": false,
+            "edited": false
+          }
+        ],
+        "answers": {}
+      }
+    },
+    {
+      "id": 4,
+      "date": "2026-12-15T10:15:00.000Z",
+      "approved": false,
+      "approver": "",
+      "restoredFrom": 3,
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "replies": [
+            {
+              "n": 1,
+              "text": "I need 100 products, online payments, customer accounts and an admin dashboard. Launch within three weeks.",
+              "newScope": [
+                {
+                  "id": "products",
+                  "label": "Product catalog",
+                  "quote": "100 products",
+                  "why": "A catalog of 100 products requires database design, import tooling, search and filtering.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "payments",
+                  "label": "Online payments",
+                  "quote": "online payments",
+                  "why": "Payments add a gateway integration, security checks, refunds and failure handling.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "accounts",
+                  "label": "Customer accounts",
+                  "quote": "customer accounts",
+                  "why": "Accounts need authentication, profile management, order history and password recovery.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "admin",
+                  "label": "Admin dashboard",
+                  "quote": "admin dashboard",
+                  "why": "An admin area needs login, stored data and a second interface to build and test.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                }
+              ],
+              "futureScope": [],
+              "excludedScope": []
+            },
+            {
+              "n": 2,
+              "text": "Also add AI product recommendations, but keep the same budget.",
+              "newScope": [
+                {
+                  "id": "ai-recommendations",
+                  "label": "AI product recommendations",
+                  "quote": "AI product recommendations",
+                  "why": "AI recommendations need ML model integration, training data pipeline, real-time inference and A/B testing infrastructure.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                }
+              ],
+              "futureScope": [],
+              "excludedScope": []
+            },
+            {
+              "n": 3,
+              "text": "Let's defer AI recommendations to phase two. Focus on core e-commerce first.",
+              "newScope": [],
+              "futureScope": [
+                {
+                  "id": "ai-recommendations",
+                  "label": "AI product recommendations",
+                  "quote": "AI product recommendations",
+                  "why": "AI recommendations need ML model integration, training data pipeline, real-time inference and A/B testing infrastructure.",
+                  "kind": "future",
+                  "reversesExclusion": false
+                }
+              ],
+              "excludedScope": []
+            }
+          ],
+          "changes": [
+            {
+              "id": "r1-deadline",
+              "reply": 1,
+              "decision": "deadline",
+              "label": "Deadline",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "unclear",
+                "quote": "quickly",
+                "match": "exact",
+                "source": "keywords",
+                "evidence": {
+                  "strength": "Weak evidence",
+                  "reason": "The source leaves this decision open.",
+                  "conflicts": [],
+                  "start": 28
+                }
+              },
+              "after": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "confirmed",
+                "quote": "within three weeks",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 89
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-scope",
+              "reply": 1,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts and an admin dashboard",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r2-scope-ai",
+              "reply": 2,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "expanded",
+              "cue": "Also add",
+              "delta": "+ AI product recommendations",
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts and an admin dashboard",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts, admin dashboard and AI product recommendations",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r3-scope-defer",
+              "reply": 3,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "deferred",
+              "cue": "defer",
+              "delta": "- AI product recommendations (moved to phase two)",
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts, admin dashboard and AI product recommendations",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "100 products, online payments, customer accounts and an admin dashboard",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 12
+                }
+              },
+              "undone": false
+            }
+          ],
+          "conflicts": [
+            {
+              "id": "c1-budget-scope",
+              "previous": "Budget confirmed at ₹50,000 with scope: 100 products, online payments, customer accounts and an admin dashboard",
+              "incoming": "Add AI product recommendations but keep the same budget",
+              "resolved": "superseded",
+              "reply": 2
+            }
+          ]
+        },
+        "result": {
+          "text": "Build an e-commerce website quickly. My budget is ₹50,000.",
+          "notice": "Restored from approved v3. AI recommendations deferred to phase two per client direction.",
+          "candidates": [
+            {
+              "id": "style-keywords-28",
+              "category": "style",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "deadline-keywords-28",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 28,
+              "end": 35,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 28,
+                "end": 35
+              }
+            },
+            {
+              "id": "budget-keywords-42",
+              "category": "budget",
+              "proposedValue": "₹50,000",
+              "proposedStatus": "confirmed",
+              "quote": "budget is ₹50,000",
+              "start": 42,
+              "end": 60,
+              "source": "keywords",
+              "numbers": [
+                50000
+              ],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 42,
+                "end": 60
+              }
+            },
+            {
+              "id": "deadline-reply-89",
+              "category": "deadline",
+              "proposedValue": "within three weeks",
+              "proposedStatus": "confirmed",
+              "quote": "within three weeks",
+              "start": 89,
+              "end": 106,
+              "source": "reply",
+              "numbers": [],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 89,
+                "end": 106
+              }
+            },
+            {
+              "id": "scope-reply-12",
+              "category": "scope",
+              "proposedValue": "100 products, online payments, customer accounts and an admin dashboard",
+              "proposedStatus": "confirmed",
+              "quote": "100 products, online payments, customer accounts and an admin dashboard",
+              "start": 12,
+              "end": 77,
+              "source": "reply",
+              "numbers": [
+                100
+              ],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 12,
+                "end": 77
+              }
+            },
+            {
+              "id": "scope-reply2-12",
+              "category": "scope",
+              "proposedValue": "AI product recommendations",
+              "proposedStatus": "confirmed",
+              "quote": "AI product recommendations",
+              "start": 12,
+              "end": 35,
+              "source": "reply",
+              "numbers": [],
+              "uncertain": false,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "confirmed",
+              "sourceRef": {
+                "start": 12,
+                "end": 35
+              }
+            },
+            {
+              "id": "scope-reply3-defer",
+              "category": "scope",
+              "proposedValue": "AI product recommendations (deferred)",
+              "proposedStatus": "missing",
+              "quote": "AI product recommendations",
+              "start": 12,
+              "end": 35,
+              "source": "reply",
+              "numbers": [],
+              "uncertain": false,
+              "qualifier": "deferred",
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "missing",
+              "sourceRef": {
+                "start": 12,
+                "end": 35
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 28
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "confirmed",
+              "quote": "within three weeks",
+              "match": "exact",
+              "source": "reply",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 89
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "confirmed",
+              "quote": "100 products, online payments, customer accounts and an admin dashboard",
+              "match": "exact",
+              "source": "reply",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 12
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "confirmed",
+              "quote": "budget is ₹50,000",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Strong evidence",
+                "reason": "Source wording and category passed the specificity and context checks.",
+                "conflicts": [],
+                "start": 42
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "confirmed",
+            "scope": "confirmed",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 3,
+            "unclear": 1,
+            "missing": 3
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 51,
+            "weighted": 49,
+            "total": 15,
+            "band": "Medium",
+            "advice": "Ask first"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [
+          {
+            "id": "deadline",
+            "label": "Deadline",
+            "text": "within three weeks",
+            "original": "within three weeks",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "scope",
+            "label": "Scope",
+            "text": "100 products, online payments, customer accounts and an admin dashboard",
+            "original": "100 products, online payments, customer accounts and an admin dashboard",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "budget",
+            "label": "Budget",
+            "text": "budget is ₹50,000",
+            "original": "budget is ₹50,000",
+            "done": false,
+            "manual": false,
+            "edited": false
+          }
+        ],
+        "answers": {}
+      }
+    }
+  ]
+}
