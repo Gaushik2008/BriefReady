@@ -118,7 +118,7 @@ export function resolveConflict(loop, conflictId, choice) {
     kind: 'changed',
     delta: c.delta ?? null,
     before: { ...before },
-    after: { ...before, status: 'confirmed', quote: c.incoming, source: 'reply' },
+    after: { ...before, status: 'confirmed', quote: c.incoming, source: 'reply', evidence: undefined },
     undone: false,
   };
   return { ...loop, conflicts, changes: [...loop.changes, change].sort((left, right) => left.reply - right.reply) };

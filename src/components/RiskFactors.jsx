@@ -9,10 +9,13 @@ const LEVEL = {
 const SHOWN = 3;
 
 // What is pulling the score up, biggest first. The next step leads; the reason is one click away.
-export default function RiskFactors({ factors }) {
+export default function RiskFactors({ factors, topics = [] }) {
   const [all, setAll] = useState(false);
   const list = all ? factors : factors.slice(0, SHOWN);
   const hidden = factors.length - list.length;
+  const openTopics = topics
+    .filter((t) => t.priority === 'P1' && t.why && t.status !== 'confirmed' && t.status !== 'excluded')
+    .slice(0, 5);
 
   return (
     <section className="panel" aria-labelledby="factors-title">
@@ -42,7 +45,7 @@ export default function RiskFactors({ factors }) {
       )}
 
       {factors.length > SHOWN && (
-        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="mt-2 text-sm font-medium text-accent underline">
+        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="mt-2 text-sm font-medium text-accent underline tabular-nums">
           {all ? 'Show fewer' : `Show ${hidden} more`}
         </button>
       )}
@@ -51,6 +54,20 @@ export default function RiskFactors({ factors }) {
         <summary className="cursor-pointer font-medium text-ink">How the score is calculated</summary>
         <p className="mt-2 text-slate-600">{METHODOLOGY}</p>
       </details>
+
+      {openTopics.length > 0 && (
+        <div className="mt-5 border-t border-slate-100 pt-4 text-sm">
+          <h3 className="font-semibold text-ink">Project-specific gaps</h3>
+          <p className="mt-1 text-slate-600">These matter for this kind of project. They are shown for review and do not change the score.</p>
+          <ul className="mt-2 list-disc pl-5 text-ink">
+            {openTopics.map((t) => (
+              <li key={t.id} className="mt-1">
+                <strong>{t.label}</strong> · {t.status}{t.quote ? ` (“${t.quote}”)` : ''} — {t.why}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

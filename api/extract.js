@@ -121,6 +121,7 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
       let upstream;
       for (let attempt = 1; attempt <= 2; attempt++) {
         attempts = attempt;
+        upstreamStatus = null;
         try {
           upstream = await fetchImpl(NIM_URL, {
             method: 'POST',
@@ -146,6 +147,7 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
         if (upstream.ok || !RETRYABLE_STATUS.has(upstream.status) || attempt === 2) break;
         const wait = retryDelay(upstream, attempt, random);
         if (timeout - (clock() - started) <= wait + 500) break;
+        await upstream.body?.cancel().catch(() => {});
         await sleepImpl(wait);
       }
       if (!upstream?.ok) {
@@ -154,6 +156,10 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
         return res.status(retryable ? 503 : 502).json({ error: 'The extraction service is unavailable. Your local analysis is still available.', code: retryable ? 'provider_unavailable' : 'provider_rejected', requestId });
       }
       const data = await readProvider(upstream);
+      if (data?.choices?.[0]?.finish_reason === 'length') {
+        emit('truncated', upstreamStatus);
+        return res.status(502).json({ code: 'truncated', error: 'Incomplete extraction. Local analysis remains available.', requestId });
+      }
       const { kept, droppedCount } = validateItems(parseModelJson(data?.choices?.[0]?.message?.content), text);
       const items = kept.map(({ decision, status, quote, source }) => ({ decision, status, quote, source }));
       if (droppedCount > 0 && items.length === 0) {
@@ -166,6 +172,10 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
       if (signal.aborted || error?.name === 'TimeoutError') {
         emit('timeout', upstreamStatus);
         return res.status(504).json({ error: 'The extraction service took too long. Your local analysis is still available.', code: 'provider_timeout', requestId });
+      }
+      if (error instanceof TypeError && upstreamStatus === null) {
+        emit('network_failure');
+        return res.status(503).json({ code: 'network_failure', error: 'Provider unreachable. Local analysis remains available.', requestId });
       }
       emit('invalid_response', upstreamStatus);
       return res.status(502).json({ error: 'The extraction response could not be validated. Your local analysis is still available.', code: 'invalid_response', requestId });

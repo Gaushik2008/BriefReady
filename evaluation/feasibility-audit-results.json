@@ -1,0 +1,6419 @@
+{
+  "timestamp": "2026-12-15T06:49:15.050Z",
+  "summary": {
+    "totalTests": 21,
+    "fullyPassing": 4,
+    "passRate": 19.047619047619047,
+    "checkStats": {
+      "Hours positive": {
+        "total": 21,
+        "passed": 21
+      },
+      "Low <= High": {
+        "total": 21,
+        "passed": 21
+      },
+      "Complexity matches expected": {
+        "total": 18,
+        "passed": 3
+      },
+      "Hours in expected range": {
+        "total": 11,
+        "passed": 5
+      },
+      "Project type detection": {
+        "total": 21,
+        "passed": 20
+      },
+      "Pending dependencies in blockers": {
+        "total": 21,
+        "passed": 21
+      },
+      "Work item ranges valid": {
+        "total": 21,
+        "passed": 21
+      },
+      "Breakdown sums to hours (low)": {
+        "total": 21,
+        "passed": 21
+      },
+      "Breakdown sums to hours (high)": {
+        "total": 21,
+        "passed": 21
+      },
+      "Cost calculation correct": {
+        "total": 21,
+        "passed": 21
+      },
+      "Days calculation correct": {
+        "total": 21,
+        "passed": 21
+      },
+      "Scenario (mvp) hours": {
+        "total": 1,
+        "passed": 1
+      },
+      "Scenario (full) hours": {
+        "total": 1,
+        "passed": 1
+      },
+      "Scenario (phased) hours": {
+        "total": 1,
+        "passed": 1
+      },
+      "Team size reduces days": {
+        "total": 2,
+        "passed": 2
+      },
+      "Budget fit reflects constraint": {
+        "total": 1,
+        "passed": 1
+      },
+      "Timeline fit reflects constraint": {
+        "total": 1,
+        "passed": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "Simple landing page",
+      "input": "Create a landing page for my course. Budget $2000. Launch in 2 weeks. Need hero, features, pricing, FAQ.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Low, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": true,
+          "details": "Expected: 20-60, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: landing, Got: landing"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "Basic portfolio site",
+      "input": "Build a portfolio for my studio. Budget $4000. Include 5 pages. We will provide all copy and images.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Low, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": true,
+          "details": "Expected: 20-50, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: portfolio, Got: portfolio"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "Simple business website",
+      "input": "Build a website for my café. Budget $3000. Launch in 3 weeks. Need 5 pages: home, about, menu, gallery, contact.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Low, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": true,
+          "details": "Expected: 25-60, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: website, Got: website"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "E-commerce store",
+      "input": "Create an online store. Budget $8000. Need 10 pages. We will provide photos. Payments with Stripe. Shipping integration.",
+      "estimation": {
+        "hours": [
+          78,
+          168
+        ],
+        "cost": [
+          3900,
+          8400
+        ],
+        "days": [
+          13,
+          28
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Product catalogue",
+          "Confirm Inventory data",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "store": [
+            "Product catalogue",
+            "Inventory data"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "store",
+            "label": "E-commerce store",
+            "quote": "online store",
+            "why": "A store adds products, cart, orders and inventory, usually the largest single increase in effort.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "online store",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              32,
+              72
+            ],
+            "needs": [
+              "Product catalogue",
+              "Inventory data"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 48,
+            "deployment": 4,
+            "testing": 10,
+            "integration": 5,
+            "maintenance": 0,
+            "contingency": 11
+          },
+          {
+            "development": 104,
+            "deployment": 10,
+            "testing": 21,
+            "integration": 11,
+            "maintenance": 0,
+            "contingency": 22
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 11,
+          "dependencies": 5,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Moderate, Got: High"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": true,
+          "details": "Expected: 60-150, Got mid: 123"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: ecommerce, Got: ecommerce"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Product catalogue, Inventory data, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 78, Hours: 78"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 168, Hours: 168"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 3900/8400, Got: 3900/8400"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 13/28, Got: 13/28"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "SaaS dashboard",
+      "input": "Build a SaaS platform for logistics. Budget €20000. Launch in 3 months. Need user roles, dashboard, reports.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": true,
+          "details": "Expected: Moderate, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": false,
+          "details": "Expected: 80-200, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: saas, Got: saas"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "Mobile app",
+      "input": "We need a mobile app for nurses. Budget $15000. Launch in 2 months. Need iOS and Android.",
+      "estimation": {
+        "hours": [
+          103,
+          243
+        ],
+        "cost": [
+          5150,
+          12150
+        ],
+        "days": [
+          18,
+          41
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Device targets",
+          "Confirm Store access",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Device targets",
+          "Store access",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Device targets",
+          "Store access",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "mobile": [
+            "Device targets",
+            "Store access"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "mobile",
+            "label": "Mobile app",
+            "quote": "mobile app",
+            "why": "A separate app is a separate project, with store review and its own testing.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "mobile app",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              48,
+              120
+            ],
+            "needs": [
+              "Device targets",
+              "Store access"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 64,
+            "deployment": 4,
+            "testing": 13,
+            "integration": 8,
+            "maintenance": 0,
+            "contingency": 14
+          },
+          {
+            "development": 152,
+            "deployment": 10,
+            "testing": 31,
+            "integration": 18,
+            "maintenance": 0,
+            "contingency": 32
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 16,
+          "dependencies": 5,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 103, High: 243"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 103, High: 243"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": true,
+          "details": "Expected: High, Got: High"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": true,
+          "details": "Expected: 100-250, Got mid: 173"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: mobile, Got: mobile"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Device targets, Store access, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 103, Hours: 103"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 243, Hours: 243"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 5150/12150, Got: 5150/12150"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 18/41, Got: 18/41"
+        }
+      ],
+      "passed": 11,
+      "total": 11
+    },
+    {
+      "name": "AI chatbot integration",
+      "input": "Integrate AI into our existing workflow. Budget $25000. Need chatbot for customer support. Use OpenAI API.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: High, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": false,
+          "details": "Expected: 80-200, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: ai, Got: ai"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 9,
+      "total": 11
+    },
+    {
+      "name": "Marketplace",
+      "input": "Create a marketplace for vendors. Budget $50000. Multi-vendor. Payments. Shipping. Reviews.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: High, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": false,
+          "details": "Expected: 150-400, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": false,
+          "details": "Expected: ecommerce, Got: unknown"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 8,
+      "total": 11
+    },
+    {
+      "name": "CRM with integrations",
+      "input": "We need a CRM for our sales team. Budget $30000. Launch in 6 weeks. Integrate with Salesforce. Need login, dashboard, ticket system.",
+      "estimation": {
+        "hours": [
+          65,
+          157
+        ],
+        "cost": [
+          3250,
+          7850
+        ],
+        "days": [
+          11,
+          27
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Authentication",
+          "Confirm Account recovery",
+          "Confirm API access",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Authentication",
+          "Account recovery",
+          "API access",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Authentication",
+          "Account recovery",
+          "API access",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "accounts": [
+            "Authentication",
+            "Account recovery"
+          ],
+          "integrations": [
+            "API access"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "accounts",
+            "label": "User accounts and login",
+            "quote": "login",
+            "why": "Accounts bring authentication, password reset and privacy duties.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "login",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              12,
+              28
+            ],
+            "needs": [
+              "Authentication",
+              "Account recovery"
+            ],
+            "priority": "Standard",
+            "phase": 2,
+            "included": true
+          },
+          {
+            "id": "integrations",
+            "label": "Third-party integration",
+            "quote": "CRM",
+            "why": "Integrations depend on another system's documentation, limits and changes.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "CRM",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              12,
+              36
+            ],
+            "needs": [
+              "API access"
+            ],
+            "priority": "Standard",
+            "phase": 2,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 40,
+            "deployment": 4,
+            "testing": 8,
+            "integration": 4,
+            "maintenance": 0,
+            "contingency": 9
+          },
+          {
+            "development": 96,
+            "deployment": 10,
+            "testing": 20,
+            "integration": 10,
+            "maintenance": 0,
+            "contingency": 21
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 10,
+          "dependencies": 6,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 65, High: 157"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 65, High: 157"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": true,
+          "details": "Expected: High, Got: High"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": false,
+          "details": "Expected: 120-300, Got mid: 111"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: saas, Got: saas"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Authentication, Account recovery, API access, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 65, Hours: 65"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 157, Hours: 157"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 3250/7850, Got: 3250/7850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 11/27, Got: 11/27"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "Vague website request",
+      "input": "Build a modern website quickly.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Low, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": false,
+          "details": "Expected: 16-32, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: website, Got: website"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 9,
+      "total": 11
+    },
+    {
+      "name": "Vague app request",
+      "input": "Make an app for my business.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Low, Got: Moderate"
+        },
+        {
+          "name": "Hours in expected range",
+          "pass": false,
+          "details": "Expected: 16-32, Got mid: 43"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: unknown, Got: unknown"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 9,
+      "total": 11
+    },
+    {
+      "name": "E-commerce MVP scenario",
+      "input": "Create an online store. Budget $8000. Need 10 pages. Payments with Stripe. Shipping.",
+      "estimation": {
+        "hours": [
+          78,
+          168
+        ],
+        "cost": [
+          3900,
+          8400
+        ],
+        "days": [
+          13,
+          28
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Product catalogue",
+          "Confirm Inventory data",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "store": [
+            "Product catalogue",
+            "Inventory data"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "store",
+            "label": "E-commerce store",
+            "quote": "online store",
+            "why": "A store adds products, cart, orders and inventory, usually the largest single increase in effort.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "online store",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              32,
+              72
+            ],
+            "needs": [
+              "Product catalogue",
+              "Inventory data"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 48,
+            "deployment": 4,
+            "testing": 10,
+            "integration": 5,
+            "maintenance": 0,
+            "contingency": 11
+          },
+          {
+            "development": 104,
+            "deployment": 10,
+            "testing": 21,
+            "integration": 11,
+            "maintenance": 0,
+            "contingency": 22
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 11,
+          "dependencies": 5,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Moderate, Got: High"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: ecommerce, Got: ecommerce"
+        },
+        {
+          "name": "Scenario (mvp) hours",
+          "pass": true,
+          "details": "Scenario mid: 123, Base mid: 123"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Product catalogue, Inventory data, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 78, Hours: 78"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 168, Hours: 168"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 3900/8400, Got: 3900/8400"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 13/28, Got: 13/28"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "E-commerce Full scenario",
+      "input": "Create an online store. Budget $8000. Need 10 pages. Payments with Stripe. Shipping.",
+      "estimation": {
+        "hours": [
+          78,
+          168
+        ],
+        "cost": [
+          3900,
+          8400
+        ],
+        "days": [
+          13,
+          28
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Product catalogue",
+          "Confirm Inventory data",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "store": [
+            "Product catalogue",
+            "Inventory data"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "store",
+            "label": "E-commerce store",
+            "quote": "online store",
+            "why": "A store adds products, cart, orders and inventory, usually the largest single increase in effort.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "online store",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              32,
+              72
+            ],
+            "needs": [
+              "Product catalogue",
+              "Inventory data"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 48,
+            "deployment": 4,
+            "testing": 10,
+            "integration": 5,
+            "maintenance": 0,
+            "contingency": 11
+          },
+          {
+            "development": 104,
+            "deployment": 10,
+            "testing": 21,
+            "integration": 11,
+            "maintenance": 0,
+            "contingency": 22
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 11,
+          "dependencies": 5,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Moderate, Got: High"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: ecommerce, Got: ecommerce"
+        },
+        {
+          "name": "Scenario (full) hours",
+          "pass": true,
+          "details": "Scenario mid: 123, Base mid: 123"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Product catalogue, Inventory data, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 78, Hours: 78"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 168, Hours: 168"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 3900/8400, Got: 3900/8400"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 13/28, Got: 13/28"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "E-commerce Phased scenario",
+      "input": "Create an online store. Budget $8000. Need 10 pages. Payments with Stripe. Shipping.",
+      "estimation": {
+        "hours": [
+          78,
+          168
+        ],
+        "cost": [
+          3900,
+          8400
+        ],
+        "days": [
+          13,
+          28
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Product catalogue",
+          "Confirm Inventory data",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "store": [
+            "Product catalogue",
+            "Inventory data"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "store",
+            "label": "E-commerce store",
+            "quote": "online store",
+            "why": "A store adds products, cart, orders and inventory, usually the largest single increase in effort.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "online store",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              32,
+              72
+            ],
+            "needs": [
+              "Product catalogue",
+              "Inventory data"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 48,
+            "deployment": 4,
+            "testing": 10,
+            "integration": 5,
+            "maintenance": 0,
+            "contingency": 11
+          },
+          {
+            "development": 104,
+            "deployment": 10,
+            "testing": 21,
+            "integration": 11,
+            "maintenance": 0,
+            "contingency": 22
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 11,
+          "dependencies": 5,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Moderate, Got: High"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: ecommerce, Got: ecommerce"
+        },
+        {
+          "name": "Scenario (phased) hours",
+          "pass": true,
+          "details": "Scenario mid: 123, Base mid: 123"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Product catalogue, Inventory data, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 78, Hours: 78"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 168, Hours: 168"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 3900/8400, Got: 3900/8400"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 13/28, Got: 13/28"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "E-commerce with 3-person team",
+      "input": "Create an online store. Budget $8000. Need 10 pages. Payments with Stripe.",
+      "estimation": {
+        "hours": [
+          78,
+          168
+        ],
+        "cost": [
+          3900,
+          8400
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Product catalogue",
+          "Confirm Inventory data",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "store": [
+            "Product catalogue",
+            "Inventory data"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "store",
+            "label": "E-commerce store",
+            "quote": "online store",
+            "why": "A store adds products, cart, orders and inventory, usually the largest single increase in effort.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "online store",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              32,
+              72
+            ],
+            "needs": [
+              "Product catalogue",
+              "Inventory data"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 48,
+            "deployment": 4,
+            "testing": 10,
+            "integration": 5,
+            "maintenance": 0,
+            "contingency": 11
+          },
+          {
+            "development": 104,
+            "deployment": 10,
+            "testing": 21,
+            "integration": 11,
+            "maintenance": 0,
+            "contingency": 22
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 11,
+          "dependencies": 5,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Moderate, Got: High"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: ecommerce, Got: ecommerce"
+        },
+        {
+          "name": "Team size reduces days",
+          "pass": true,
+          "details": "Solo mid: 21, Team(3) mid: 8"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Product catalogue, Inventory data, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 78, Hours: 78"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 168, Hours: 168"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 3900/8400, Got: 3900/8400"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "E-commerce with 5-person team",
+      "input": "Create an online store. Budget $8000. Need 10 pages. Payments with Stripe.",
+      "estimation": {
+        "hours": [
+          78,
+          168
+        ],
+        "cost": [
+          3900,
+          8400
+        ],
+        "days": [
+          3,
+          6
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Product catalogue",
+          "Confirm Inventory data",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Product catalogue",
+          "Inventory data",
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "store": [
+            "Product catalogue",
+            "Inventory data"
+          ],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "store",
+            "label": "E-commerce store",
+            "quote": "online store",
+            "why": "A store adds products, cart, orders and inventory, usually the largest single increase in effort.",
+            "kind": "new",
+            "reversesExclusion": false,
+            "history": [
+              {
+                "source": 0,
+                "quote": "online store",
+                "kind": "new"
+              }
+            ],
+            "range": [
+              32,
+              72
+            ],
+            "needs": [
+              "Product catalogue",
+              "Inventory data"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 48,
+            "deployment": 4,
+            "testing": 10,
+            "integration": 5,
+            "maintenance": 0,
+            "contingency": 11
+          },
+          {
+            "development": 104,
+            "deployment": 10,
+            "testing": 21,
+            "integration": 11,
+            "maintenance": 0,
+            "contingency": 22
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "High",
+        "contributors": {
+          "delivery": 11,
+          "dependencies": 5,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 78, High: 168"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Moderate, Got: High"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: ecommerce, Got: ecommerce"
+        },
+        {
+          "name": "Team size reduces days",
+          "pass": true,
+          "details": "Solo mid: 21, Team(5) mid: 5"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Product catalogue, Inventory data, Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 78, Hours: 78"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 168, Hours: 168"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 3900/8400, Got: 3900/8400"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 3/6, Got: 3/6"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "Tight budget",
+      "input": "Build a website. Budget $500. Launch in 4 weeks.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "budget may be insufficient",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Defer lower priorities or raise the budget ceiling to USD 2850.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": 500,
+        "deadline": null,
+        "budgetFit": "Shortfall",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Low, Got: Moderate"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: website, Got: website"
+        },
+        {
+          "name": "Budget fit reflects constraint",
+          "pass": true,
+          "details": "Budget: 500, Cost: 2850, Fit: Shortfall"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "Tight deadline",
+      "input": "Build a website. Budget $5000. Launch in 3 days.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "working days may be insufficient"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Allow 10 working days or reduce scope.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": 3,
+        "budgetFit": "Unknown",
+        "timelineFit": "Shortfall",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Complexity matches expected",
+          "pass": false,
+          "details": "Expected: Low, Got: Moderate"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: website, Got: website"
+        },
+        {
+          "name": "Timeline fit reflects constraint",
+          "pass": true,
+          "details": "Deadline: 3 days, Days: 10, Fit: Shortfall"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 10,
+      "total": 11
+    },
+    {
+      "name": "Payments feature",
+      "input": "Add payment integration to existing site. Budget $3000.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: unknown, Got: unknown"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "name": "Admin dashboard",
+      "input": "Build admin dashboard for content management. Budget $5000.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: saas, Got: saas"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "name": "Multi-language",
+      "input": "Build a website in 5 languages. Budget $10000.",
+      "estimation": {
+        "hours": [
+          28,
+          57
+        ],
+        "cost": [
+          1400,
+          2850
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "currency": "USD",
+        "blockers": [
+          "Scope completeness",
+          "Deadline readiness",
+          "Budget readiness",
+          "Confirm Hosting",
+          "Confirm Domain",
+          "Confirm Production configuration",
+          "Confirm budget",
+          "Confirm working days"
+        ],
+        "recommendations": [
+          "Get the list of pages and features needed at launch.",
+          "Get a date, and whether it is fixed or flexible.",
+          "Get a budget or range before quoting.",
+          "Find out who supplies the text, images and logo, and when.",
+          "Verify technical prerequisites with the client.",
+          "Obtain final assets and copy."
+        ],
+        "dependencies": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "pending": [
+          "Hosting",
+          "Domain",
+          "Production configuration"
+        ],
+        "graph": {
+          "base": [],
+          "deployment": [
+            "Hosting",
+            "Domain",
+            "Production configuration"
+          ]
+        },
+        "work": [
+          {
+            "id": "base",
+            "label": "Core interface & setup",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              16,
+              32
+            ],
+            "needs": [],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          },
+          {
+            "id": "deployment",
+            "label": "Deployment",
+            "kind": "inferred",
+            "history": [],
+            "range": [
+              4,
+              10
+            ],
+            "needs": [
+              "Hosting",
+              "Domain",
+              "Production configuration"
+            ],
+            "priority": "Essential",
+            "phase": 1,
+            "included": true
+          }
+        ],
+        "breakdown": [
+          {
+            "development": 16,
+            "deployment": 4,
+            "testing": 4,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 4
+          },
+          {
+            "development": 32,
+            "deployment": 10,
+            "testing": 7,
+            "integration": 0,
+            "maintenance": 0,
+            "contingency": 8
+          }
+        ],
+        "budget": null,
+        "deadline": null,
+        "budgetFit": "Unknown",
+        "timelineFit": "Unknown",
+        "client": {
+          "budget": null,
+          "days": null
+        },
+        "complexity": "Moderate",
+        "contributors": {
+          "delivery": 4,
+          "dependencies": 3,
+          "uncertainty": 7
+        },
+        "open": [
+          "Type",
+          "Style",
+          "Deadline",
+          "Scope",
+          "Budget",
+          "Content and assets",
+          "Audience and goal"
+        ],
+        "risk": 100,
+        "readiness": {
+          "percent": 0,
+          "verdict": "Not ready",
+          "ready": false,
+          "dimensions": [
+            {
+              "id": "clarity",
+              "label": "Requirement clarity",
+              "weight": 1,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Pin down what is being built, for whom, and the look the client wants."
+            },
+            {
+              "id": "scope",
+              "label": "Scope completeness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "id": "budget",
+              "label": "Budget readiness",
+              "weight": 3,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "id": "content",
+              "label": "Content readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Find out who supplies the text, images and logo, and when."
+            },
+            {
+              "id": "acceptance",
+              "label": "Acceptance readiness",
+              "weight": 2,
+              "state": "open",
+              "score": 0,
+              "conflicted": false,
+              "evidence": [],
+              "action": "Agree how both sides will know the work is finished."
+            }
+          ],
+          "blockers": [
+            "Scope completeness",
+            "Deadline readiness",
+            "Budget readiness"
+          ],
+          "unresolvedConflicts": 0,
+          "nextActions": [
+            {
+              "label": "Scope completeness",
+              "action": "Get the list of pages and features needed at launch."
+            },
+            {
+              "label": "Deadline readiness",
+              "action": "Get a date, and whether it is fixed or flexible."
+            },
+            {
+              "label": "Budget readiness",
+              "action": "Get a budget or range before quoting."
+            },
+            {
+              "label": "Content readiness",
+              "action": "Find out who supplies the text, images and logo, and when."
+            }
+          ],
+          "method": "Each dimension is Ready when every decision behind it is Confirmed, Partial when some are Unclear or Missing, and Open when none is stated. The overall percentage is a weighted average (Scope, Deadline and Budget count 3; Content and Acceptance 2; Clarity 1). A brief is Ready to start only when Scope, Deadline and Budget are Ready and no conflict is unresolved. The weights are judgement, not measured, so treat the number as a guide, not a prediction."
+        },
+        "planningRisk": 100,
+        "quoteReady": false
+      },
+      "checks": [
+        {
+          "name": "Hours positive",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Low <= High",
+          "pass": true,
+          "details": "Low: 28, High: 57"
+        },
+        {
+          "name": "Project type detection",
+          "pass": true,
+          "details": "Expected: website, Got: website"
+        },
+        {
+          "name": "Pending dependencies in blockers",
+          "pass": true,
+          "details": "Pending: Hosting, Domain, Production configuration"
+        },
+        {
+          "name": "Work item ranges valid",
+          "pass": true,
+          "details": "All work items have low <= high >= 0"
+        },
+        {
+          "name": "Breakdown sums to hours (low)",
+          "pass": true,
+          "details": "Breakdown: 28, Hours: 28"
+        },
+        {
+          "name": "Breakdown sums to hours (high)",
+          "pass": true,
+          "details": "Breakdown: 57, Hours: 57"
+        },
+        {
+          "name": "Cost calculation correct",
+          "pass": true,
+          "details": "Expected: 1400/2850, Got: 1400/2850"
+        },
+        {
+          "name": "Days calculation correct",
+          "pass": true,
+          "details": "Expected: 5/10, Got: 5/10"
+        }
+      ],
+      "passed": 9,
+      "total": 9
+    }
+  ],
+  "catalogue": {
+    "payments": [
+      16,
+      36
+    ],
+    "accounts": [
+      12,
+      28
+    ],
+    "admin": [
+      24,
+      48
+    ],
+    "mobile": [
+      48,
+      120
+    ],
+    "store": [
+      32,
+      72
+    ],
+    "blog": [
+      8,
+      20
+    ],
+    "booking": [
+      20,
+      48
+    ],
+    "languages": [
+      10,
+      28
+    ],
+    "chat": [
+      8,
+      24
+    ],
+    "integrations": [
+      12,
+      36
+    ],
+    "newsletter": [
+      6,
+      14
+    ],
+    "cms": [
+      16,
+      36
+    ],
+    "ai": [
+      24,
+      64
+    ],
+    "database": [
+      10,
+      26
+    ],
+    "security": [
+      8,
+      24
+    ],
+    "form": [
+      4,
+      10
+    ],
+    "deployment": [
+      4,
+      10
+    ]
+  },
+  "baseEstimates": {
+    "saas/platform/dashboard": [
+      32,
+      72
+    ],
+    "landing/maintenance": [
+      8,
+      16
+    ],
+    "default (website/ecommerce/portfolio/ai/mobile/unknown)": [
+      16,
+      32
+    ]
+  }
+}

@@ -23,5 +23,9 @@ export function keywordExtract(text) {
   for (const { decision, status, re } of PATTERNS) {
     for (const m of text.matchAll(re)) out.push({ decision, status, quote: m[0].trim(), source: 'keywords' });
   }
+  if (!out.some(item => item.decision === 'audience')) {
+    const target = /\b(?:for (?:our |my |the )?|(?:users|audience|customers) (?:are|is) )((?:students|users|customers|clients|patients|members|buyers|visitors|teachers|parents))\b/i.exec(text);
+    if (target) out.push({ decision: 'audience', status: 'unclear', quote: target[1], source: 'keywords' });
+  }
   return out;
 }

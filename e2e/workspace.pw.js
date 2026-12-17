@@ -31,7 +31,7 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
   await expect(page.locator('#why-scope')).toBeVisible();
   const screenshot = await page.screenshot();
   await testInfo.attach('workspace', { body: screenshot, contentType: 'image/png' });
-  await page.screenshot({ path: `screenshots/round2/results-${width}.png` });
+  await page.screenshot({ path: `test-results/captures/results-${width}.png` });
 
   await page.getByRole('tab', { name: 'Scope' }).click();
   await page.getByRole('textbox', { name: 'Scope', exact: true }).fill('Five approved pages');
@@ -121,7 +121,7 @@ test('judge journey: vague request, three replies, undo, exports and reset', asy
   await expect(page.getByRole('button', { name: /Redo:.*Budget/ })).toBeVisible();
   await page.getByRole('tab', { name: /^Brief/ }).click();
   await expect(page.getByText(/Online payments: "Payments"/)).toBeVisible();
-  await page.screenshot({ path: 'screenshots/round2/client-brief-1280.png' });
+  await page.screenshot({ path: 'test-results/captures/client-brief-1280.png' });
   for (const [label, filename] of [['Download Markdown', 'briefready-brief.md'], ['Download text', 'briefready-brief.txt']]) {
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: label, exact: true }).click()]);
     expect(file.suggestedFilename()).toBe(filename);
@@ -173,11 +173,11 @@ test('all work areas fit the responsive width matrix', async ({ page }, testInfo
   await page.goto('/');
   const landing = await page.screenshot();
   await testInfo.attach('landing-320', { body: landing, contentType: 'image/png' });
-  await page.screenshot({ path: 'screenshots/round2/landing-320.png' });
+  await page.screenshot({ path: 'test-results/captures/landing-320.png' });
   await start(page, 'Need a dark theme, 5 pages. ' + '超'.repeat(600));
   for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width === 768 ? 430 : 900 });
-    for (const tab of [/^Overview/, /^Questions/, /^Brief/, /^Scope/, /^Details/]) {
+    for (const tab of [/^Overview/, /^Questions/, /^Brief/, /^Scope/, /^Evidence/, /^Feasibility/, /^Changes/, /^Details/]) {
       await page.getByRole('tab', { name: tab }).click();
       const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')].map((el) => {
         const r = el.getBoundingClientRect();
@@ -186,6 +186,53 @@ test('all work areas fit the responsive width matrix', async ({ page }, testInfo
       expect(await page.evaluate(() => document.documentElement.scrollWidth), JSON.stringify(overflow)).toBeLessThanOrEqual(width);
     }
   }
+});
+
+test('automatic AI analysis shows a Waiting state, then AI results, without a Refine step', async ({ page }) => {
+  let release;
+  await page.route('**/api/extract', async (route) => {
+    await new Promise((resolve) => { release = resolve; });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ items: [{ decision: 'budget', status: 'confirmed', quote: 'Budget ₹50,000' }] }),
+    });
+  });
+  await page.goto('/');
+  await page.getByLabel('Client request', { exact: true }).fill('Build an online store. Budget ₹50,000.');
+  await page.getByRole('button', { name: 'Analyze request' }).click();
+  await expect(page.getByRole('heading', { name: /Analysing request/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Summary' })).toHaveCount(0);
+  await expect(page.getByRole('tablist')).toHaveCount(0);
+  await expect(page.getByText('Missing', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Reading request…' })).toBeDisabled();
+  release();
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Read by AI' })).toBeVisible();
+  await expect(page.getByRole('row', { name: /Budget/ })).toContainText('50,000');
+  await expect(page.getByRole('button', { name: /Refine/i })).toHaveCount(0);
+});
+
+test('cancelling an analysis restores the editable request and ignores late responses', async ({ page }) => {
+  const pending = [];
+  await page.route('**/api/extract', (route) => { pending.push(route); });
+  await page.goto('/');
+  const input = page.getByLabel('Client request', { exact: true });
+  await input.fill('First alpha request.');
+  await page.getByRole('button', { name: 'Analyze request' }).click();
+  await expect(page.getByRole('heading', { name: /Analysing request/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel analysis' }).click();
+  await expect(input).toHaveValue('First alpha request.');
+  await expect(input).not.toHaveAttribute('readonly');
+  await expect(page.getByRole('region', { name: 'Summary' })).toHaveCount(0);
+  await input.fill('Second beta request.');
+  await page.getByRole('button', { name: 'Analyze request' }).click();
+  await expect(page.getByRole('heading', { name: /Analysing request/ })).toBeVisible();
+  await pending[1].fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [] }) });
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+  await expect(page.locator('main > header')).not.toContainText('First alpha request');
+  if (pending[0]) await pending[0].fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [{ decision: 'budget', status: 'confirmed', quote: 'First alpha request' }] }) }).catch(() => {});
+  await expect(page.locator('#panel-overview')).not.toContainText('First alpha request');
 });
 
 test('conflict resolution separates certain scope additions from future ideas', async ({ page }) => {

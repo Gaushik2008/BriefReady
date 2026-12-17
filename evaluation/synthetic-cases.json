@@ -1,0 +1,4527 @@
+[
+  {
+    "messages": [
+      "Build a website for my bakery."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "website",
+    "rationale": "Confirmed type - Build a website for my bakery.",
+    "id": "SYN-1797316710192-g6hh74",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an website for real estate agency."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "website",
+    "rationale": "Confirmed type - Create an website for real estate agency.",
+    "id": "SYN-1797316710192-6wfyo6",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a business website for real estate agency."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "business website",
+    "rationale": "Confirmed type - We need a business website for real estate agency.",
+    "id": "SYN-1797316710192-ekwgq6",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an landing page for school."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "landing page",
+    "rationale": "Confirmed type - Create an landing page for school.",
+    "id": "SYN-1797316710192-2gyjho",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our mobile app."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "mobile app",
+    "rationale": "Confirmed type - Launch our mobile app.",
+    "id": "SYN-1797316710192-rwanf7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our e-commerce site."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "e-commerce site",
+    "rationale": "Confirmed type - Launch our e-commerce site.",
+    "id": "SYN-1797316710192-l2lpm5",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a online store for my café."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "online store",
+    "rationale": "Confirmed type - Build a online store for my café.",
+    "id": "SYN-1797316710192-60m7wm",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a e-commerce site."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "e-commerce site",
+    "rationale": "Confirmed type - Build a e-commerce site.",
+    "id": "SYN-1797316710192-x84ffc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a portfolio for nonprofit."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "portfolio",
+    "rationale": "Confirmed type - We need a portfolio for nonprofit.",
+    "id": "SYN-1797316710192-77qt5u",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "website",
+    "rationale": "Confirmed type - Build a website.",
+    "id": "SYN-1797316710193-vcpw1o",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a dashboard for café."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "dashboard",
+    "rationale": "Confirmed type - We need a dashboard for café.",
+    "id": "SYN-1797316710193-oz40b0",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an e-commerce site for studio."
+    ],
+    "decision": "type",
+    "expected": "confirmed",
+    "evidence": "e-commerce site",
+    "rationale": "Confirmed type - Create an e-commerce site for studio.",
+    "id": "SYN-1797316710193-yixdzm",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We want a digital product for studio."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - We want a digital product for studio.",
+    "id": "SYN-1797316710193-ullrm3",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We want a digital product for clinic."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - We want a digital product for clinic.",
+    "id": "SYN-1797316710193-knk9hf",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make something for agency."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - Make something for agency.",
+    "id": "SYN-1797316710193-5eq33q",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make something for consulting firm."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - Make something for consulting firm.",
+    "id": "SYN-1797316710193-d7rqy5",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We want a digital product for school."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - We want a digital product for school.",
+    "id": "SYN-1797316710193-ndtncu",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make something for nonprofit."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - Make something for nonprofit.",
+    "id": "SYN-1797316710193-1no1po",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make something for school."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - Make something for school.",
+    "id": "SYN-1797316710193-zt4wsv",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We want a digital product for real estate agency."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - We want a digital product for real estate agency.",
+    "id": "SYN-1797316710193-gcl6zd",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create a platform for bakery."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - Create a platform for bakery.",
+    "id": "SYN-1797316710193-kkk8as",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We want a digital product for nonprofit."
+    ],
+    "decision": "type",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear type - We want a digital product for nonprofit.",
+    "id": "SYN-1797316710193-7y6ko2",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-dbrh51",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For our customers."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - For our customers.",
+    "id": "SYN-1797316710193-8vurxb",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For our customers."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - For our customers.",
+    "id": "SYN-1797316710193-zlwgzg",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-cup8ui",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is $5000."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - Budget is $5000.",
+    "id": "SYN-1797316710193-x4aig9",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is $5000."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - Budget is $5000.",
+    "id": "SYN-1797316710193-gwugqz",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is $5000."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - Budget is $5000.",
+    "id": "SYN-1797316710193-mdg5gc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need it modern and clean."
+    ],
+    "decision": "type",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing type - Need it modern and clean.",
+    "id": "SYN-1797316710193-xu00s6",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Design it with light theme aesthetic."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "light theme",
+    "rationale": "Confirmed style - Design it with light theme aesthetic.",
+    "id": "SYN-1797316710193-8z2h5i",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Use our brand colors design."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "our brand colors",
+    "rationale": "Confirmed style - Use our brand colors design.",
+    "id": "SYN-1797316710193-1vgq2p",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make it brand guide."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "brand guide",
+    "rationale": "Confirmed style - Make it brand guide.",
+    "id": "SYN-1797316710193-oa6u39",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make it dark theme."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "dark theme",
+    "rationale": "Confirmed style - Make it dark theme.",
+    "id": "SYN-1797316710193-w1u4b9",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Apply dark mode theme."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "dark mode",
+    "rationale": "Confirmed style - Apply dark mode theme.",
+    "id": "SYN-1797316710193-mjcn9c",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Apply our brand colors theme."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "our brand colors",
+    "rationale": "Confirmed style - Apply our brand colors theme.",
+    "id": "SYN-1797316710193-6zvkyc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Design it with dark mode aesthetic."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "dark mode",
+    "rationale": "Confirmed style - Design it with dark mode aesthetic.",
+    "id": "SYN-1797316710193-m4cdxg",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make it light theme."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "light theme",
+    "rationale": "Confirmed style - Make it light theme.",
+    "id": "SYN-1797316710193-mrhvea",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Design it with light theme aesthetic."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "light theme",
+    "rationale": "Confirmed style - Design it with light theme aesthetic.",
+    "id": "SYN-1797316710193-avi13o",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Apply dark theme theme."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "dark theme",
+    "rationale": "Confirmed style - Apply dark theme theme.",
+    "id": "SYN-1797316710193-pmwbrf",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Apply light mode theme."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "light mode",
+    "rationale": "Confirmed style - Apply light mode theme.",
+    "id": "SYN-1797316710193-e4qcxg",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Apply brand guide theme."
+    ],
+    "decision": "style",
+    "expected": "confirmed",
+    "evidence": "brand guide",
+    "rationale": "Confirmed style - Apply brand guide theme.",
+    "id": "SYN-1797316710193-kmnaad",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Keep it clean and professional."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Keep it clean and professional.",
+    "id": "SYN-1797316710193-2ywwk7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Keep it clean and professional."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Keep it clean and professional.",
+    "id": "SYN-1797316710193-8l3qk6",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Keep it clean and professional."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Keep it clean and professional.",
+    "id": "SYN-1797316710193-nou94s",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Keep it clean and professional."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Keep it clean and professional.",
+    "id": "SYN-1797316710193-ggguls",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Keep it clean and professional."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Keep it clean and professional.",
+    "id": "SYN-1797316710193-bgapmm",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Keep it clean and professional."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Keep it clean and professional.",
+    "id": "SYN-1797316710193-4mwho9",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Attractive design please."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Attractive design please.",
+    "id": "SYN-1797316710193-tj4uq1",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Attractive design please."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Attractive design please.",
+    "id": "SYN-1797316710193-e9fcap",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Sleek and stylish."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Sleek and stylish.",
+    "id": "SYN-1797316710193-4qy4uc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Attractive design please."
+    ],
+    "decision": "style",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear style - Attractive design please.",
+    "id": "SYN-1797316710193-u0yehw",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $3000."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Budget $3000.",
+    "id": "SYN-1797316710193-k274t3",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 2 weeks."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Launch in 2 weeks.",
+    "id": "SYN-1797316710193-k2ow4w",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website for my café."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Build a website for my café.",
+    "id": "SYN-1797316710193-sufixe",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website for my café."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Build a website for my café.",
+    "id": "SYN-1797316710193-wbhooe",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 2 weeks."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Launch in 2 weeks.",
+    "id": "SYN-1797316710193-iput8u",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 2 weeks."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Launch in 2 weeks.",
+    "id": "SYN-1797316710193-mkcmud",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 2 weeks."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Launch in 2 weeks.",
+    "id": "SYN-1797316710193-8yn4hs",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $3000."
+    ],
+    "decision": "style",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing style - Budget $3000.",
+    "id": "SYN-1797316710193-5qfi5v",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Ship by 15 March 2027."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "2 weeks",
+    "rationale": "Confirmed deadline - Ship by 15 March 2027.",
+    "id": "SYN-1797316710193-ptoleu",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Deliver within 6 weeks."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "6 weeks",
+    "rationale": "Confirmed deadline - Deliver within 6 weeks.",
+    "id": "SYN-1797316710193-ua4msq",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Ship by 2027-04-12."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "1 month",
+    "rationale": "Confirmed deadline - Ship by 2027-04-12.",
+    "id": "SYN-1797316710193-7ltxj9",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need it in 6 weeks."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "6 weeks",
+    "rationale": "Confirmed deadline - Need it in 6 weeks.",
+    "id": "SYN-1797316710193-2m2a4x",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 2 months."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "2 months",
+    "rationale": "Confirmed deadline - Launch in 2 months.",
+    "id": "SYN-1797316710193-5x23s8",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need it in 2 weeks."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "2 weeks",
+    "rationale": "Confirmed deadline - Need it in 2 weeks.",
+    "id": "SYN-1797316710193-pkekic",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need it in 10 days."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "10 days",
+    "rationale": "Confirmed deadline - Need it in 10 days.",
+    "id": "SYN-1797316710193-8i73q7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Deliver within 6 weeks."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "6 weeks",
+    "rationale": "Confirmed deadline - Deliver within 6 weeks.",
+    "id": "SYN-1797316710193-u2rioh",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Deliver within 2 months."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "2 months",
+    "rationale": "Confirmed deadline - Deliver within 2 months.",
+    "id": "SYN-1797316710193-5oo5yc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 2 months."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "2 months",
+    "rationale": "Confirmed deadline - Launch in 2 months.",
+    "id": "SYN-1797316710193-fgqjur",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Ship by 15 January 2027."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "6 weeks",
+    "rationale": "Confirmed deadline - Ship by 15 January 2027.",
+    "id": "SYN-1797316710193-py1ueq",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Complete by 2027-04-12."
+    ],
+    "decision": "deadline",
+    "expected": "confirmed",
+    "evidence": "10 days",
+    "rationale": "Confirmed deadline - Complete by 2027-04-12.",
+    "id": "SYN-1797316710193-j6875u",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch ASAP."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - Launch ASAP.",
+    "id": "SYN-1797316710193-igwx11",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Ship soon."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - Ship soon.",
+    "id": "SYN-1797316710193-pjpewf",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "As fast as possible."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - As fast as possible.",
+    "id": "SYN-1797316710193-n902xy",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch ASAP."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - Launch ASAP.",
+    "id": "SYN-1797316710193-hmthig",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "As fast as possible."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - As fast as possible.",
+    "id": "SYN-1797316710193-oom0te",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "As fast as possible."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - As fast as possible.",
+    "id": "SYN-1797316710193-yhusxa",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "As fast as possible."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - As fast as possible.",
+    "id": "SYN-1797316710193-dhwyta",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "As fast as possible."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - As fast as possible.",
+    "id": "SYN-1797316710193-gwgc3m",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch ASAP."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - Launch ASAP.",
+    "id": "SYN-1797316710193-d0iquf",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "As fast as possible."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear deadline - As fast as possible.",
+    "id": "SYN-1797316710193-nb8fpv",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Budget $5000.",
+    "id": "SYN-1797316710193-n72c2y",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 5 pages."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Need 5 pages.",
+    "id": "SYN-1797316710193-26868y",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Build a website.",
+    "id": "SYN-1797316710193-b5yo2s",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Budget $5000.",
+    "id": "SYN-1797316710193-kkqdwc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Budget $5000.",
+    "id": "SYN-1797316710193-0fz4of",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Budget $5000.",
+    "id": "SYN-1797316710193-o59mhz",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Budget $5000.",
+    "id": "SYN-1797316710193-8ej4i7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 5 pages."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing deadline - Need 5 pages.",
+    "id": "SYN-1797316710193-pd8k1c",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 5 pages: home, about, portfolio, blog, contact."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "5 pages",
+    "rationale": "Confirmed scope - Need 5 pages: home, about, portfolio, blog, contact.",
+    "id": "SYN-1797316710193-4hwwkb",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build 12 pages."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "12 pages",
+    "rationale": "Confirmed scope - Build 12 pages.",
+    "id": "SYN-1797316710193-wqy7j9",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "5 sections."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "5 pages",
+    "rationale": "Confirmed scope - 5 sections.",
+    "id": "SYN-1797316710193-c6xlvr",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "5 sections."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "5 pages",
+    "rationale": "Confirmed scope - 5 sections.",
+    "id": "SYN-1797316710193-30ivps",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "3 sections."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "3 pages",
+    "rationale": "Confirmed scope - 3 sections.",
+    "id": "SYN-1797316710193-kvzsua",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build 5 pages."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "5 pages",
+    "rationale": "Confirmed scope - Build 5 pages.",
+    "id": "SYN-1797316710193-mj814b",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "15 sections."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "15 pages",
+    "rationale": "Confirmed scope - 15 sections.",
+    "id": "SYN-1797316710193-36rhdp",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 12 pages: home, about, portfolio, blog, contact."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "12 pages",
+    "rationale": "Confirmed scope - Need 12 pages: home, about, portfolio, blog, contact.",
+    "id": "SYN-1797316710193-ddwkin",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 3 pages: home, about, portfolio, blog, contact."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "3 pages",
+    "rationale": "Confirmed scope - Need 3 pages: home, about, portfolio, blog, contact.",
+    "id": "SYN-1797316710193-egczf2",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build 5 pages."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "5 pages",
+    "rationale": "Confirmed scope - Build 5 pages.",
+    "id": "SYN-1797316710193-pkuxlx",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 12 pages: home, services, pricing, FAQ, contact."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "12 pages",
+    "rationale": "Confirmed scope - Need 12 pages: home, services, pricing, FAQ, contact.",
+    "id": "SYN-1797316710193-725fso",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build 12 pages."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "12 pages",
+    "rationale": "Confirmed scope - Build 12 pages.",
+    "id": "SYN-1797316710193-brfddp",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Multiple pages."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Multiple pages.",
+    "id": "SYN-1797316710193-cx1pz5",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Several screens."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Several screens.",
+    "id": "SYN-1797316710193-4oy4e2",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Several screens."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Several screens.",
+    "id": "SYN-1797316710193-2ff7vq",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "A few sections."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - A few sections.",
+    "id": "SYN-1797316710193-3r4ykn",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Several screens."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Several screens.",
+    "id": "SYN-1797316710193-0us1ef",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Several screens."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Several screens.",
+    "id": "SYN-1797316710193-vfgsp9",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "A few sections."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - A few sections.",
+    "id": "SYN-1797316710193-2qoq68",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Several screens."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Several screens.",
+    "id": "SYN-1797316710193-f6wm7b",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Multiple pages."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Multiple pages.",
+    "id": "SYN-1797316710193-3f20y3",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Multiple pages."
+    ],
+    "decision": "scope",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear scope - Multiple pages.",
+    "id": "SYN-1797316710193-cs0rb6",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-hkcqti",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Budget $5000.",
+    "id": "SYN-1797316710193-k1szcr",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-dn9ih7",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Budget $5000.",
+    "id": "SYN-1797316710193-nrnv6d",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Build a website.",
+    "id": "SYN-1797316710193-udf40s",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Build a website.",
+    "id": "SYN-1797316710193-ygc9b6",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-kvqria",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "scope",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing scope - Budget $5000.",
+    "id": "SYN-1797316710193-zqw6de",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Can spend $8000."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$8000",
+    "rationale": "Confirmed budget - Can spend $8000.",
+    "id": "SYN-1797316710193-wcfrl0",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is $1200."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$1200",
+    "rationale": "Confirmed budget - Budget is $1200.",
+    "id": "SYN-1797316710193-k1gles",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Can spend £2500."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "£2500",
+    "rationale": "Confirmed budget - Can spend £2500.",
+    "id": "SYN-1797316710193-ngjwi8",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "$1000 budget."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$1000",
+    "rationale": "Confirmed budget - $1000 budget.",
+    "id": "SYN-1797316710193-ry3b58",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is $3000."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$3000",
+    "rationale": "Confirmed budget - Budget is $3000.",
+    "id": "SYN-1797316710193-iz6om7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Can spend €900."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "€900",
+    "rationale": "Confirmed budget - Can spend €900.",
+    "id": "SYN-1797316710193-cqclgd",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget ₹80,000."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "₹80,000",
+    "rationale": "Confirmed budget - Budget ₹80,000.",
+    "id": "SYN-1797316710193-ddevuu",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $2000."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$2000",
+    "rationale": "Confirmed budget - Budget $2000.",
+    "id": "SYN-1797316710193-84epf2",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "$500 budget."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$500",
+    "rationale": "Confirmed budget - $500 budget.",
+    "id": "SYN-1797316710193-x7zp9h",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is ₹80,000."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "₹80,000",
+    "rationale": "Confirmed budget - Budget is ₹80,000.",
+    "id": "SYN-1797316710193-g5zgkt",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "$2000 budget."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$2000",
+    "rationale": "Confirmed budget - $2000 budget.",
+    "id": "SYN-1797316710193-iopwm1",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Can spend $900–$1200."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$900–$1200",
+    "rationale": "Confirmed budget - Can spend $900–$1200.",
+    "id": "SYN-1797316710193-uu8j9z",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Maybe $1000 if approved."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Maybe $1000 if approved.",
+    "id": "SYN-1797316710193-76ijgm",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $500 or $800."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Budget $500 or $800.",
+    "id": "SYN-1797316710193-kfzs68",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Affordable budget."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Affordable budget.",
+    "id": "SYN-1797316710193-fb1tlf",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Affordable budget."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Affordable budget.",
+    "id": "SYN-1797316710193-i7o682",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $500 or $800."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Budget $500 or $800.",
+    "id": "SYN-1797316710193-off1uu",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Affordable budget."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Affordable budget.",
+    "id": "SYN-1797316710193-vff71g",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is flexible."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Budget is flexible.",
+    "id": "SYN-1797316710193-dlprbe",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget is flexible."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Budget is flexible.",
+    "id": "SYN-1797316710193-5rzkzs",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Affordable budget."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Affordable budget.",
+    "id": "SYN-1797316710193-nkjif1",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $500 or $800."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear budget - Budget $500 or $800.",
+    "id": "SYN-1797316710193-kkrcb1",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Build a website.",
+    "id": "SYN-1797316710193-9xp20e",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Build a website.",
+    "id": "SYN-1797316710193-qosceb",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 5 pages."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Need 5 pages.",
+    "id": "SYN-1797316710193-ob69qp",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Build a website.",
+    "id": "SYN-1797316710193-plj9qq",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Build a website.",
+    "id": "SYN-1797316710193-5vuwku",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Need 5 pages."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Need 5 pages.",
+    "id": "SYN-1797316710193-mhp6e1",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-71tegm",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing budget - Build a website.",
+    "id": "SYN-1797316710193-4l1tzq",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the brand assets."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the brand assets",
+    "rationale": "Confirmed content - We will provide the brand assets.",
+    "id": "SYN-1797316710193-ekafz3",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the brand guide."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the brand guide",
+    "rationale": "Confirmed content - We will provide the brand guide.",
+    "id": "SYN-1797316710193-idtk8l",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the logo and photos."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the logo and photos",
+    "rationale": "Confirmed content - We will provide the logo and photos.",
+    "id": "SYN-1797316710193-2148co",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the text and copy."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the text and copy",
+    "rationale": "Confirmed content - We will provide the text and copy.",
+    "id": "SYN-1797316710193-pl32yf",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "All copy will be provided."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the copy",
+    "rationale": "Confirmed content - All copy will be provided.",
+    "id": "SYN-1797316710193-qr9r3f",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the photos."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the photos",
+    "rationale": "Confirmed content - We will provide the photos.",
+    "id": "SYN-1797316710193-8zn0ro",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "I will supply all photos."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the photos",
+    "rationale": "Confirmed content - I will supply all photos.",
+    "id": "SYN-1797316710193-qipty1",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We have the logo ready."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the logo",
+    "rationale": "Confirmed content - We have the logo ready.",
+    "id": "SYN-1797316710193-rdrogg",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "All logo and photos will be provided."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the logo and photos",
+    "rationale": "Confirmed content - All logo and photos will be provided.",
+    "id": "SYN-1797316710193-rtc3ox",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the photos."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the photos",
+    "rationale": "Confirmed content - We will provide the photos.",
+    "id": "SYN-1797316710193-myk1nm",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the content."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the content",
+    "rationale": "Confirmed content - We will provide the content.",
+    "id": "SYN-1797316710193-aetltc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We will provide the photos."
+    ],
+    "decision": "content",
+    "expected": "confirmed",
+    "evidence": "provide the photos",
+    "rationale": "Confirmed content - We will provide the photos.",
+    "id": "SYN-1797316710193-mrgwbj",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Photos are attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Photos are attached.",
+    "id": "SYN-1797316710193-5yihkh",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Logo is attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Logo is attached.",
+    "id": "SYN-1797316710193-7atktk",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Photos are attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Photos are attached.",
+    "id": "SYN-1797316710193-b8c6jn",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Logo is attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Logo is attached.",
+    "id": "SYN-1797316710193-8nde0i",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Photos are attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Photos are attached.",
+    "id": "SYN-1797316710193-rruoje",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Files attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Files attached.",
+    "id": "SYN-1797316710193-f17g1z",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Files attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Files attached.",
+    "id": "SYN-1797316710193-pg809e",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Files attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Files attached.",
+    "id": "SYN-1797316710193-9r5d2h",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Files attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Files attached.",
+    "id": "SYN-1797316710193-3l52oe",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Logo is attached."
+    ],
+    "decision": "content",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear content - Logo is attached.",
+    "id": "SYN-1797316710193-bbwx9i",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Build a website.",
+    "id": "SYN-1797316710193-vas224",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Budget $5000.",
+    "id": "SYN-1797316710193-k4e4tg",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Budget $5000.",
+    "id": "SYN-1797316710193-nkeb0j",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-fi125j",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-4fo5r9",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Build a website.",
+    "id": "SYN-1797316710193-ucmso6",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Budget $5000.",
+    "id": "SYN-1797316710193-2xc0kw",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "content",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing content - Build a website.",
+    "id": "SYN-1797316710193-3sd6bm",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our users are clients who should read articles."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "clients",
+    "rationale": "Confirmed audience - Our users are clients who should read articles.",
+    "id": "SYN-1797316710193-hyh5ni",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our users are patients who should book appointments."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "patients",
+    "rationale": "Confirmed audience - Our users are patients who should book appointments.",
+    "id": "SYN-1797316710193-fr8wdf",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our users are students who should buy products."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "students",
+    "rationale": "Confirmed audience - Our users are students who should buy products.",
+    "id": "SYN-1797316710193-256uuu",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Target: users who will book appointments."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "users",
+    "rationale": "Confirmed audience - Target: users who will book appointments.",
+    "id": "SYN-1797316710193-50i6db",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For visitors who need to contact us."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "visitors",
+    "rationale": "Confirmed audience - For visitors who need to contact us.",
+    "id": "SYN-1797316710193-xvsaeq",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Target: clients who will download resources."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "clients",
+    "rationale": "Confirmed audience - Target: clients who will download resources.",
+    "id": "SYN-1797316710193-ufat22",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our users are patients who should make payments."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "patients",
+    "rationale": "Confirmed audience - Our users are patients who should make payments.",
+    "id": "SYN-1797316710193-lue2wf",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our users are members who should read articles."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "members",
+    "rationale": "Confirmed audience - Our users are members who should read articles.",
+    "id": "SYN-1797316710193-som4o4",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For members who need to contact us."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "members",
+    "rationale": "Confirmed audience - For members who need to contact us.",
+    "id": "SYN-1797316710193-7pxqzd",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our users are patients who should view portfolio."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "patients",
+    "rationale": "Confirmed audience - Our users are patients who should view portfolio.",
+    "id": "SYN-1797316710193-cwy1m5",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For visitors who need to view portfolio."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "visitors",
+    "rationale": "Confirmed audience - For visitors who need to view portfolio.",
+    "id": "SYN-1797316710193-38nqsl",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Target: customers who will download resources."
+    ],
+    "decision": "audience",
+    "expected": "confirmed",
+    "evidence": "customers",
+    "rationale": "Confirmed audience - Target: customers who will download resources.",
+    "id": "SYN-1797316710193-tdd9ft",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Built for customers."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - Built for customers.",
+    "id": "SYN-1797316710193-mqe5kv",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Built for patients."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - Built for patients.",
+    "id": "SYN-1797316710193-al3df4",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Built for visitors."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - Built for visitors.",
+    "id": "SYN-1797316710193-5usebh",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For our customers."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - For our customers.",
+    "id": "SYN-1797316710193-kl563h",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our users are patients."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - Our users are patients.",
+    "id": "SYN-1797316710193-e33hpr",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For our customers."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - For our customers.",
+    "id": "SYN-1797316710193-rcjdz8",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "For our customers."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - For our customers.",
+    "id": "SYN-1797316710193-8rhq0y",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Built for patients."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - Built for patients.",
+    "id": "SYN-1797316710193-7yds10",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Built for members."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - Built for members.",
+    "id": "SYN-1797316710193-8giadw",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Built for users."
+    ],
+    "decision": "audience",
+    "expected": "unclear",
+    "evidence": null,
+    "rationale": "Unclear audience - Built for users.",
+    "id": "SYN-1797316710193-m66dni",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Budget $5000.",
+    "id": "SYN-1797316710193-p5kyo7",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-5ms2d7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Build a website.",
+    "id": "SYN-1797316710193-7z11g3",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-laihqm",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Build a website.",
+    "id": "SYN-1797316710193-of0z90",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $5000."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Budget $5000.",
+    "id": "SYN-1797316710193-og7tmw",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Build a website.",
+    "id": "SYN-1797316710193-yz0cvg",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 3 weeks."
+    ],
+    "decision": "audience",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Missing audience - Launch in 3 weeks.",
+    "id": "SYN-1797316710193-uyk2rj",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a landing page for my bakery. Budget $2000. Launch in 1 month. Include 15 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "landing page",
+      "budget": "$2000",
+      "deadline": "1 month",
+      "scope": "15 pages"
+    },
+    "rationale": "Multi-decision case: Build a landing page for my bakery. Budget $2000. Launch in 1 month. Include 15 pages.",
+    "id": "SYN-MULTI-1797316710193-io87",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a SaaS platform for my clinic. Budget $500. Launch in 3 weeks. Include 12 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$500",
+      "deadline": "3 weeks",
+      "scope": "12 pages"
+    },
+    "rationale": "Multi-decision case: Build a SaaS platform for my clinic. Budget $500. Launch in 3 weeks. Include 12 pages.",
+    "id": "SYN-MULTI-1797316710193-a4i6",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a business website for my agency. Budget $500. Launch in 10 days. Include 3 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$500",
+      "deadline": "10 days",
+      "scope": "3 pages"
+    },
+    "rationale": "Multi-decision case: Build a business website for my agency. Budget $500. Launch in 10 days. Include 3 pages.",
+    "id": "SYN-MULTI-1797316710193-m5h1",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a web app for my consulting firm. Budget $1000. Launch in 2 weeks. Include 8 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "budget": "$1000",
+      "deadline": "2 weeks",
+      "scope": "8 pages"
+    },
+    "rationale": "Multi-decision case: Build a web app for my consulting firm. Budget $1000. Launch in 2 weeks. Include 8 pages.",
+    "id": "SYN-MULTI-1797316710193-1thn",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a portfolio for my clinic. Budget €900–€1200. Launch in 45 days. Include 7 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "portfolio",
+      "budget": "€900–€1200",
+      "deadline": "45 days",
+      "scope": "7 pages"
+    },
+    "rationale": "Multi-decision case: Build a portfolio for my clinic. Budget €900–€1200. Launch in 45 days. Include 7 pages.",
+    "id": "SYN-MULTI-1797316710193-192e",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a SaaS platform for my real estate agency. Budget $500. Launch in 2 weeks. Include 12 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$500",
+      "deadline": "2 weeks",
+      "scope": "12 pages"
+    },
+    "rationale": "Multi-decision case: Build a SaaS platform for my real estate agency. Budget $500. Launch in 2 weeks. Include 12 pages.",
+    "id": "SYN-MULTI-1797316710193-7c89",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a SaaS platform for my agency. Budget $8000. Launch in 2 weeks. Include 10 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$8000",
+      "deadline": "2 weeks",
+      "scope": "10 pages"
+    },
+    "rationale": "Multi-decision case: Build a SaaS platform for my agency. Budget $8000. Launch in 2 weeks. Include 10 pages.",
+    "id": "SYN-MULTI-1797316710193-8mko",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a dashboard for my agency. Budget $900–$1200. Launch in 2 weeks. Include 5 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "budget": "$900–$1200",
+      "deadline": "2 weeks",
+      "scope": "5 pages"
+    },
+    "rationale": "Multi-decision case: Build a dashboard for my agency. Budget $900–$1200. Launch in 2 weeks. Include 5 pages.",
+    "id": "SYN-MULTI-1797316710193-nhem",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a SaaS platform for my school. Budget ₹50,000. Launch in 10 days. Include 5 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "₹50,000",
+      "deadline": "10 days",
+      "scope": "5 pages"
+    },
+    "rationale": "Multi-decision case: Build a SaaS platform for my school. Budget ₹50,000. Launch in 10 days. Include 5 pages.",
+    "id": "SYN-MULTI-1797316710193-5e7f",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a SaaS platform for my café. Budget €1200. Launch in 1 month. Include 5 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "€1200",
+      "deadline": "1 month",
+      "scope": "5 pages"
+    },
+    "rationale": "Multi-decision case: Build a SaaS platform for my café. Budget €1200. Launch in 1 month. Include 5 pages.",
+    "id": "SYN-MULTI-1797316710193-adkj",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a SaaS platform for my clinic. Budget $3000. Launch in 1 month. Include 8 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$3000",
+      "deadline": "1 month",
+      "scope": "8 pages"
+    },
+    "rationale": "Multi-decision case: Build a SaaS platform for my clinic. Budget $3000. Launch in 1 month. Include 8 pages.",
+    "id": "SYN-MULTI-1797316710193-tyzz",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a web app for my startup. Budget $5000. Launch in 2 months. Include 3 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "budget": "$5000",
+      "deadline": "2 months",
+      "scope": "3 pages"
+    },
+    "rationale": "Multi-decision case: Build a web app for my startup. Budget $5000. Launch in 2 months. Include 3 pages.",
+    "id": "SYN-MULTI-1797316710193-hxg2",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website for my real estate agency. Budget $8000. Launch in 45 days. Include 3 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "website",
+      "budget": "$8000",
+      "deadline": "45 days",
+      "scope": "3 pages"
+    },
+    "rationale": "Multi-decision case: Build a website for my real estate agency. Budget $8000. Launch in 45 days. Include 3 pages.",
+    "id": "SYN-MULTI-1797316710193-c1ku",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a business website for my agency. Budget $1000. Launch in 2 months. Include 15 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$1000",
+      "deadline": "2 months",
+      "scope": "15 pages"
+    },
+    "rationale": "Multi-decision case: Build a business website for my agency. Budget $1000. Launch in 2 months. Include 15 pages.",
+    "id": "SYN-MULTI-1797316710193-tl35",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a portfolio for my bakery. Budget £2500. Launch in 45 days. Include 7 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "portfolio",
+      "budget": "£2500",
+      "deadline": "45 days",
+      "scope": "7 pages"
+    },
+    "rationale": "Multi-decision case: Build a portfolio for my bakery. Budget £2500. Launch in 45 days. Include 7 pages.",
+    "id": "SYN-MULTI-1797316710193-gdzy",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an business website for studio. Budget $1000. Need it 45 days. 10 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$1000",
+      "deadline": "45 days",
+      "scope": "10 pages"
+    },
+    "rationale": "Multi-decision case: Create an business website for studio. Budget $1000. Need it 45 days. 10 screens.",
+    "id": "SYN-MULTI-1797316710193-makd",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an landing page for bakery. Budget $3000. Need it 3 weeks. 7 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "landing page",
+      "budget": "$3000",
+      "deadline": "3 weeks",
+      "scope": "7 pages"
+    },
+    "rationale": "Multi-decision case: Create an landing page for bakery. Budget $3000. Need it 3 weeks. 7 screens.",
+    "id": "SYN-MULTI-1797316710193-v9cm",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an portfolio for school. Budget €1200. Need it 10 days. 3 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "portfolio",
+      "budget": "€1200",
+      "deadline": "10 days",
+      "scope": "3 pages"
+    },
+    "rationale": "Multi-decision case: Create an portfolio for school. Budget €1200. Need it 10 days. 3 screens.",
+    "id": "SYN-MULTI-1797316710193-uqia",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an SaaS platform for agency. Budget $1200. Need it 2 weeks. 8 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$1200",
+      "deadline": "2 weeks",
+      "scope": "8 pages"
+    },
+    "rationale": "Multi-decision case: Create an SaaS platform for agency. Budget $1200. Need it 2 weeks. 8 screens.",
+    "id": "SYN-MULTI-1797316710193-4qse",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an dashboard for café. Budget $8000. Need it 1 month. 8 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "budget": "$8000",
+      "deadline": "1 month",
+      "scope": "8 pages"
+    },
+    "rationale": "Multi-decision case: Create an dashboard for café. Budget $8000. Need it 1 month. 8 screens.",
+    "id": "SYN-MULTI-1797316710193-ria7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an dashboard for school. Budget $5000. Need it 3 weeks. 7 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "budget": "$5000",
+      "deadline": "3 weeks",
+      "scope": "7 pages"
+    },
+    "rationale": "Multi-decision case: Create an dashboard for school. Budget $5000. Need it 3 weeks. 7 screens.",
+    "id": "SYN-MULTI-1797316710193-9kfe",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an online store for bakery. Budget $1000. Need it 1 month. 3 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "budget": "$1000",
+      "deadline": "1 month",
+      "scope": "3 pages"
+    },
+    "rationale": "Multi-decision case: Create an online store for bakery. Budget $1000. Need it 1 month. 3 screens.",
+    "id": "SYN-MULTI-1797316710193-z2xg",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an business website for clinic. Budget €900. Need it 6 weeks. 12 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "€900",
+      "deadline": "6 weeks",
+      "scope": "12 pages"
+    },
+    "rationale": "Multi-decision case: Create an business website for clinic. Budget €900. Need it 6 weeks. 12 screens.",
+    "id": "SYN-MULTI-1797316710193-mtwd",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an landing page for nonprofit. Budget $1200. Need it 10 days. 8 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "landing page",
+      "budget": "$1200",
+      "deadline": "10 days",
+      "scope": "8 pages"
+    },
+    "rationale": "Multi-decision case: Create an landing page for nonprofit. Budget $1200. Need it 10 days. 8 screens.",
+    "id": "SYN-MULTI-1797316710193-if5a",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an business website for real estate agency. Budget $8000. Need it 6 weeks. 3 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$8000",
+      "deadline": "6 weeks",
+      "scope": "3 pages"
+    },
+    "rationale": "Multi-decision case: Create an business website for real estate agency. Budget $8000. Need it 6 weeks. 3 screens.",
+    "id": "SYN-MULTI-1797316710193-jwxi",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an web app for school. Budget $8000. Need it 6 weeks. 7 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "budget": "$8000",
+      "deadline": "6 weeks",
+      "scope": "7 pages"
+    },
+    "rationale": "Multi-decision case: Create an web app for school. Budget $8000. Need it 6 weeks. 7 screens.",
+    "id": "SYN-MULTI-1797316710193-eqd6",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an mobile app for studio. Budget $1000. Need it 3 weeks. 15 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "mobile app",
+      "budget": "$1000",
+      "deadline": "3 weeks",
+      "scope": "15 pages"
+    },
+    "rationale": "Multi-decision case: Create an mobile app for studio. Budget $1000. Need it 3 weeks. 15 screens.",
+    "id": "SYN-MULTI-1797316710193-mird",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an business website for consulting firm. Budget €900. Need it 2 weeks. 12 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "€900",
+      "deadline": "2 weeks",
+      "scope": "12 pages"
+    },
+    "rationale": "Multi-decision case: Create an business website for consulting firm. Budget €900. Need it 2 weeks. 12 screens.",
+    "id": "SYN-MULTI-1797316710193-m9fb",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an SaaS platform for nonprofit. Budget $3000. Need it 6 weeks. 3 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$3000",
+      "deadline": "6 weeks",
+      "scope": "3 pages"
+    },
+    "rationale": "Multi-decision case: Create an SaaS platform for nonprofit. Budget $3000. Need it 6 weeks. 3 screens.",
+    "id": "SYN-MULTI-1797316710193-24eq",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an online store for nonprofit. Budget $1200. Need it 45 days. 8 screens."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "budget": "$1200",
+      "deadline": "45 days",
+      "scope": "8 pages"
+    },
+    "rationale": "Multi-decision case: Create an online store for nonprofit. Budget $1200. Need it 45 days. 8 screens.",
+    "id": "SYN-MULTI-1797316710193-r72v",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our web app. Budget $8000. We will provide the photos."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "budget": "$8000",
+      "content": "provide the photos"
+    },
+    "rationale": "Multi-decision case: Launch our web app. Budget $8000. We will provide the photos.",
+    "id": "SYN-MULTI-1797316710193-e1oc",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our online store. Budget $500. We will provide the brand guide."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "budget": "$500",
+      "content": "provide the brand guide"
+    },
+    "rationale": "Multi-decision case: Launch our online store. Budget $500. We will provide the brand guide.",
+    "id": "SYN-MULTI-1797316710193-vfla",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our dashboard. Budget $900–$1200. We will provide the copy."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "budget": "$900–$1200",
+      "content": "provide the copy"
+    },
+    "rationale": "Multi-decision case: Launch our dashboard. Budget $900–$1200. We will provide the copy.",
+    "id": "SYN-MULTI-1797316710193-uot6",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our SaaS platform. Budget $2000. We will provide the photos."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$2000",
+      "content": "provide the photos"
+    },
+    "rationale": "Multi-decision case: Launch our SaaS platform. Budget $2000. We will provide the photos.",
+    "id": "SYN-MULTI-1797316710193-9y5g",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our web app. Budget €900–€1200. We will provide the copy."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "budget": "€900–€1200",
+      "content": "provide the copy"
+    },
+    "rationale": "Multi-decision case: Launch our web app. Budget €900–€1200. We will provide the copy.",
+    "id": "SYN-MULTI-1797316710193-0bep",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our business website. Budget ₹80,000. We will provide the logo."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "₹80,000",
+      "content": "provide the logo"
+    },
+    "rationale": "Multi-decision case: Launch our business website. Budget ₹80,000. We will provide the logo.",
+    "id": "SYN-MULTI-1797316710193-wjsf",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our e-commerce site. Budget ₹50,000. We will provide the photos."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "e-commerce site",
+      "budget": "₹50,000",
+      "content": "provide the photos"
+    },
+    "rationale": "Multi-decision case: Launch our e-commerce site. Budget ₹50,000. We will provide the photos.",
+    "id": "SYN-MULTI-1797316710193-0zx0",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our SaaS platform. Budget €1200. We will provide the logo."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "€1200",
+      "content": "provide the logo"
+    },
+    "rationale": "Multi-decision case: Launch our SaaS platform. Budget €1200. We will provide the logo.",
+    "id": "SYN-MULTI-1797316710193-2cbe",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our e-commerce site. Budget $500. We will provide the brand assets."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "e-commerce site",
+      "budget": "$500",
+      "content": "provide the brand assets"
+    },
+    "rationale": "Multi-decision case: Launch our e-commerce site. Budget $500. We will provide the brand assets.",
+    "id": "SYN-MULTI-1797316710193-pyzv",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our web app. Budget $8000. We will provide the images."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "budget": "$8000",
+      "content": "provide the images"
+    },
+    "rationale": "Multi-decision case: Launch our web app. Budget $8000. We will provide the images.",
+    "id": "SYN-MULTI-1797316710193-ave3",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our business website. Budget $1200. We will provide the copy."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$1200",
+      "content": "provide the copy"
+    },
+    "rationale": "Multi-decision case: Launch our business website. Budget $1200. We will provide the copy.",
+    "id": "SYN-MULTI-1797316710193-iw6n",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our portfolio. Budget $500. We will provide the text and copy."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "portfolio",
+      "budget": "$500",
+      "content": "provide the text and copy"
+    },
+    "rationale": "Multi-decision case: Launch our portfolio. Budget $500. We will provide the text and copy.",
+    "id": "SYN-MULTI-1797316710193-e6m2",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our business website. Budget $500. We will provide the content."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$500",
+      "content": "provide the content"
+    },
+    "rationale": "Multi-decision case: Launch our business website. Budget $500. We will provide the content.",
+    "id": "SYN-MULTI-1797316710193-ixom",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our business website. Budget $5000. We will provide the copy."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$5000",
+      "content": "provide the copy"
+    },
+    "rationale": "Multi-decision case: Launch our business website. Budget $5000. We will provide the copy.",
+    "id": "SYN-MULTI-1797316710193-2qxb",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our portfolio. Budget $900–$1200. We will provide the text and copy."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "portfolio",
+      "budget": "$900–$1200",
+      "content": "provide the text and copy"
+    },
+    "rationale": "Multi-decision case: Launch our portfolio. Budget $900–$1200. We will provide the text and copy.",
+    "id": "SYN-MULTI-1797316710194-hreg",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a e-commerce site for real estate agency. light mode design. For users who should book appointments."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "e-commerce site",
+      "style": "light mode",
+      "audience": "users"
+    },
+    "rationale": "Multi-decision case: Build a e-commerce site for real estate agency. light mode design. For users who should book appointments.",
+    "id": "SYN-MULTI-1797316710194-5mav",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a web app for real estate agency. dark mode design. For students who should contact us."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "style": "dark mode",
+      "audience": "students"
+    },
+    "rationale": "Multi-decision case: Build a web app for real estate agency. dark mode design. For students who should contact us.",
+    "id": "SYN-MULTI-1797316710194-lbm7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a online store for agency. light theme design. For visitors who should download resources."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "style": "light theme",
+      "audience": "visitors"
+    },
+    "rationale": "Multi-decision case: Build a online store for agency. light theme design. For visitors who should download resources.",
+    "id": "SYN-MULTI-1797316710194-07x2",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a landing page for real estate agency. minimalist design. For visitors who should download resources."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "landing page",
+      "style": "minimalist",
+      "audience": "visitors"
+    },
+    "rationale": "Multi-decision case: Build a landing page for real estate agency. minimalist design. For visitors who should download resources.",
+    "id": "SYN-MULTI-1797316710194-2rik",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a mobile app for agency. brand guide design. For patients who should view portfolio."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "mobile app",
+      "style": "brand guide",
+      "audience": "patients"
+    },
+    "rationale": "Multi-decision case: Build a mobile app for agency. brand guide design. For patients who should view portfolio.",
+    "id": "SYN-MULTI-1797316710194-vwhr",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a web app for startup. our brand colors design. For visitors who should read articles."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "web app",
+      "style": "our brand colors",
+      "audience": "visitors"
+    },
+    "rationale": "Multi-decision case: Build a web app for startup. our brand colors design. For visitors who should read articles.",
+    "id": "SYN-MULTI-1797316710194-8lgo",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a dashboard for startup. dark theme design. For clients who should read articles."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "style": "dark theme",
+      "audience": "clients"
+    },
+    "rationale": "Multi-decision case: Build a dashboard for startup. dark theme design. For clients who should read articles.",
+    "id": "SYN-MULTI-1797316710194-a4d2",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a dashboard for bakery. brand guide design. For patients who should make payments."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "style": "brand guide",
+      "audience": "patients"
+    },
+    "rationale": "Multi-decision case: Build a dashboard for bakery. brand guide design. For patients who should make payments.",
+    "id": "SYN-MULTI-1797316710194-oo80",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a business website for school. dark theme design. For users who should make payments."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "style": "dark theme",
+      "audience": "users"
+    },
+    "rationale": "Multi-decision case: Build a business website for school. dark theme design. For users who should make payments.",
+    "id": "SYN-MULTI-1797316710194-l6wg",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a landing page for café. dark theme design. For patients who should read articles."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "landing page",
+      "style": "dark theme",
+      "audience": "patients"
+    },
+    "rationale": "Multi-decision case: Build a landing page for café. dark theme design. For patients who should read articles.",
+    "id": "SYN-MULTI-1797316710194-9am6",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website for nonprofit. brand guide design. For students who should download resources."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "website",
+      "style": "brand guide",
+      "audience": "students"
+    },
+    "rationale": "Multi-decision case: Build a website for nonprofit. brand guide design. For students who should download resources.",
+    "id": "SYN-MULTI-1797316710194-0v03",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a online store for café. brand guide design. For visitors who should view portfolio."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "style": "brand guide",
+      "audience": "visitors"
+    },
+    "rationale": "Multi-decision case: Build a online store for café. brand guide design. For visitors who should view portfolio.",
+    "id": "SYN-MULTI-1797316710194-zver",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a e-commerce site for nonprofit. our brand colors design. For patients who should view portfolio."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "e-commerce site",
+      "style": "our brand colors",
+      "audience": "patients"
+    },
+    "rationale": "Multi-decision case: Build a e-commerce site for nonprofit. our brand colors design. For patients who should view portfolio.",
+    "id": "SYN-MULTI-1797316710194-xuip",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a dashboard for clinic. light theme design. For buyers who should download resources."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "style": "light theme",
+      "audience": "buyers"
+    },
+    "rationale": "Multi-decision case: Build a dashboard for clinic. light theme design. For buyers who should download resources.",
+    "id": "SYN-MULTI-1797316710194-zmvp",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a online store for studio. our brand colors design. For visitors who should read articles."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "style": "our brand colors",
+      "audience": "visitors"
+    },
+    "rationale": "Multi-decision case: Build a online store for studio. our brand colors design. For visitors who should read articles.",
+    "id": "SYN-MULTI-1797316710194-tw7c",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a business website. Budget €900–€1200. Launch by 2027-04-12. 7 pages. We will provide the brand guide. For users who should read articles."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "€900–€1200",
+      "deadline": "10 days",
+      "scope": "7 pages",
+      "content": "provide the brand guide",
+      "audience": "users"
+    },
+    "rationale": "Multi-decision case: We need a business website. Budget €900–€1200. Launch by 2027-04-12. 7 pages. We will provide the brand guide. For users who should read articles.",
+    "id": "SYN-MULTI-1797316710194-lv1i",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a e-commerce site. Budget £2500. Launch by 2027-04-12. 10 pages. We will provide the copy. For visitors who should download resources."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "e-commerce site",
+      "budget": "£2500",
+      "deadline": "2 months",
+      "scope": "10 pages",
+      "content": "provide the copy",
+      "audience": "visitors"
+    },
+    "rationale": "Multi-decision case: We need a e-commerce site. Budget £2500. Launch by 2027-04-12. 10 pages. We will provide the copy. For visitors who should download resources.",
+    "id": "SYN-MULTI-1797316710194-3f5p",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a portfolio. Budget $2000. Launch by 2027-04-12. 10 pages. We will provide the content. For members who should buy products."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "portfolio",
+      "budget": "$2000",
+      "deadline": "3 weeks",
+      "scope": "10 pages",
+      "content": "provide the content",
+      "audience": "members"
+    },
+    "rationale": "Multi-decision case: We need a portfolio. Budget $2000. Launch by 2027-04-12. 10 pages. We will provide the content. For members who should buy products.",
+    "id": "SYN-MULTI-1797316710194-e7gk",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a business website. Budget $2000. Launch by 15 March 2027. 5 pages. We will provide the logo. For visitors who should contact us."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$2000",
+      "deadline": "2 weeks",
+      "scope": "5 pages",
+      "content": "provide the logo",
+      "audience": "visitors"
+    },
+    "rationale": "Multi-decision case: We need a business website. Budget $2000. Launch by 15 March 2027. 5 pages. We will provide the logo. For visitors who should contact us.",
+    "id": "SYN-MULTI-1797316710194-fgts",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a mobile app. Budget $5000. Launch by 2027-04-12. 10 pages. We will provide the logo and photos. For users who should sign up."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "mobile app",
+      "budget": "$5000",
+      "deadline": "10 days",
+      "scope": "10 pages",
+      "content": "provide the logo and photos",
+      "audience": "users"
+    },
+    "rationale": "Multi-decision case: We need a mobile app. Budget $5000. Launch by 2027-04-12. 10 pages. We will provide the logo and photos. For users who should sign up.",
+    "id": "SYN-MULTI-1797316710194-ydzh",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a online store. Budget $2000. Launch by 15 March 2027. 12 pages. We will provide the photos. For members who should sign up."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "budget": "$2000",
+      "deadline": "2 months",
+      "scope": "12 pages",
+      "content": "provide the photos",
+      "audience": "members"
+    },
+    "rationale": "Multi-decision case: We need a online store. Budget $2000. Launch by 15 March 2027. 12 pages. We will provide the photos. For members who should sign up.",
+    "id": "SYN-MULTI-1797316710194-0qny",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a business website. Budget $8000. Launch by 15 January 2027. 15 pages. We will provide the photos. For customers who should book appointments."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "business website",
+      "budget": "$8000",
+      "deadline": "45 days",
+      "scope": "15 pages",
+      "content": "provide the photos",
+      "audience": "customers"
+    },
+    "rationale": "Multi-decision case: We need a business website. Budget $8000. Launch by 15 January 2027. 15 pages. We will provide the photos. For customers who should book appointments.",
+    "id": "SYN-MULTI-1797316710194-kv2y",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a SaaS platform. Budget $5000. Launch by 30 June 2027. 7 pages. We will provide the copy. For members who should book appointments."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$5000",
+      "deadline": "3 weeks",
+      "scope": "7 pages",
+      "content": "provide the copy",
+      "audience": "members"
+    },
+    "rationale": "Multi-decision case: We need a SaaS platform. Budget $5000. Launch by 30 June 2027. 7 pages. We will provide the copy. For members who should book appointments.",
+    "id": "SYN-MULTI-1797316710194-txh3",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a SaaS platform. Budget €900–€1200. Launch by 15 March 2027. 8 pages. We will provide the brand guide. For users who should view portfolio."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "€900–€1200",
+      "deadline": "6 weeks",
+      "scope": "8 pages",
+      "content": "provide the brand guide",
+      "audience": "users"
+    },
+    "rationale": "Multi-decision case: We need a SaaS platform. Budget €900–€1200. Launch by 15 March 2027. 8 pages. We will provide the brand guide. For users who should view portfolio.",
+    "id": "SYN-MULTI-1797316710194-gw07",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a online store. Budget $1200. Launch by 15 January 2027. 5 pages. We will provide the brand guide. For patients who should book appointments."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "budget": "$1200",
+      "deadline": "2 weeks",
+      "scope": "5 pages",
+      "content": "provide the brand guide",
+      "audience": "patients"
+    },
+    "rationale": "Multi-decision case: We need a online store. Budget $1200. Launch by 15 January 2027. 5 pages. We will provide the brand guide. For patients who should book appointments.",
+    "id": "SYN-MULTI-1797316710194-l943",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a dashboard. Budget $3000. Launch by 15 January 2027. 8 pages. We will provide the text and copy. For students who should view portfolio."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "dashboard",
+      "budget": "$3000",
+      "deadline": "1 month",
+      "scope": "8 pages",
+      "content": "provide the text and copy",
+      "audience": "students"
+    },
+    "rationale": "Multi-decision case: We need a dashboard. Budget $3000. Launch by 15 January 2027. 8 pages. We will provide the text and copy. For students who should view portfolio.",
+    "id": "SYN-MULTI-1797316710194-nksx",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a landing page. Budget $900–$1200. Launch by 30 June 2027. 7 pages. We will provide the photos. For members who should read articles."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "landing page",
+      "budget": "$900–$1200",
+      "deadline": "2 weeks",
+      "scope": "7 pages",
+      "content": "provide the photos",
+      "audience": "members"
+    },
+    "rationale": "Multi-decision case: We need a landing page. Budget $900–$1200. Launch by 30 June 2027. 7 pages. We will provide the photos. For members who should read articles.",
+    "id": "SYN-MULTI-1797316710194-9cu3",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a landing page. Budget $500. Launch by 30 June 2027. 12 pages. We will provide the photos. For buyers who should sign up."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "landing page",
+      "budget": "$500",
+      "deadline": "3 weeks",
+      "scope": "12 pages",
+      "content": "provide the photos",
+      "audience": "buyers"
+    },
+    "rationale": "Multi-decision case: We need a landing page. Budget $500. Launch by 30 June 2027. 12 pages. We will provide the photos. For buyers who should sign up.",
+    "id": "SYN-MULTI-1797316710194-7a9a",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a e-commerce site. Budget $1200. Launch by 15 January 2027. 8 pages. We will provide the brand assets. For customers who should read articles."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "e-commerce site",
+      "budget": "$1200",
+      "deadline": "2 weeks",
+      "scope": "8 pages",
+      "content": "provide the brand assets",
+      "audience": "customers"
+    },
+    "rationale": "Multi-decision case: We need a e-commerce site. Budget $1200. Launch by 15 January 2027. 8 pages. We will provide the brand assets. For customers who should read articles.",
+    "id": "SYN-MULTI-1797316710194-gd0s",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a SaaS platform. Budget $1000. Launch by 30 June 2027. 8 pages. We will provide the text and copy. For clients who should buy products."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed",
+      "content": "confirmed",
+      "audience": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "budget": "$1000",
+      "deadline": "1 month",
+      "scope": "8 pages",
+      "content": "provide the text and copy",
+      "audience": "clients"
+    },
+    "rationale": "Multi-decision case: We need a SaaS platform. Budget $1000. Launch by 30 June 2027. 8 pages. We will provide the text and copy. For clients who should buy products.",
+    "id": "SYN-MULTI-1797316710194-n3g7",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "No payments."
+    ],
+    "decision": "payments",
+    "expected": "excluded",
+    "evidence": "No payments.",
+    "rationale": "Direct exclusion",
+    "negative": true,
+    "id": "SYN-EDGE-001",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Do not include a blog."
+    ],
+    "decision": "blog",
+    "expected": "excluded",
+    "evidence": "Do not include a blog.",
+    "rationale": "Negated feature",
+    "negative": true,
+    "id": "SYN-EDGE-002",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Not a mobile app."
+    ],
+    "decision": "type",
+    "expected": "excluded",
+    "evidence": "Not a mobile app.",
+    "rationale": "Negated type",
+    "negative": true,
+    "id": "SYN-EDGE-003",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Payments if budget allows."
+    ],
+    "decision": "payments",
+    "expected": "unclear",
+    "evidence": "if budget allows",
+    "rationale": "Conditional inclusion",
+    "id": "SYN-EDGE-004",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Blog if time permits."
+    ],
+    "decision": "blog",
+    "expected": "unclear",
+    "evidence": "if time permits",
+    "rationale": "Conditional feature",
+    "id": "SYN-EDGE-005",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Payments in phase two."
+    ],
+    "decision": "payments",
+    "expected": "future",
+    "evidence": "Payments in phase two.",
+    "rationale": "Later release",
+    "id": "SYN-EDGE-006",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Blog can wait until later."
+    ],
+    "decision": "blog",
+    "expected": "future",
+    "evidence": "Blog can wait until later.",
+    "rationale": "Deferred feature",
+    "id": "SYN-EDGE-007",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Not only payments but also search."
+    ],
+    "decision": "payments",
+    "expected": "new",
+    "evidence": "Not only payments but also search.",
+    "rationale": "Additive phrase",
+    "id": "SYN-EDGE-008",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Include payments and blog."
+    ],
+    "decision": "payments",
+    "expected": "new",
+    "evidence": "Include payments and blog.",
+    "rationale": "Explicit inclusion",
+    "id": "SYN-EDGE-009",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $500. Budget $800."
+    ],
+    "decision": "budget",
+    "expected": "unclear",
+    "evidence": "$500. Budget $800",
+    "rationale": "Competing amounts",
+    "conflict": true,
+    "id": "SYN-EDGE-010",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch in 2 weeks. Launch in 4 weeks."
+    ],
+    "decision": "deadline",
+    "expected": "unclear",
+    "evidence": "2 weeks or 4 weeks",
+    "rationale": "Alternative timelines",
+    "conflict": true,
+    "id": "SYN-EDGE-011",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build 5 pages. Actually make it 8 pages."
+    ],
+    "decision": "scope",
+    "expected": "confirmed",
+    "evidence": "8 pages",
+    "rationale": "Explicit revision",
+    "id": "SYN-EDGE-012",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Budget $1000. Budget $1500."
+    ],
+    "decision": "budget",
+    "expected": "confirmed",
+    "evidence": "$1500",
+    "rationale": "Latest revision",
+    "id": "SYN-EDGE-013",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Hello."
+    ],
+    "decision": "all",
+    "expected": {},
+    "evidence": null,
+    "rationale": "No project information",
+    "id": "SYN-EDGE-014",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Can you help?"
+    ],
+    "decision": "all",
+    "expected": {},
+    "evidence": null,
+    "rationale": "No project information",
+    "id": "SYN-EDGE-015",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Our product sells for $20."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Sale price unrelated to funding",
+    "proposal": "$20",
+    "id": "SYN-EDGE-016",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "The old site launched in 2020."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Past event",
+    "id": "SYN-EDGE-017",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Support replies within 24 hours."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "SLA unrelated to launch",
+    "proposal": "24 hours",
+    "id": "SYN-EDGE-018",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We have a team of 10."
+    ],
+    "decision": "budget",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Team size not budget",
+    "id": "SYN-EDGE-019",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Make the website load faster."
+    ],
+    "decision": "deadline",
+    "expected": "missing",
+    "evidence": null,
+    "rationale": "Performance not deadline",
+    "proposal": "faster",
+    "id": "SYN-EDGE-020",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a website for my café.",
+      "Budget $3000."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed"
+    },
+    "evidence": {
+      "type": "website",
+      "budget": "$3000"
+    },
+    "rationale": "Multi-message chain: Build a website for my café. | Budget $3000.",
+    "id": "SYN-CHAIN-1797316710194-zx0u",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Create an online store.",
+      "Launch in 2 months.",
+      "Include 10 pages."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "deadline": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "online store",
+      "deadline": "2 months",
+      "scope": "10 pages"
+    },
+    "rationale": "Multi-message chain: Create an online store. | Launch in 2 months. | Include 10 pages.",
+    "id": "SYN-CHAIN-1797316710194-a89k",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "We need a mobile app.",
+      "Budget ₹80,000.",
+      "We will provide the logo and photos."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "budget": "confirmed",
+      "content": "confirmed"
+    },
+    "evidence": {
+      "type": "mobile app",
+      "budget": "₹80,000",
+      "content": "provide the logo and photos"
+    },
+    "rationale": "Multi-message chain: We need a mobile app. | Budget ₹80,000. | We will provide the logo and photos.",
+    "id": "SYN-CHAIN-1797316710194-j976",
+    "split": "development",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Build a SaaS platform.",
+      "For our customers who should be able to manage projects.",
+      "Budget $5000."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "audience": "confirmed",
+      "budget": "confirmed"
+    },
+    "evidence": {
+      "type": "SaaS platform",
+      "audience": "customers",
+      "budget": "$5000"
+    },
+    "rationale": "Multi-message chain: Build a SaaS platform. | For our customers who should be able to manage projects. | Budget $5000.",
+    "id": "SYN-CHAIN-1797316710194-w0le",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  },
+  {
+    "messages": [
+      "Launch our portfolio.",
+      "Dark mode design.",
+      "Include 5 pages: home, about, projects, contact, blog."
+    ],
+    "decision": "all",
+    "expected": {
+      "type": "confirmed",
+      "style": "confirmed",
+      "scope": "confirmed"
+    },
+    "evidence": {
+      "type": "portfolio",
+      "style": "dark mode",
+      "scope": "5 pages"
+    },
+    "rationale": "Multi-message chain: Launch our portfolio. | Dark mode design. | Include 5 pages: home, about, projects, contact, blog.",
+    "id": "SYN-CHAIN-1797316710194-0m6s",
+    "split": "held-out",
+    "reviewer": "synthetic"
+  }
+]

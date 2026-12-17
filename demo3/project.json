@@ -1,0 +1,1681 @@
+{
+  "schema": 2,
+  "id": "74d9e235-fa22-4bd5-8bcb-feed6ab55166",
+  "name": "Orchid Studio",
+  "archived": false,
+  "versions": [
+    {
+      "risk": "87/100",
+      "readiness": "12% · Not ready",
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build a modern website quickly.",
+          "replies": [],
+          "changes": [],
+          "conflicts": []
+        },
+        "result": {
+          "text": "Build a modern website quickly.",
+          "notice": null,
+          "candidates": [
+            {
+              "id": "style-keywords-8",
+              "category": "style",
+              "proposedValue": "modern",
+              "proposedStatus": "unclear",
+              "quote": "modern",
+              "start": 8,
+              "end": 14,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 8,
+                "end": 14
+              }
+            },
+            {
+              "id": "deadline-keywords-23",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 23,
+              "end": 30,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 23,
+                "end": 30
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "unclear",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 0,
+            "unclear": 2,
+            "missing": 5
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 87,
+            "weighted": 13,
+            "total": 15,
+            "band": "High",
+            "advice": "Do not quote yet"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [],
+        "answers": {}
+      },
+      "id": 1,
+      "date": "2026-12-13T12:11:47.970Z",
+      "approved": false,
+      "approver": ""
+    },
+    {
+      "risk": "37/100",
+      "readiness": "65% · Nearly ready",
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build a modern website quickly.",
+          "replies": [
+            {
+              "n": 1,
+              "text": "Budget ₹50,000. Launch within six weeks. I need five pages and a contact form.",
+              "newScope": [],
+              "futureScope": [],
+              "excludedScope": []
+            }
+          ],
+          "changes": [
+            {
+              "id": "r1-deadline",
+              "reply": 1,
+              "decision": "deadline",
+              "label": "Deadline",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "unclear",
+                "quote": "quickly",
+                "match": "exact",
+                "source": "keywords",
+                "evidence": {
+                  "strength": "Weak evidence",
+                  "reason": "The source leaves this decision open.",
+                  "conflicts": [],
+                  "start": 23
+                }
+              },
+              "after": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "confirmed",
+                "quote": "within six weeks",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 23
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-scope",
+              "reply": 1,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "five pages",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 48
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-budget",
+              "reply": 1,
+              "decision": "budget",
+              "label": "Budget",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "confirmed",
+                "quote": "Budget ₹50,000",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 0
+                }
+              },
+              "undone": false
+            }
+          ],
+          "conflicts": []
+        },
+        "result": {
+          "text": "Build a modern website quickly.",
+          "notice": null,
+          "candidates": [
+            {
+              "id": "style-keywords-8",
+              "category": "style",
+              "proposedValue": "modern",
+              "proposedStatus": "unclear",
+              "quote": "modern",
+              "start": 8,
+              "end": 14,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 8,
+                "end": 14
+              }
+            },
+            {
+              "id": "deadline-keywords-23",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 23,
+              "end": 30,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 23,
+                "end": 30
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "unclear",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 0,
+            "unclear": 2,
+            "missing": 5
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 87,
+            "weighted": 13,
+            "total": 15,
+            "band": "High",
+            "advice": "Do not quote yet"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [
+          {
+            "id": "deadline",
+            "label": "Deadline",
+            "text": "within six weeks",
+            "original": "within six weeks",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "scope",
+            "label": "Scope",
+            "text": "five pages",
+            "original": "five pages",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "budget",
+            "label": "Budget",
+            "text": "Budget ₹50,000",
+            "original": "Budget ₹50,000",
+            "done": false,
+            "manual": false,
+            "edited": false
+          }
+        ],
+        "answers": {}
+      },
+      "id": 2,
+      "date": "2026-12-13T12:11:47.985Z",
+      "approved": true,
+      "approver": "Demo reviewer"
+    },
+    {
+      "risk": "37/100",
+      "readiness": "65% · Nearly ready",
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build a modern website quickly.",
+          "replies": [
+            {
+              "n": 1,
+              "text": "Budget ₹50,000. Launch within six weeks. I need five pages and a contact form.",
+              "newScope": [],
+              "futureScope": [],
+              "excludedScope": []
+            },
+            {
+              "n": 2,
+              "text": "Also add payments and an admin dashboard.",
+              "newScope": [
+                {
+                  "id": "admin",
+                  "label": "Admin dashboard",
+                  "quote": "admin dashboard",
+                  "why": "An admin area needs login, stored data and a second interface to build and test.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "payments",
+                  "label": "Online payments",
+                  "quote": "payments",
+                  "why": "Payments add a gateway integration, security checks, refunds and failure handling.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                }
+              ],
+              "futureScope": [],
+              "excludedScope": []
+            }
+          ],
+          "changes": [
+            {
+              "id": "r1-deadline",
+              "reply": 1,
+              "decision": "deadline",
+              "label": "Deadline",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "unclear",
+                "quote": "quickly",
+                "match": "exact",
+                "source": "keywords",
+                "evidence": {
+                  "strength": "Weak evidence",
+                  "reason": "The source leaves this decision open.",
+                  "conflicts": [],
+                  "start": 23
+                }
+              },
+              "after": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "confirmed",
+                "quote": "within six weeks",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 23
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-scope",
+              "reply": 1,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "five pages",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 48
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-budget",
+              "reply": 1,
+              "decision": "budget",
+              "label": "Budget",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "confirmed",
+                "quote": "Budget ₹50,000",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 0
+                }
+              },
+              "undone": false
+            }
+          ],
+          "conflicts": []
+        },
+        "result": {
+          "text": "Build a modern website quickly.",
+          "notice": null,
+          "candidates": [
+            {
+              "id": "style-keywords-8",
+              "category": "style",
+              "proposedValue": "modern",
+              "proposedStatus": "unclear",
+              "quote": "modern",
+              "start": 8,
+              "end": 14,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 8,
+                "end": 14
+              }
+            },
+            {
+              "id": "deadline-keywords-23",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 23,
+              "end": 30,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 23,
+                "end": 30
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "unclear",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 0,
+            "unclear": 2,
+            "missing": 5
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 87,
+            "weighted": 13,
+            "total": 15,
+            "band": "High",
+            "advice": "Do not quote yet"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [
+          {
+            "id": "deadline",
+            "label": "Deadline",
+            "text": "within six weeks",
+            "original": "within six weeks",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "scope",
+            "label": "Scope",
+            "text": "five pages",
+            "original": "five pages",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "budget",
+            "label": "Budget",
+            "text": "Budget ₹50,000",
+            "original": "Budget ₹50,000",
+            "done": false,
+            "manual": false,
+            "edited": false
+          }
+        ],
+        "answers": {}
+      },
+      "id": 3,
+      "date": "2026-12-13T12:11:47.992Z",
+      "approved": false,
+      "approver": ""
+    },
+    {
+      "risk": "37/100",
+      "readiness": "65% · Nearly ready",
+      "state": {
+        "loop": {
+          "base": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "original": "Build a modern website quickly.",
+          "replies": [
+            {
+              "n": 1,
+              "text": "Budget ₹50,000. Launch within six weeks. I need five pages and a contact form.",
+              "newScope": [],
+              "futureScope": [],
+              "excludedScope": []
+            },
+            {
+              "n": 2,
+              "text": "Also add payments and an admin dashboard.",
+              "newScope": [
+                {
+                  "id": "admin",
+                  "label": "Admin dashboard",
+                  "quote": "admin dashboard",
+                  "why": "An admin area needs login, stored data and a second interface to build and test.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                },
+                {
+                  "id": "payments",
+                  "label": "Online payments",
+                  "quote": "payments",
+                  "why": "Payments add a gateway integration, security checks, refunds and failure handling.",
+                  "kind": "new",
+                  "reversesExclusion": false
+                }
+              ],
+              "futureScope": [],
+              "excludedScope": []
+            },
+            {
+              "n": 3,
+              "text": "Actually, the budget is ₹40,000. Payments can wait until phase two.",
+              "newScope": [],
+              "futureScope": [
+                {
+                  "id": "payments",
+                  "label": "Online payments",
+                  "quote": "Payments",
+                  "why": "Payments add a gateway integration, security checks, refunds and failure handling.",
+                  "kind": "future",
+                  "reversesExclusion": false
+                }
+              ],
+              "excludedScope": []
+            }
+          ],
+          "changes": [
+            {
+              "id": "r1-deadline",
+              "reply": 1,
+              "decision": "deadline",
+              "label": "Deadline",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "unclear",
+                "quote": "quickly",
+                "match": "exact",
+                "source": "keywords",
+                "evidence": {
+                  "strength": "Weak evidence",
+                  "reason": "The source leaves this decision open.",
+                  "conflicts": [],
+                  "start": 23
+                }
+              },
+              "after": {
+                "id": "deadline",
+                "label": "Deadline",
+                "status": "confirmed",
+                "quote": "within six weeks",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 23
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-scope",
+              "reply": 1,
+              "decision": "scope",
+              "label": "Scope",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "scope",
+                "label": "Scope",
+                "status": "confirmed",
+                "quote": "five pages",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 48
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r1-budget",
+              "reply": 1,
+              "decision": "budget",
+              "label": "Budget",
+              "kind": "resolved",
+              "cue": null,
+              "delta": null,
+              "before": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "missing",
+                "quote": null,
+                "text": "To be confirmed",
+                "evidence": {
+                  "strength": "Unsupported",
+                  "reason": "No verified source span.",
+                  "conflicts": [],
+                  "start": null
+                }
+              },
+              "after": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "confirmed",
+                "quote": "Budget ₹50,000",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 0
+                }
+              },
+              "undone": false
+            },
+            {
+              "id": "r3-budget",
+              "reply": 3,
+              "decision": "budget",
+              "label": "Budget",
+              "kind": "changed",
+              "cue": "Actually",
+              "delta": "-₹10,000",
+              "before": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "confirmed",
+                "quote": "Budget ₹50,000",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 0
+                }
+              },
+              "after": {
+                "id": "budget",
+                "label": "Budget",
+                "status": "confirmed",
+                "quote": "budget is ₹40,000",
+                "match": "exact",
+                "source": "reply",
+                "evidence": {
+                  "strength": "Strong evidence",
+                  "reason": "Source wording and category passed the specificity and context checks.",
+                  "conflicts": [],
+                  "start": 14
+                }
+              },
+              "undone": false
+            }
+          ],
+          "conflicts": []
+        },
+        "result": {
+          "text": "Build a modern website quickly.",
+          "notice": null,
+          "candidates": [
+            {
+              "id": "style-keywords-8",
+              "category": "style",
+              "proposedValue": "modern",
+              "proposedStatus": "unclear",
+              "quote": "modern",
+              "start": 8,
+              "end": 14,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 8,
+                "end": 14
+              }
+            },
+            {
+              "id": "deadline-keywords-23",
+              "category": "deadline",
+              "proposedValue": "quickly",
+              "proposedStatus": "unclear",
+              "quote": "quickly",
+              "start": 23,
+              "end": 30,
+              "source": "keywords",
+              "numbers": [],
+              "uncertain": true,
+              "qualifier": null,
+              "outcome": "accepted",
+              "conflicts": [],
+              "classification": "unclear",
+              "sourceRef": {
+                "start": 23,
+                "end": 30
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "type",
+              "label": "Type",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "style",
+              "label": "Style",
+              "status": "unclear",
+              "quote": "modern",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 8
+              }
+            },
+            {
+              "id": "deadline",
+              "label": "Deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "match": "exact",
+              "source": "keywords",
+              "evidence": {
+                "strength": "Weak evidence",
+                "reason": "The source leaves this decision open.",
+                "conflicts": [],
+                "start": 23
+              }
+            },
+            {
+              "id": "scope",
+              "label": "Scope",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "budget",
+              "label": "Budget",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "content",
+              "label": "Content and assets",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            },
+            {
+              "id": "audience",
+              "label": "Audience and goal",
+              "status": "missing",
+              "quote": null,
+              "text": "To be confirmed",
+              "evidence": {
+                "strength": "Unsupported",
+                "reason": "No verified source span.",
+                "conflicts": [],
+                "start": null
+              }
+            }
+          ],
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "unclear",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "counts": {
+            "confirmed": 0,
+            "unclear": 2,
+            "missing": 5
+          },
+          "dropped": [],
+          "droppedCount": 0,
+          "risk": {
+            "score": 87,
+            "weighted": 13,
+            "total": 15,
+            "band": "High",
+            "advice": "Do not quote yet"
+          }
+        },
+        "settings": {
+          "currency": "INR",
+          "rate": 900
+        },
+        "items": [
+          {
+            "id": "deadline",
+            "label": "Deadline",
+            "text": "within six weeks",
+            "original": "within six weeks",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "scope",
+            "label": "Scope",
+            "text": "five pages",
+            "original": "five pages",
+            "done": false,
+            "manual": false,
+            "edited": false
+          },
+          {
+            "id": "budget",
+            "label": "Budget",
+            "text": "budget is ₹40,000",
+            "original": "budget is ₹40,000",
+            "done": false,
+            "manual": false,
+            "edited": false
+          }
+        ],
+        "answers": {}
+      },
+      "id": 4,
+      "date": "2026-12-13T12:11:48.007Z",
+      "approved": false,
+      "approver": ""
+    }
+  ]
+}

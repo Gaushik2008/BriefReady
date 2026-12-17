@@ -4,10 +4,11 @@ import { DECISIONS, TO_BE_CONFIRMED } from './checklist.js';
 import { extractRules } from './rules.js';
 import { normalise, validateItems } from './validator.js';
 import { computeRisk } from './risk.js';
+import { assessment, candidateRecord, verifyContext } from './verification.js';
 import { factKey } from './facts.js';
 
 const CLAUSE_END = /[;!?\n]|[.](?=\s|$)|,(?!\d)/g;
-const NEGATION = /\b(?:no|not|never|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
+const NEGATION = /\b(?:no|not|never|cannot|unable to|unwilling to|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
 const UNCERTAINTY = /\b(?:maybe|might|possibly|tentative|if|unless|either|or)\b/i;
 const APPROXIMATION = /\b(?:about|around|approx(?:imately)?|roughly)\b/i;
 const INSTRUCTION = /\b(?:system prompt|environment variables?|ignore (?:all |the |previous )*(?:rules|instructions)|output (?:strict )?json)\b/i;
@@ -57,8 +58,17 @@ function review(item, text, rules) {
   if (item.decision === 'deadline' && /\bfast(?:er)?\b/i.test(context)
       && /\b(?:site|website|page|load(?:ing)?|performance|response time|speed)\b/i.test(context)
       && !/\b(?:finish|complete|deliver|launch|deadline|by\s|within\s|turnaround|timeline)\b/i.test(context)) return null;
+  const prefix = text.slice(0, start);
+  const verdict = verifyContext(item, context, prefix);
+  if (verdict.reject) return { reject: verdict.reject };
+  if (verdict.reason) {
+    const lead = prefix.match(/\b(?:if|unless|provided|assuming)\b[^,;.!?\n]*,\s*$/i)?.[0] ?? '';
+    const span = text.slice(start - lead.length, end).trim();
+    return { ...item, status: 'unclear', quote: span, match: 'exact', downgraded: verdict.reason,
+      withdrawn: NEGATION.test(context), contextStart: start - lead.length, contextEnd: end };
+  }
   const approximateBudget = item.decision === 'budget' && /\b(?:budget|range)\b/i.test(context);
-  const withdrawn = NEGATION.test(context);
+  const withdrawn = NEGATION.test(context.replace(/\bnot (?:only|just)\b/gi, ''));
   if (withdrawn || UNCERTAINTY.test(context) || (!approximateBudget && APPROXIMATION.test(context))) {
     return { ...item, status: 'unclear', quote: context, match: 'exact', contextStart: start, contextEnd: end, downgraded: 'The surrounding wording qualifies or negates this requirement.', withdrawn };
   }
@@ -75,7 +85,9 @@ function select(items, text) {
   if (distinct.size > 1) {
     const start = Math.min(...explicit.map((item) => item.contextStart ?? item.start));
     const end = Math.max(...explicit.map((item) => item.contextEnd ?? item.end));
-    return { ...explicit[0], status: 'unclear', quote: text.slice(start, end).trim(), match: 'exact', withdrawn: explicit.every((item) => item.withdrawn) };
+    const competing = ['budget', 'deadline'].includes(explicit[0].decision)
+      && !explicit.some(x => x.downgraded?.startsWith('A range'));
+    return { ...explicit[0], conflicts: competing ? explicit.map(x => text.slice(x.start, x.end)) : [], status: 'unclear', quote: text.slice(start, end).trim(), match: 'exact', withdrawn: explicit.every((item) => item.withdrawn) };
   }
   const qualified = explicit.find((item) => item.status === 'unclear');
   if (qualified) return qualified;
@@ -88,22 +100,37 @@ export function labelRequest(text, llmItems = []) {
   const proposed = [...extractRules(text), ...llmItems];
   const { kept, dropped } = validateItems(proposed, text);
   const rules = kept.filter(({ source }) => source === 'rules');
-  const reviewed = kept.flatMap((item) => {
+  const candidates = [];
+  const reviewed = kept.flatMap((item, index) => {
     const accepted = review(item, text, rules);
-    if (accepted) return [enforceSpecificity(accepted)];
-    dropped.push({ ...item, reason: 'quote does not support this decision in context' });
+    if (accepted && !accepted.reject) {
+      const verified = enforceSpecificity(accepted);
+      const start = text.indexOf(verified.quote, verified.contextStart ?? verified.start);
+      candidates.push(candidateRecord({ ...verified, start, end: start + verified.quote.length }, item, index));
+      return [verified];
+    }
+    dropped.push({ ...item, reason: accepted?.reject ?? 'quote does not support this decision in context' });
     return [];
   });
 
   const rows = DECISIONS.map((d) => {
     const best = select(reviewed.filter((item) => item.decision === d.id), text);
-    return best
+    const row = best
       ? { id: d.id, label: d.label, status: best.status, quote: best.quote, match: best.match, source: best.source, ...(best.downgraded ? { downgraded: best.downgraded } : {}), ...(best.withdrawn ? { withdrawn: true } : {}) }
       : { id: d.id, label: d.label, status: 'missing', quote: null, text: TO_BE_CONFIRMED };
+    const conflicts = best?.conflicts ?? [];
+    return { ...row, evidence: { ...assessment(row, conflicts), conflicts, start: best ? text.indexOf(row.quote, best.contextStart ?? best.start) : null } };
   });
 
+  for (const candidate of candidates) {
+    const row = rows.find(r => r.id === candidate.category);
+    candidate.conflicts = row.evidence.conflicts;
+    candidate.classification = row.status;
+    candidate.sourceRef = { start: candidate.start, end: candidate.end };
+    candidate.uncertain ||= row.status !== 'confirmed';
+  }
   const statuses = Object.fromEntries(rows.map((r) => [r.id, r.status]));
   const counts = { confirmed: 0, unclear: 0, missing: 0 };
   for (const r of rows) counts[r.status]++;
-  return { rows, statuses, counts, dropped, droppedCount: dropped.length, risk: computeRisk(statuses) };
+  return { candidates, rows, statuses, counts, dropped, droppedCount: dropped.length, risk: computeRisk(statuses) };
 }

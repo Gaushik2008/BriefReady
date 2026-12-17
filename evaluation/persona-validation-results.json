@@ -1,0 +1,1347 @@
+{
+  "timestamp": "2026-12-15T06:45:57.156Z",
+  "personas": [
+    {
+      "persona": "freelance_dev",
+      "name": "Freelance Developer (5+ years)",
+      "testCases": [
+        {
+          "input": "Build a website for my café. Budget $3000. Launch in 3 weeks.",
+          "analysisTimeMs": 13,
+          "statuses": {
+            "type": "missing",
+            "style": "missing",
+            "deadline": "confirmed",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 2,
+          "questions": 5,
+          "readings": 0,
+          "projectType": "website",
+          "topicsFound": 0,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": true,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 2,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 60,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $3000",
+              "source": "rules"
+            },
+            {
+              "decision": "deadline",
+              "status": "confirmed",
+              "quote": "in 3 weeks",
+              "source": "rules"
+            }
+          ],
+          "sampleQuestions": [
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Scope: Which pages, screens or features should be included in the first release?\n2. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n3. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n4. Style: Can you share a design you like and tell me what you like about it?\n5. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        },
+        {
+          "input": "Create an online store. Budget $5000. Need 10 pages. We will provide photos.",
+          "analysisTimeMs": 3,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "confirmed",
+            "budget": "confirmed",
+            "content": "confirmed",
+            "audience": "missing"
+          },
+          "decisionsFound": 4,
+          "questions": 3,
+          "readings": 0,
+          "projectType": "ecommerce",
+          "topicsFound": 0,
+          "topicQuestions": 7,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": true,
+            "hasType": true,
+            "confirmedCount": 4,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 40,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $5000",
+              "source": "rules"
+            },
+            {
+              "decision": "scope",
+              "status": "confirmed",
+              "quote": "10 pages",
+              "source": "rules"
+            },
+            {
+              "decision": "content",
+              "status": "confirmed",
+              "quote": "We will provide photos",
+              "source": "keywords"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "online store",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?",
+            "Style: Can you share a design you like and tell me what you like about it?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n3. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        },
+        {
+          "input": "We need a mobile app for nurses. Budget $15000. Launch in 2 months.",
+          "analysisTimeMs": 1,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "confirmed",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 3,
+          "questions": 4,
+          "readings": 0,
+          "projectType": "mobile",
+          "topicsFound": 0,
+          "topicQuestions": 7,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": true,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 3,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 53,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $15000",
+              "source": "rules"
+            },
+            {
+              "decision": "deadline",
+              "status": "confirmed",
+              "quote": "in 2 months",
+              "source": "rules"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "mobile app",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Scope: Which pages, screens or features should be included in the first release?\n2. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n3. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n4. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        }
+      ],
+      "summary": {
+        "totalCases": 3,
+        "avgAnalysisTime": 5,
+        "decisionsFound": 9,
+        "questionsGenerated": 12,
+        "readingsGenerated": 0,
+        "riskAssessed": 3,
+        "feasibilityEstimated": 3,
+        "issues": [
+          "Generic \"website\" not typed",
+          "Audience questions could be more specific"
+        ],
+        "strengths": [
+          "Fast analysis (<50ms)",
+          "Clear scope questions",
+          "Risk identification"
+        ]
+      }
+    },
+    {
+      "persona": "agency_pm",
+      "name": "Agency Project Manager (10+ projects)",
+      "testCases": [
+        {
+          "input": "Build a SaaS platform for logistics. Budget €20000. Launch in 3 months. Need user roles, dashboard, reports.",
+          "analysisTimeMs": 4,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "confirmed",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 3,
+          "questions": 4,
+          "readings": 0,
+          "projectType": "saas",
+          "topicsFound": 2,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": true,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 3,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 53,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget €20000",
+              "source": "rules"
+            },
+            {
+              "decision": "deadline",
+              "status": "confirmed",
+              "quote": "in 3 months",
+              "source": "rules"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "SaaS platform",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Scope: Which pages, screens or features should be included in the first release?\n2. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n3. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n4. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        },
+        {
+          "input": "Redesign our landing page. Budget $8000. Ship in 4 weeks. Dark mode design. For customers who should sign up.",
+          "analysisTimeMs": 1,
+          "statuses": {
+            "type": "confirmed",
+            "style": "confirmed",
+            "deadline": "confirmed",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "unclear"
+          },
+          "decisionsFound": 5,
+          "questions": 3,
+          "readings": 1,
+          "projectType": "landing",
+          "topicsFound": 1,
+          "topicQuestions": 4,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": true,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 5,
+            "estimatedComplexity": "high"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 40,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $8000",
+              "source": "rules"
+            },
+            {
+              "decision": "deadline",
+              "status": "confirmed",
+              "quote": "in 4 weeks",
+              "source": "rules"
+            },
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "Dark mode",
+              "source": "rules"
+            },
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "Dark mode",
+              "source": "keywords"
+            },
+            {
+              "decision": "audience",
+              "status": "unclear",
+              "quote": "customers",
+              "source": "keywords"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "landing page",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Scope: Which pages, screens or features should be included in the first release?\n2. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n3. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n\nThank you!"
+        },
+        {
+          "input": "Create a portfolio for my studio. Budget $4000. Include 5 pages. We will provide all copy and images.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "confirmed",
+            "budget": "confirmed",
+            "content": "confirmed",
+            "audience": "missing"
+          },
+          "decisionsFound": 4,
+          "questions": 3,
+          "readings": 0,
+          "projectType": "portfolio",
+          "topicsFound": 1,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": true,
+            "hasType": true,
+            "confirmedCount": 4,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 40,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $4000",
+              "source": "rules"
+            },
+            {
+              "decision": "scope",
+              "status": "confirmed",
+              "quote": "5 pages",
+              "source": "rules"
+            },
+            {
+              "decision": "content",
+              "status": "confirmed",
+              "quote": "We will provide all copy and images",
+              "source": "keywords"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "portfolio",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?",
+            "Style: Can you share a design you like and tell me what you like about it?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n3. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        }
+      ],
+      "summary": {
+        "totalCases": 3,
+        "avgAnalysisTime": 2,
+        "decisionsFound": 12,
+        "questionsGenerated": 10,
+        "readingsGenerated": 1,
+        "riskAssessed": 3,
+        "feasibilityEstimated": 3,
+        "issues": [
+          "Budget range handling",
+          "Estimation calibration needed"
+        ],
+        "strengths": [
+          "Feasibility indicators",
+          "Project type detection",
+          "Topic checklists"
+        ]
+      }
+    },
+    {
+      "persona": "solo_freelancer",
+      "name": "Solo Freelancer (New, Building Portfolio)",
+      "testCases": [
+        {
+          "input": "Build a modern website quickly.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "unclear",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 2,
+          "questions": 7,
+          "readings": 2,
+          "projectType": "website",
+          "topicsFound": 0,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": false,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 0,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 87,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "style",
+              "status": "unclear",
+              "quote": "modern",
+              "source": "keywords"
+            },
+            {
+              "decision": "deadline",
+              "status": "unclear",
+              "quote": "quickly",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Budget: What budget range have you set for this project?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Budget: What budget range have you set for this project?\n4. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n5. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n6. Style: You said \"modern\": can you share a design you like and tell me what you like about it?\n7. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        },
+        {
+          "input": "Make an app for my business.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 0,
+          "questions": 7,
+          "readings": 0,
+          "projectType": "unknown",
+          "topicsFound": 0,
+          "topicQuestions": 0,
+          "feasibility": {
+            "hasBudget": false,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 0,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 100,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Budget: What budget range have you set for this project?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Budget: What budget range have you set for this project?\n4. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n5. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n6. Style: Can you share a design you like and tell me what you like about it?\n7. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        },
+        {
+          "input": "Need a landing page for my course.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 1,
+          "questions": 6,
+          "readings": 0,
+          "projectType": "landing",
+          "topicsFound": 0,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": false,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 1,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 93,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "landing page",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Budget: What budget range have you set for this project?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Budget: What budget range have you set for this project?\n4. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n5. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n6. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        }
+      ],
+      "summary": {
+        "totalCases": 3,
+        "avgAnalysisTime": 0,
+        "decisionsFound": 3,
+        "questionsGenerated": 20,
+        "readingsGenerated": 2,
+        "riskAssessed": 3,
+        "feasibilityEstimated": 3,
+        "issues": [
+          "Vague inputs yield minimal guidance",
+          "Could suggest more starter questions"
+        ],
+        "strengths": [
+          "Educational readings",
+          "Clear question prioritization",
+          "Instant feedback"
+        ]
+      }
+    },
+    {
+      "persona": "tech_lead",
+      "name": "Technical Lead (Enterprise)",
+      "testCases": [
+        {
+          "input": "Integrate AI into our existing workflow. Budget $25000. Need chatbot for customer support.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 1,
+          "questions": 6,
+          "readings": 0,
+          "projectType": "ai",
+          "topicsFound": 2,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 1,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 80,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $25000",
+              "source": "rules"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Style: Can you share a design you like and tell me what you like about it?\n6. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        },
+        {
+          "input": "Build an e-commerce website. Budget $15000. Payments with Stripe. Shipping integration. Inventory tracking.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 2,
+          "questions": 5,
+          "readings": 0,
+          "projectType": "ecommerce",
+          "topicsFound": 3,
+          "topicQuestions": 7,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 2,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 73,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $15000",
+              "source": "rules"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "e-commerce website",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        },
+        {
+          "input": "Create a dashboard for our sales team. Budget $12000. Real-time data. Role-based access.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 2,
+          "questions": 5,
+          "readings": 0,
+          "projectType": "saas",
+          "topicsFound": 2,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 2,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 73,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $12000",
+              "source": "rules"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "dashboard",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        }
+      ],
+      "summary": {
+        "totalCases": 3,
+        "avgAnalysisTime": 0,
+        "decisionsFound": 5,
+        "questionsGenerated": 16,
+        "readingsGenerated": 0,
+        "riskAssessed": 3,
+        "feasibilityEstimated": 3,
+        "issues": [
+          "AI integration detection limited",
+          "Architecture fit not assessed"
+        ],
+        "strengths": [
+          "Dependency topics",
+          "Technical risk factors",
+          "Integration detection"
+        ]
+      }
+    },
+    {
+      "persona": "client_founder",
+      "name": "Client/Startup Founder (Non-technical)",
+      "testCases": [
+        {
+          "input": "I want a website like Airbnb but for pet sitting. Budget $10000. Launch ASAP.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "missing",
+            "deadline": "unclear",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 2,
+          "questions": 6,
+          "readings": 1,
+          "projectType": "website",
+          "topicsFound": 0,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 1,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 70,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $10000",
+              "source": "rules"
+            },
+            {
+              "decision": "deadline",
+              "status": "unclear",
+              "quote": "ASAP",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Style: Can you share a design you like and tell me what you like about it?\n6. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        },
+        {
+          "input": "Build an app where people can book fitness classes. Budget flexible. Need it modern and clean.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "unclear",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 2,
+          "questions": 7,
+          "readings": 2,
+          "projectType": "unknown",
+          "topicsFound": 0,
+          "topicQuestions": 0,
+          "feasibility": {
+            "hasBudget": false,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 0,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 87,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "style",
+              "status": "unclear",
+              "quote": "modern",
+              "source": "keywords"
+            },
+            {
+              "decision": "budget",
+              "status": "unclear",
+              "quote": "Budget flexible",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Budget: What budget range have you set for this project?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Budget: What budget range have you set for this project?\n4. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n5. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n6. Style: You said \"modern\": can you share a design you like and tell me what you like about it?\n7. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        },
+        {
+          "input": "Create a platform for freelance designers. Budget $20000. Users should find work.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 1,
+          "questions": 6,
+          "readings": 0,
+          "projectType": "unknown",
+          "topicsFound": 0,
+          "topicQuestions": 0,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 1,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 80,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $20000",
+              "source": "rules"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Style: Can you share a design you like and tell me what you like about it?\n6. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        }
+      ],
+      "summary": {
+        "totalCases": 3,
+        "avgAnalysisTime": 0,
+        "decisionsFound": 5,
+        "questionsGenerated": 19,
+        "readingsGenerated": 3,
+        "riskAssessed": 3,
+        "feasibilityEstimated": 3,
+        "issues": [
+          "Technical terms in questions",
+          "Could simplify feasibility language"
+        ],
+        "strengths": [
+          "Plain language output",
+          "Client brief generation",
+          "Visual risk meter"
+        ]
+      }
+    },
+    {
+      "persona": "designer",
+      "name": "UI/UX Designer (Freelance)",
+      "testCases": [
+        {
+          "input": "Redesign our website. Dark mode and light mode. We will provide the logo and brand guide.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "unclear",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "confirmed",
+            "audience": "missing"
+          },
+          "decisionsFound": 2,
+          "questions": 5,
+          "readings": 0,
+          "projectType": "website",
+          "topicsFound": 0,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": false,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 6,
+            "estimatedComplexity": "high"
+          },
+          "riskLevel": "High",
+          "riskScore": 83,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "Dark mode",
+              "source": "rules"
+            },
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "light mode",
+              "source": "rules"
+            },
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "Dark mode",
+              "source": "keywords"
+            },
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "light mode",
+              "source": "keywords"
+            },
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "brand guide",
+              "source": "keywords"
+            },
+            {
+              "decision": "content",
+              "status": "confirmed",
+              "quote": "We will provide the logo and brand guide",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Budget: What budget range have you set for this project?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Budget: What budget range have you set for this project?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        },
+        {
+          "input": "Build a beautiful portfolio. Minimalist style. We have photos ready. For visitors who should contact us.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "unclear",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "missing",
+            "content": "confirmed",
+            "audience": "unclear"
+          },
+          "decisionsFound": 4,
+          "questions": 4,
+          "readings": 2,
+          "projectType": "portfolio",
+          "topicsFound": 1,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": false,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 3,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "High",
+          "riskScore": 70,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "style",
+              "status": "unclear",
+              "quote": "beautiful",
+              "source": "keywords"
+            },
+            {
+              "decision": "style",
+              "status": "confirmed",
+              "quote": "Minimalist",
+              "source": "keywords"
+            },
+            {
+              "decision": "content",
+              "status": "confirmed",
+              "quote": "We have photos",
+              "source": "keywords"
+            },
+            {
+              "decision": "audience",
+              "status": "unclear",
+              "quote": "visitors",
+              "source": "keywords"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "portfolio",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Budget: What budget range have you set for this project?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Budget: What budget range have you set for this project?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n\nThank you!"
+        },
+        {
+          "input": "Create a landing page for our product. Modern attractive design. Need hero, features, testimonials, pricing, FAQ.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "unclear",
+            "deadline": "missing",
+            "scope": "unclear",
+            "budget": "missing",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 3,
+          "questions": 5,
+          "readings": 1,
+          "projectType": "landing",
+          "topicsFound": 1,
+          "topicQuestions": 5,
+          "feasibility": {
+            "hasBudget": false,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 3,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "High",
+          "riskScore": 80,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "style",
+              "status": "unclear",
+              "quote": "Modern",
+              "source": "keywords"
+            },
+            {
+              "decision": "scope",
+              "status": "confirmed",
+              "quote": "testimonials, pricing, FAQ",
+              "source": "keywords"
+            },
+            {
+              "decision": "scope",
+              "status": "confirmed",
+              "quote": "testimonials",
+              "source": "keywords"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "landing page",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Budget: What budget range have you set for this project?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Budget: What budget range have you set for this project?\n3. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Style: You said \"Modern\": can you share a design you like and tell me what you like about it?\n\nThank you!"
+        }
+      ],
+      "summary": {
+        "totalCases": 3,
+        "avgAnalysisTime": 0,
+        "decisionsFound": 9,
+        "questionsGenerated": 14,
+        "readingsGenerated": 3,
+        "riskAssessed": 3,
+        "feasibilityEstimated": 3,
+        "issues": [
+          "Subjective style terms not captured",
+          "Design system topics missing"
+        ],
+        "strengths": [
+          "Style detection (dark/light/minimalist)",
+          "Asset ownership tracking",
+          "Content questions"
+        ]
+      }
+    },
+    {
+      "persona": "sales_consultant",
+      "name": "Sales Consultant (Pre-sales)",
+      "testCases": [
+        {
+          "input": "We need a CRM for our sales team. Budget $30000. Launch in 6 weeks. Integrate with Salesforce.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "confirmed",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 3,
+          "questions": 4,
+          "readings": 0,
+          "projectType": "saas",
+          "topicsFound": 0,
+          "topicQuestions": 7,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": true,
+            "hasScope": false,
+            "hasType": true,
+            "confirmedCount": 3,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 53,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $30000",
+              "source": "rules"
+            },
+            {
+              "decision": "deadline",
+              "status": "confirmed",
+              "quote": "in 6 weeks",
+              "source": "rules"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "CRM",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Scope: Which pages, screens or features should be included in the first release?\n2. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n3. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n4. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        },
+        {
+          "input": "Build a customer portal. Budget $25000. Need login, dashboard, ticket system. For clients who should view orders.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "confirmed",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "confirmed",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "unclear"
+          },
+          "decisionsFound": 4,
+          "questions": 4,
+          "readings": 1,
+          "projectType": "saas",
+          "topicsFound": 2,
+          "topicQuestions": 6,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": true,
+            "hasType": true,
+            "confirmedCount": 3,
+            "estimatedComplexity": "medium"
+          },
+          "riskLevel": "Medium",
+          "riskScore": 47,
+          "riskAdvice": "Ask first",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $25000",
+              "source": "rules"
+            },
+            {
+              "decision": "scope",
+              "status": "confirmed",
+              "quote": "login",
+              "source": "keywords"
+            },
+            {
+              "decision": "audience",
+              "status": "unclear",
+              "quote": "clients",
+              "source": "keywords"
+            },
+            {
+              "decision": "type",
+              "status": "confirmed",
+              "quote": "portal",
+              "source": "keywords"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?",
+            "Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n3. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n4. Style: Can you share a design you like and tell me what you like about it?\n\nThank you!"
+        },
+        {
+          "input": "Create a marketplace for vendors. Budget $50000. Multi-vendor. Payments. Shipping. Reviews.",
+          "analysisTimeMs": 0,
+          "statuses": {
+            "type": "missing",
+            "style": "missing",
+            "deadline": "missing",
+            "scope": "missing",
+            "budget": "confirmed",
+            "content": "missing",
+            "audience": "missing"
+          },
+          "decisionsFound": 1,
+          "questions": 6,
+          "readings": 0,
+          "projectType": "unknown",
+          "topicsFound": 0,
+          "topicQuestions": 0,
+          "feasibility": {
+            "hasBudget": true,
+            "hasDeadline": false,
+            "hasScope": false,
+            "hasType": false,
+            "confirmedCount": 1,
+            "estimatedComplexity": "low"
+          },
+          "riskLevel": "High",
+          "riskScore": 80,
+          "riskAdvice": "Do not quote yet",
+          "notice": null,
+          "candidates": [
+            {
+              "decision": "budget",
+              "status": "confirmed",
+              "quote": "Budget $50000",
+              "source": "rules"
+            }
+          ],
+          "sampleQuestions": [
+            "Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?",
+            "Scope: Which pages, screens or features should be included in the first release?",
+            "Content and assets: Do you already have the text, logo and photos, or should I create or source them?"
+          ],
+          "formattedQuestions": "Hi, a few quick questions before I send a quote:\n\n1. Deadline: By what date must this be live, and is that date fixed (an event, a launch) or flexible?\n2. Scope: Which pages, screens or features should be included in the first release?\n3. Content and assets: Do you already have the text, logo and photos, or should I create or source them?\n4. Audience and goal: Who will use it, and what should a visitor do on it: call, book, buy?\n5. Style: Can you share a design you like and tell me what you like about it?\n6. Type: What kind of project is this: for example a website, an online store, an app?\n\nThank you!"
+        }
+      ],
+      "summary": {
+        "totalCases": 3,
+        "avgAnalysisTime": 0,
+        "decisionsFound": 8,
+        "questionsGenerated": 14,
+        "readingsGenerated": 1,
+        "riskAssessed": 3,
+        "feasibilityEstimated": 3,
+        "issues": [
+          "Multi-message conversation handling",
+          "Proposal-ready output formatting"
+        ],
+        "strengths": [
+          "Instant analysis",
+          "Professional brief output",
+          "Qualification signals"
+        ]
+      }
+    }
+  ],
+  "overall": {
+    "avgAnalysisTime": 1,
+    "totalDecisions": 51,
+    "totalQuestions": 105,
+    "totalReadings": 10,
+    "personasTested": 7,
+    "testCasesPerPersona": 3
+  }
+}

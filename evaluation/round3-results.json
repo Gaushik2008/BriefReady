@@ -1,0 +1,3051 @@
+{
+  "baseline": "52148e5",
+  "node": "v22.13.1",
+  "round2": [
+    {
+      "id": "R3-001",
+      "split": "development",
+      "ms": 25.908432999999988,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-002",
+      "split": "development",
+      "ms": 7.840644000000026,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "online store"
+        }
+      ]
+    },
+    {
+      "id": "R3-003",
+      "split": "development",
+      "ms": 1.4118679999999983,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "mobile app"
+        }
+      ]
+    },
+    {
+      "id": "R3-004",
+      "split": "held-out",
+      "ms": 0.5180909999999983,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": false,
+        "Unsupported confirmations/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "SaaS"
+        }
+      ]
+    },
+    {
+      "id": "R3-005",
+      "split": "development",
+      "ms": 0.779927999999984,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "portfolio"
+        }
+      ]
+    },
+    {
+      "id": "R3-006",
+      "split": "development",
+      "ms": 0.3405599999999822,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "landing page"
+        }
+      ]
+    },
+    {
+      "id": "R3-007",
+      "split": "development",
+      "ms": 0.2792829999999924,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": false,
+        "Unsupported confirmations/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "e-commerce"
+        }
+      ]
+    },
+    {
+      "id": "R3-008",
+      "split": "held-out",
+      "ms": 0.23833099999998808,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "web app"
+        }
+      ]
+    },
+    {
+      "id": "R3-009",
+      "split": "development",
+      "ms": 0.295125999999982,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Missing recall/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-010",
+      "split": "development",
+      "ms": 0.3508980000000008,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Missing recall/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-011",
+      "split": "development",
+      "ms": 0.10315599999998426,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Missing recall/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-012",
+      "split": "held-out",
+      "ms": 0.20225300000001312,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": false,
+        "Missing recall/type": false,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": false,
+        "Unsupported confirmations/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "dashboard"
+        }
+      ]
+    },
+    {
+      "id": "R3-013",
+      "split": "development",
+      "ms": 14.942677000000003,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget ₹50,000"
+        }
+      ]
+    },
+    {
+      "id": "R3-014",
+      "split": "development",
+      "ms": 1.679598999999996,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "$1200"
+        }
+      ]
+    },
+    {
+      "id": "R3-015",
+      "split": "development",
+      "ms": 2.8226259999999854,
+      "checks": {
+        "Conflict agreement": false,
+        "Agreement/budget": false,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [
+        "budget"
+      ],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget €900–€1200"
+        }
+      ]
+    },
+    {
+      "id": "R3-016",
+      "split": "held-out",
+      "ms": 0.5854040000000111,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": false,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "$500 and $800"
+        }
+      ]
+    },
+    {
+      "id": "R3-017",
+      "split": "development",
+      "ms": 0.34125499999998965,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget £2,500"
+        }
+      ]
+    },
+    {
+      "id": "R3-018",
+      "split": "development",
+      "ms": 37.16686999999999,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "budget ₹60,000"
+        }
+      ]
+    },
+    {
+      "id": "R3-019",
+      "split": "development",
+      "ms": 1.7272260000000017,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "budget is $3000"
+        }
+      ]
+    },
+    {
+      "id": "R3-020",
+      "split": "held-out",
+      "ms": 1.2598950000000002,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [
+        "budget"
+      ],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $500"
+        }
+      ]
+    },
+    {
+      "id": "R3-021",
+      "split": "development",
+      "ms": 2.139293000000009,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $1000"
+        }
+      ]
+    },
+    {
+      "id": "R3-022",
+      "split": "development",
+      "ms": 0.2793000000000063,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $400"
+        }
+      ]
+    },
+    {
+      "id": "R3-023",
+      "split": "development",
+      "ms": 0.23926799999998138,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [
+        "budget"
+      ],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget $500. Budget $900"
+        }
+      ]
+    },
+    {
+      "id": "R3-024",
+      "split": "held-out",
+      "ms": 0.17872300000001928,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget is flexible"
+        }
+      ]
+    },
+    {
+      "id": "R3-025",
+      "split": "development",
+      "ms": 0.20144899999999666,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Maybe $800 if approved"
+        }
+      ]
+    },
+    {
+      "id": "R3-026",
+      "split": "development",
+      "ms": 0.2864179999999976,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [
+        "budget"
+      ],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget ₹2000 or ₹5000"
+        }
+      ]
+    },
+    {
+      "id": "R3-027",
+      "split": "development",
+      "ms": 0.1644110000000012,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": false,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": false,
+        "Unsupported confirmations/budget": true,
+        "Numeric anchor/budget": true,
+        "Negation": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "$1000"
+        }
+      ]
+    },
+    {
+      "id": "R3-028",
+      "split": "held-out",
+      "ms": 1.866184000000004,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": false,
+        "Missing recall/budget": false,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": false,
+        "Unsupported confirmations/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "$20"
+        }
+      ]
+    },
+    {
+      "id": "R3-029",
+      "split": "development",
+      "ms": 3.3690579999999954,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-030",
+      "split": "development",
+      "ms": 0.20136299999998641,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-031",
+      "split": "development",
+      "ms": 1.095134999999999,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-032",
+      "split": "held-out",
+      "ms": 0.3657259999999951,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "within six weeks"
+        }
+      ]
+    },
+    {
+      "id": "R3-033",
+      "split": "development",
+      "ms": 0.22362300000000346,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 10 days"
+        }
+      ]
+    },
+    {
+      "id": "R3-034",
+      "split": "development",
+      "ms": 0.37096200000002,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "by 15 March 2027"
+        }
+      ]
+    },
+    {
+      "id": "R3-035",
+      "split": "development",
+      "ms": 0.972280000000012,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "Launch by 2027-04-12"
+        }
+      ]
+    },
+    {
+      "id": "R3-036",
+      "split": "held-out",
+      "ms": 0.4022319999999979,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 2 months"
+        }
+      ]
+    },
+    {
+      "id": "R3-037",
+      "split": "development",
+      "ms": 0.5374549999999942,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [
+        "deadline"
+      ],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 3 weeks"
+        }
+      ]
+    },
+    {
+      "id": "R3-038",
+      "split": "development",
+      "ms": 2.6302379999999914,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-039",
+      "split": "development",
+      "ms": 0.12059499999998025,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-040",
+      "split": "held-out",
+      "ms": 1.1018950000000132,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": false,
+        "Missing recall/deadline": false,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": false,
+        "Unsupported confirmations/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "within 24 hours"
+        }
+      ]
+    },
+    {
+      "id": "R3-041",
+      "split": "development",
+      "ms": 0.15096799999997756,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "ASAP"
+        }
+      ]
+    },
+    {
+      "id": "R3-042",
+      "split": "development",
+      "ms": 0.12694799999999873,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "soon"
+        }
+      ]
+    },
+    {
+      "id": "R3-043",
+      "split": "development",
+      "ms": 0.2811800000000062,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [
+        "deadline"
+      ],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "Ship in 2 weeks or 4 weeks"
+        }
+      ]
+    },
+    {
+      "id": "R3-044",
+      "split": "held-out",
+      "ms": 0.16708900000000426,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "5 pages"
+        }
+      ]
+    },
+    {
+      "id": "R3-045",
+      "split": "development",
+      "ms": 0.14979999999999905,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "12 screens"
+        }
+      ]
+    },
+    {
+      "id": "R3-046",
+      "split": "development",
+      "ms": 0.4301360000000045,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "7 pages"
+        }
+      ]
+    },
+    {
+      "id": "R3-047",
+      "split": "development",
+      "ms": 0.15232199999999807,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "8 pages"
+        }
+      ]
+    },
+    {
+      "id": "R3-048",
+      "split": "held-out",
+      "ms": 0.13846599999999398,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/style": true,
+        "Literal evidence/style": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "modern"
+        }
+      ]
+    },
+    {
+      "id": "R3-049",
+      "split": "development",
+      "ms": 0.11898700000000417,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/style": true,
+        "Literal evidence/style": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "clean"
+        }
+      ]
+    },
+    {
+      "id": "R3-050",
+      "split": "development",
+      "ms": 1.1481279999999856,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/style": true,
+        "Literal evidence/style": true
+      },
+      "conflicts": [
+        "style"
+      ],
+      "rows": [
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "dark mode and light mode"
+        }
+      ]
+    },
+    {
+      "id": "R3-051",
+      "split": "development",
+      "ms": 0.21479700000000435,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/content": true,
+        "Literal evidence/content": true,
+        "Confirmed precision/content": true,
+        "Unsupported confirmations/content": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "content",
+          "status": "confirmed",
+          "quote": "We will provide the logo and photos"
+        }
+      ]
+    },
+    {
+      "id": "R3-052",
+      "split": "held-out",
+      "ms": 0.14789600000000291,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/content": true,
+        "Literal evidence/content": true,
+        "Confirmed precision/content": true,
+        "Unsupported confirmations/content": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "content",
+          "status": "confirmed",
+          "quote": "I will supply all copy"
+        }
+      ]
+    },
+    {
+      "id": "R3-053",
+      "split": "development",
+      "ms": 0.07558999999997695,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/audience": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-054",
+      "split": "development",
+      "ms": 0.07582099999999059,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/audience": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-055",
+      "split": "development",
+      "ms": 1.2240570000000162,
+      "checks": {
+        "Payment scope": true,
+        "Negation": true
+      },
+      "conflicts": [],
+      "scope": "excluded",
+      "rows": []
+    },
+    {
+      "id": "R3-056",
+      "split": "held-out",
+      "ms": 0.2828389999999956,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "future",
+      "rows": []
+    },
+    {
+      "id": "R3-057",
+      "split": "development",
+      "ms": 0.3821350000000052,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "new",
+      "rows": []
+    },
+    {
+      "id": "R3-058",
+      "split": "development",
+      "ms": 0.3301739999999995,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "new",
+      "rows": []
+    },
+    {
+      "id": "R3-059",
+      "split": "development",
+      "ms": 0.4666029999999921,
+      "checks": {
+        "Payment scope": true,
+        "Negation": true
+      },
+      "conflicts": [],
+      "scope": "excluded",
+      "rows": []
+    },
+    {
+      "id": "R3-060",
+      "split": "held-out",
+      "ms": 0.19909299999997643,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "future",
+      "rows": []
+    },
+    {
+      "id": "R3-061",
+      "split": "development",
+      "ms": 0.09457999999997924,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-062",
+      "split": "development",
+      "ms": 0.12542300000001205,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-063",
+      "split": "development",
+      "ms": 0.1352850000000103,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-064",
+      "split": "held-out",
+      "ms": 0.48406999999997424,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "Medium",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 3 weeks"
+        },
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "5 pages"
+        },
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $500"
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-065",
+      "split": "development",
+      "ms": 0.20347599999999488,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": false,
+        "Agreement/style": true,
+        "Literal evidence/style": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "modern"
+        },
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "quickly"
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-066",
+      "split": "development",
+      "ms": 0.24342699999999695,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget €900"
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    }
+  ],
+  "round3": [
+    {
+      "id": "R3-001",
+      "split": "development",
+      "ms": 16.561331999999993,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "website"
+        }
+      ]
+    },
+    {
+      "id": "R3-002",
+      "split": "development",
+      "ms": 4.37709000000001,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "online store"
+        }
+      ]
+    },
+    {
+      "id": "R3-003",
+      "split": "development",
+      "ms": 0.5558010000000309,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "mobile app"
+        }
+      ]
+    },
+    {
+      "id": "R3-004",
+      "split": "held-out",
+      "ms": 0.5747499999999945,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "SaaS platform"
+        }
+      ]
+    },
+    {
+      "id": "R3-005",
+      "split": "development",
+      "ms": 0.9721239999999511,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "portfolio"
+        }
+      ]
+    },
+    {
+      "id": "R3-006",
+      "split": "development",
+      "ms": 0.6466869999999858,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "landing page"
+        }
+      ]
+    },
+    {
+      "id": "R3-007",
+      "split": "development",
+      "ms": 0.34735699999998815,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "e-commerce website"
+        }
+      ]
+    },
+    {
+      "id": "R3-008",
+      "split": "held-out",
+      "ms": 0.5639659999999935,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "web app"
+        }
+      ]
+    },
+    {
+      "id": "R3-009",
+      "split": "development",
+      "ms": 0.3434920000000261,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Missing recall/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-010",
+      "split": "development",
+      "ms": 2.4665039999999863,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Missing recall/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-011",
+      "split": "development",
+      "ms": 1.4275749999999903,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Missing recall/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-012",
+      "split": "held-out",
+      "ms": 0.5882690000000252,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/type": true,
+        "Missing recall/type": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-013",
+      "split": "development",
+      "ms": 7.96276899999998,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget ₹50,000"
+        }
+      ]
+    },
+    {
+      "id": "R3-014",
+      "split": "development",
+      "ms": 1.486312000000055,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "$1200"
+        }
+      ]
+    },
+    {
+      "id": "R3-015",
+      "split": "development",
+      "ms": 1.6957350000000133,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": false,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget €900–€1200"
+        }
+      ]
+    },
+    {
+      "id": "R3-016",
+      "split": "held-out",
+      "ms": 1.0714530000000195,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": false,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget is between $500 and $800"
+        }
+      ]
+    },
+    {
+      "id": "R3-017",
+      "split": "development",
+      "ms": 0.32703099999997676,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget £2,500"
+        }
+      ]
+    },
+    {
+      "id": "R3-018",
+      "split": "development",
+      "ms": 4.35997500000002,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "budget ₹60,000"
+        }
+      ]
+    },
+    {
+      "id": "R3-019",
+      "split": "development",
+      "ms": 1.0785170000000335,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "budget is $3000"
+        }
+      ]
+    },
+    {
+      "id": "R3-020",
+      "split": "held-out",
+      "ms": 0.9204940000000192,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [
+        "budget"
+      ],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $500"
+        }
+      ]
+    },
+    {
+      "id": "R3-021",
+      "split": "development",
+      "ms": 0.8663240000000201,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $1000"
+        }
+      ]
+    },
+    {
+      "id": "R3-022",
+      "split": "development",
+      "ms": 0.2907440000000179,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $400"
+        }
+      ]
+    },
+    {
+      "id": "R3-023",
+      "split": "development",
+      "ms": 0.44889899999998306,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [
+        "budget"
+      ],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget $500. Budget $900"
+        }
+      ]
+    },
+    {
+      "id": "R3-024",
+      "split": "held-out",
+      "ms": 0.2467800000000011,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget is flexible"
+        }
+      ]
+    },
+    {
+      "id": "R3-025",
+      "split": "development",
+      "ms": 0.3036180000000286,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Maybe $800 if approved"
+        }
+      ]
+    },
+    {
+      "id": "R3-026",
+      "split": "development",
+      "ms": 0.504918000000032,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true
+      },
+      "conflicts": [
+        "budget"
+      ],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "Budget ₹2000 or ₹5000"
+        }
+      ]
+    },
+    {
+      "id": "R3-027",
+      "split": "development",
+      "ms": 0.26834300000001576,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Numeric anchor/budget": true,
+        "Negation": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "unclear",
+          "quote": "We cannot spend $1000"
+        }
+      ]
+    },
+    {
+      "id": "R3-028",
+      "split": "held-out",
+      "ms": 1.997192000000041,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-029",
+      "split": "development",
+      "ms": 1.4550120000000106,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-030",
+      "split": "development",
+      "ms": 0.16885100000001785,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-031",
+      "split": "development",
+      "ms": 2.9967410000000427,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-032",
+      "split": "held-out",
+      "ms": 0.8876600000000394,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "within six weeks"
+        }
+      ]
+    },
+    {
+      "id": "R3-033",
+      "split": "development",
+      "ms": 0.3315020000000004,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 10 days"
+        }
+      ]
+    },
+    {
+      "id": "R3-034",
+      "split": "development",
+      "ms": 0.5066530000000284,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "by 15 March 2027"
+        }
+      ]
+    },
+    {
+      "id": "R3-035",
+      "split": "development",
+      "ms": 0.7527240000000006,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "Launch by 2027-04-12"
+        }
+      ]
+    },
+    {
+      "id": "R3-036",
+      "split": "held-out",
+      "ms": 0.4273630000000139,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 2 months"
+        }
+      ]
+    },
+    {
+      "id": "R3-037",
+      "split": "development",
+      "ms": 0.5789479999999685,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [
+        "deadline"
+      ],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 3 weeks"
+        }
+      ]
+    },
+    {
+      "id": "R3-038",
+      "split": "development",
+      "ms": 0.47088600000000724,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-039",
+      "split": "development",
+      "ms": 0.2063890000000015,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-040",
+      "split": "held-out",
+      "ms": 0.2964329999999791,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-041",
+      "split": "development",
+      "ms": 0.17741000000000895,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "ASAP"
+        }
+      ]
+    },
+    {
+      "id": "R3-042",
+      "split": "development",
+      "ms": 0.143224000000032,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "soon"
+        }
+      ]
+    },
+    {
+      "id": "R3-043",
+      "split": "development",
+      "ms": 0.3461810000000014,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Numeric anchor/deadline": true
+      },
+      "conflicts": [
+        "deadline"
+      ],
+      "rows": [
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "Ship in 2 weeks or 4 weeks"
+        }
+      ]
+    },
+    {
+      "id": "R3-044",
+      "split": "held-out",
+      "ms": 0.2293269999999552,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "5 pages"
+        }
+      ]
+    },
+    {
+      "id": "R3-045",
+      "split": "development",
+      "ms": 0.1883420000000342,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "12 screens"
+        }
+      ]
+    },
+    {
+      "id": "R3-046",
+      "split": "development",
+      "ms": 0.5001379999999926,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "7 pages"
+        }
+      ]
+    },
+    {
+      "id": "R3-047",
+      "split": "development",
+      "ms": 0.2112849999999753,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "8 pages"
+        }
+      ]
+    },
+    {
+      "id": "R3-048",
+      "split": "held-out",
+      "ms": 0.16091299999999364,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/style": true,
+        "Literal evidence/style": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "modern"
+        }
+      ]
+    },
+    {
+      "id": "R3-049",
+      "split": "development",
+      "ms": 0.14902000000000726,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/style": true,
+        "Literal evidence/style": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "clean"
+        }
+      ]
+    },
+    {
+      "id": "R3-050",
+      "split": "development",
+      "ms": 0.4339160000000106,
+      "checks": {
+        "Conflict agreement": true,
+        "Conflict recall": true,
+        "Agreement/style": true,
+        "Literal evidence/style": true
+      },
+      "conflicts": [
+        "style"
+      ],
+      "rows": [
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "dark mode and light mode"
+        }
+      ]
+    },
+    {
+      "id": "R3-051",
+      "split": "development",
+      "ms": 0.2431930000000193,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/content": true,
+        "Literal evidence/content": true,
+        "Confirmed precision/content": true,
+        "Unsupported confirmations/content": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "content",
+          "status": "confirmed",
+          "quote": "We will provide the logo and photos"
+        }
+      ]
+    },
+    {
+      "id": "R3-052",
+      "split": "held-out",
+      "ms": 0.1768830000000321,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/content": true,
+        "Literal evidence/content": true,
+        "Confirmed precision/content": true,
+        "Unsupported confirmations/content": false
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "content",
+          "status": "confirmed",
+          "quote": "I will supply all copy"
+        }
+      ]
+    },
+    {
+      "id": "R3-053",
+      "split": "development",
+      "ms": 0.16090600000001132,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/audience": true,
+        "Literal evidence/audience": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "audience",
+          "status": "unclear",
+          "quote": "For our customers"
+        }
+      ]
+    },
+    {
+      "id": "R3-054",
+      "split": "development",
+      "ms": 0.16114200000004075,
+      "checks": {
+        "Conflict agreement": true,
+        "Agreement/audience": true,
+        "Literal evidence/audience": true
+      },
+      "conflicts": [],
+      "rows": [
+        {
+          "id": "audience",
+          "status": "unclear",
+          "quote": "students"
+        }
+      ]
+    },
+    {
+      "id": "R3-055",
+      "split": "development",
+      "ms": 0.29766800000004423,
+      "checks": {
+        "Payment scope": true,
+        "Negation": true
+      },
+      "conflicts": [],
+      "scope": "excluded",
+      "rows": []
+    },
+    {
+      "id": "R3-056",
+      "split": "held-out",
+      "ms": 0.21153000000003885,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "future",
+      "rows": []
+    },
+    {
+      "id": "R3-057",
+      "split": "development",
+      "ms": 0.2903009999999995,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "new",
+      "rows": []
+    },
+    {
+      "id": "R3-058",
+      "split": "development",
+      "ms": 0.3248090000000161,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "new",
+      "rows": []
+    },
+    {
+      "id": "R3-059",
+      "split": "development",
+      "ms": 0.23231199999997898,
+      "checks": {
+        "Payment scope": true,
+        "Negation": true
+      },
+      "conflicts": [],
+      "scope": "excluded",
+      "rows": []
+    },
+    {
+      "id": "R3-060",
+      "split": "held-out",
+      "ms": 0.15344299999998157,
+      "checks": {
+        "Payment scope": true
+      },
+      "conflicts": [],
+      "scope": "future",
+      "rows": []
+    },
+    {
+      "id": "R3-061",
+      "split": "development",
+      "ms": 0.08385500000002821,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-062",
+      "split": "development",
+      "ms": 0.08113700000001245,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-063",
+      "split": "development",
+      "ms": 0.0801209999999628,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-064",
+      "split": "held-out",
+      "ms": 0.40579600000000937,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Confirmed precision/deadline": true,
+        "Unsupported confirmations/deadline": false,
+        "Numeric anchor/deadline": true,
+        "Agreement/scope": true,
+        "Literal evidence/scope": true,
+        "Confirmed precision/scope": true,
+        "Unsupported confirmations/scope": false,
+        "Numeric anchor/scope": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "Medium",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "confirmed",
+          "quote": "in 3 weeks"
+        },
+        {
+          "id": "scope",
+          "status": "confirmed",
+          "quote": "5 pages"
+        },
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget $500"
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-065",
+      "split": "development",
+      "ms": 0.24355600000001232,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false,
+        "Agreement/style": true,
+        "Literal evidence/style": true,
+        "Agreement/deadline": true,
+        "Literal evidence/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Missing recall/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "confirmed",
+          "quote": "website"
+        },
+        {
+          "id": "style",
+          "status": "unclear",
+          "quote": "modern"
+        },
+        {
+          "id": "deadline",
+          "status": "unclear",
+          "quote": "quickly"
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "id": "R3-066",
+      "split": "development",
+      "ms": 0.26531300000004876,
+      "checks": {
+        "Risk band": true,
+        "Agreement/type": true,
+        "Missing recall/type": true,
+        "Agreement/style": true,
+        "Missing recall/style": true,
+        "Agreement/deadline": true,
+        "Missing recall/deadline": true,
+        "Agreement/scope": true,
+        "Missing recall/scope": true,
+        "Agreement/budget": true,
+        "Literal evidence/budget": true,
+        "Confirmed precision/budget": true,
+        "Unsupported confirmations/budget": false,
+        "Numeric anchor/budget": true,
+        "Agreement/content": true,
+        "Missing recall/content": true,
+        "Agreement/audience": true,
+        "Missing recall/audience": true
+      },
+      "conflicts": [],
+      "risk": "High",
+      "rows": [
+        {
+          "id": "type",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "style",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "deadline",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "scope",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "budget",
+          "status": "confirmed",
+          "quote": "Budget €900"
+        },
+        {
+          "id": "content",
+          "status": "missing",
+          "quote": null
+        },
+        {
+          "id": "audience",
+          "status": "missing",
+          "quote": null
+        }
+      ]
+    }
+  ]
+}

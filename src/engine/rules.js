@@ -12,8 +12,8 @@ const DATE_CORE =
   `(?:\\d{1,2}${ORD}\\s+(?:of\\s+)?${MONTH}\\b|\\b${MONTH}\\s+\\d{1,2}${ORD}\\b|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{2,4})(?:,?\\s+\\d{4})?`;
 
 const AMOUNT_SUFFIX = '(?:\\s?(?:k|lakhs?|lacs?|crores?|m)\\b)?';
-const MONEY_PRE = `(?:\u20B9|rs\\.?|inr|usd|\\$|\u20AC|\u00A3)\\s?\\d+(?:,\\d+)*(?:\\.\\d+)?${AMOUNT_SUFFIX}`;
-const MONEY_POST = '\\d+(?:,\\d+)*(?:\\.\\d+)?\\s?(?:rupees|ruppees|rupes|rs|inr|usd|dollars|euros|lakhs?|lacs?|crores?)\\b';
+const MONEY_PRE = `(?:\u20B9|rs\\.?|inr|usd|eur|gbp|\\$|\u20AC|\u00A3)\\s?\\d+(?:,\\d+)*(?:\\.\\d+)?${AMOUNT_SUFFIX}`;
+const MONEY_POST = '\\d+(?:,\\d+)*(?:\\.\\d+)?\\s?(?:rupees|ruppees|rupes|rs|inr|usd|eur|gbp|dollars|euros|lakhs?|lacs?|crores?)\\b';
 const BUDGET_LEAD = '(?:budget\\s*(?:of|is|around|about|approx\\.?|:)?\\s*)?';
 
 const RULES = [
