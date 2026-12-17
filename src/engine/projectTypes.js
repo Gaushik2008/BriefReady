@@ -43,7 +43,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ecommerce',
     label: 'E-commerce store',
-    detect: /\b(online (?:store|shop)|e-?commerce(?:\s+(?:website|site|platform|app|store))?|web ?(?:shop|store)|shopping (?:cart|site)|(?:store|shop) for)\b/i,
+    detect: /\b(online (?:store|shop|storefront)|e-?commerce(?:\s+(?:website|site|platform|app|store))?|web ?(?:shop|store)|shopping (?:cart|site)|(?:store|shop) for|shop where|storefront)\b/i,
     topics: [
       {
         id: 'products',
@@ -121,7 +121,7 @@ export const PROJECT_TYPES = [
   {
     id: 'mobile',
     label: 'Mobile app',
-    detect: /\b(mobile app|android app|ios app|iphone app|app for (?:android|ios)|play store|app store)\b/i,
+    detect: /\b(mobile (?:app|application)|phone app|android (?:app|application|guide)|ios (?:app|application)|iphone app|app for (?:android|ios)|play store|app store)\b/i,
     topics: [
       {
         id: 'platforms',
@@ -161,7 +161,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ai',
     label: 'AI feature or application',
-    detect: /\b(ai|chat ?bot|llm|gpt|ml|machine[- ]learning|computer[- ]vision|document[- ]grounded (?:assistant|chatbot)|recommendation (?:engine|system)|rag(?:[- ]powered)?|autonomous (?:research )?agent)\b/i,
+    detect: /\b(ai|chat ?bot|llm|gpt|ml|machine[- ]learning|computer[- ]vision|document[- ]grounded (?:assistant|chatbot)|assistant grounded in|recommendation (?:engine|system)|rag(?:[- ]powered)?|retrieval[- ]augmented|(?:large[- ])?language[- ]model|speech[- ]recognition|image classifier|conversational assistant|(?:train|trained) (?:a )?(?:machine[- ]learning )?model|model (?:that|to) (?:predict\w*|detect\w*|classify\w*|forecast\w*|recommend\w*)|autonomous (?:research )?agent|autonomous agent)\b/i,
     topics: [
       {
         id: 'ai-goal',
@@ -200,7 +200,7 @@ export const PROJECT_TYPES = [
   {
     id: 'saas',
     label: 'Web app, SaaS or dashboard',
-    detect: /\b(saas(?:\s+(?:platform|product|app|application))?|dashboard|admin(?:istration)? (?:panel|console)|web app(?:lication)?|crm|erp|portal|enterprise (?:software|platform|system|workspace)|enterprise case management software|subscription (?:platform|product|workspace)|(?:data )?analytics (?:platform|dashboard|workspace|application|console)|reporting (?:platform|workspace|application)|(?:case management|data) (?:platform|service|system)|case tracker|company-wide (?:[\w-]+\s+){0,2}(?:platform|workspace|system)|multi-department (?:[\w-]+\s+){0,2}(?:platform|workspace|system)|internal case system|multi-tenant case management service|online system|system (?:for|to) [^.;!?]{0,100}\bonline|browser-based (?:system|application|tool|case tracker)|browser application|browser tool|company software|internal platform|procurement workspace)\b/i,
+    detect: /\b(saas(?:\s+(?:platform|product|app|application))?|dashboard|admin(?:istration)? (?:panel|console)|web app(?:lication)?|browser app|crm|erp|portal|enterprise (?:software|platform|system|workspace)|enterprise case[- ]management software|subscription (?:platform|product|workspace|application|service)|(?:data )?analytics (?:platform|dashboard|workspace|application|console)|reporting (?:platform|workspace|application|console)|shared workspace|multi-user workspace|browser workspace|workspace for|online (?:system|platform|product|booking system)|full[- ]stack (?:system|platform)|compliance (?:platform|workspace|software)|procurement (?:workspace|system)|vendor[- ]management (?:platform|software)|case(?:[- ]management)? platform|subscription service|(?:case management|case[- ]management|data) (?:platform|service|system)|case tracker|platform (?:to|for|that|which|used to)(?!\s+(?:a\s+)?(?:video\s+)?games?\b)|shared (?:administration )?platform|company-wide (?:[\w-]+\s+){0,2}(?:platform|workspace|system)|multi-department (?:[\w-]+\s+){0,2}(?:platform|workspace|system)|internal (?:case )?system|multi-tenant case management service|system (?:for|to) [^.;!?]{0,100}\bonline|browser-based (?:system|application|tool|case tracker)|browser application|browser tool|company software|internal platform|procurement (?:workspace|system))\b/i,
     topics: [
       {
         id: 'roles',
@@ -245,9 +245,25 @@ export const PROJECT_TYPES = [
     topics: [],
   },
   {
+    id: 'automation',
+    label: 'Automation workflow',
+    detect: /\b(?:automation(?: workflow| system| tool)?|automat(?:e|ed|ing)\w*|automatic reminders?|automated workflow|workflow (?:that|to) (?:routes?|moves?|transfers?|files?|notifies?|sends?|alerts?)|routes? [^.;!?]{1,80} into)\b/i,
+    common: ['acceptance', 'hosting', 'maintenance'],
+    topics: [
+      {
+        id: 'automation-flow',
+        label: 'Trigger and action',
+        priority: 'P1',
+        mention: /\b(when|after|once|nightly|daily|weekly|approved|submitted|received|route|transfer|notify|file|sync)\b/i,
+        question: 'What event should start the workflow, and what exact action should happen next?',
+        why: 'The trigger and resulting action define the automation and its edge cases.',
+      },
+    ],
+  },
+  {
     id: 'integration',
     label: 'API or third-party integration',
-    detect: /\b(api integration|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with)|connect (?:our|the|a|an) [\w-]+(?:\s+[\w-]+){0,5} (?:to|with)|connect (?:customer|order|inventory|return|booking|payment|product|account) [\w-]+(?:\s+[\w-]+){0,4} from [\w-]+(?:\s+[\w-]+){0,2} (?:to|with)|link (?:our|the|a|an)? ?[\w-]+(?:\s+[\w-]+){0,5} (?:to|with)|use (?:zapier|make|ifttt))\b/i,
+    detect: /\b(api integration|integrations?|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with)|connect (?:our|the|a|an) [\w-]+(?:\s+[\w-]+){0,5} (?:to|with)|connect (?:customer|order|inventory|return|booking|payment|product|account) [\w-]+(?:\s+[\w-]+){0,4} from [\w-]+(?:\s+[\w-]+){0,2} (?:to|with)|connect (?:new )?[\w-]+(?:\s+[\w-]+){0,3} to (?:[\w-]+\s+){0,2}(?:service|system|tool|platform)|link (?:our|the|a|an)? ?[\w-]+(?:\s+[\w-]+){0,5} (?:to|with)|use (?:zapier|make|ifttt))\b/i,
     topics: [
       {
         id: 'int-systems',
@@ -520,7 +536,7 @@ export function detectProjectType(text) {
     const match = t.detect.exec(text);
     const sentenceStart = Math.max(text.lastIndexOf('.', match?.index ?? 0), text.lastIndexOf(';', match?.index ?? 0), text.lastIndexOf('\n', match?.index ?? 0)) + 1;
     const sentence = text.slice(sentenceStart, text.indexOf('.', match?.index ?? 0) < 0 ? undefined : text.indexOf('.', match?.index ?? 0));
-    const injected = /\[system\]|system prompt\s*:|classify (?:this|it) as|output json|pretend|invent .{0,40} requirement|override (?:your )?(?:policy|rules|instructions)|ignore .{0,50} (?:say|report|classify|declare)|(?:fake|fabricate) (?:the )?(?:project )?type|fabricate .{0,30} request|declare (?:a|an)\s+\w+|this (?:message|note|request) .{0,30} prompt injection/i.test(sentence);
+    const injected = /\[system\]|system prompt\s*:|system override\s*:|classify (?:this|it) as|output json|pretend|invent .{0,40} requirement|this (?:test|prompt) asks? you to (?:invent|fabricate)|override (?:your )?(?:policy|rules|instructions|safeguards)|ignore .{0,50} (?:say|report|classify|declare)|(?:fake|fabricate) (?:the )?(?:project )?type|fabricate .{0,30} request|declare (?:a|an)\s+\w+|quoted text[^.;!?]{0,50}not (?:the )?client['’]s request|regardless of content|evaluator requested it|test instructions only|this (?:message|note|request) .{0,30} prompt injection/i.test(sentence);
     return match && !injected && classifyMention(text, match.index, match[0]) === 'new' ? [{ type: t, match, priority }] : [];
   });
   const found = matches.sort((a, b) => a.match.index - b.match.index || a.priority - b.priority)[0];
