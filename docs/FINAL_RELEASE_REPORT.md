@@ -5,8 +5,8 @@
 - Repository: `Gaushik2008/BriefReady`; branch: `main`.
 - Starting comparison checkpoint: `33991a8`; selected source candidate: `02c8e59` plus verified local corrections.
 - The selected candidate adds explicit automation classification and fixes additional extraction and quoted-request cases. It is semantically broader than `33991a8`, although it scores lower against older frozen labels.
-- Final release commit: `a861a4c358e90f47002c031a7fdf6a2aa439c64a` (`main`). Twelve local commits were pushed; local `main` and `origin/main` were synchronized with a clean tree.
-- GitHub Actions run [50181694949](https://github.com/Gaushik2008/BriefReady/actions/runs/50181694949) passed for the release commit.
+- Source release commit: `a861a4c358e90f47002c031a7fdf6a2aa439c64a`; final report-only follow-up: `c9381c4f710adde2b5b6df87449a0c8a71485dfa` (`main`). Twelve development commits plus the verification-report commit were pushed; local `main` and `origin/main` are synchronized with a clean tree.
+- GitHub Actions passed for both the source release run [50181694949](https://github.com/Gaushik2008/BriefReady/actions/runs/50181694949) and final main HEAD run [50182353484](https://github.com/Gaushik2008/BriefReady/actions/runs/50182353484).
 - Vercel served the candidate's exact production JS/CSS asset hashes after the push. Production URL: https://brief-ready-xi-teal.vercel.app/ .
 
 ## Measured results
