@@ -1,0 +1,185 @@
+{
+  "timestamp": "2026-12-15T06:53:01.192Z",
+  "competitiveMatrix": {
+    "matrix": {
+      "BriefReady": {
+        "Instant analysis (no setup)": 3,
+        "Works offline / local-first": 3,
+        "Evidence-based validation (source quotes)": 3,
+        "Structured 7-decision framework": 3,
+        "Feasibility estimation with scenarios": 3,
+        "Scope creep detection": 3,
+        "Client-ready brief output": 3,
+        "Adaptive clarification workflow": 3,
+        "Project persistence & versioning": 3,
+        "Privacy-first (no data upload)": 3,
+        "Freelancer/agency focused": 3,
+        "Free / open source": 3,
+        "AI refinement optional": 2,
+        "Transparent confidence scoring": 3,
+        "Audit trail & conflict detection": 3
+      },
+      "Typeform / Google Forms": {
+        "Instant analysis (no setup)": 0,
+        "Works offline / local-first": 0,
+        "Evidence-based validation (source quotes)": 0,
+        "Structured 7-decision framework": 0,
+        "Feasibility estimation with scenarios": 0,
+        "Scope creep detection": 0,
+        "Client-ready brief output": 1,
+        "Adaptive clarification workflow": 1,
+        "Project persistence & versioning": 1,
+        "Privacy-first (no data upload)": 0,
+        "Freelancer/agency focused": 1,
+        "Free / open source": 1,
+        "AI refinement optional": 0,
+        "Transparent confidence scoring": 0,
+        "Audit trail & conflict detection": 0
+      },
+      "Productboard / Aha!": {
+        "Instant analysis (no setup)": 0,
+        "Works offline / local-first": 0,
+        "Evidence-based validation (source quotes)": 1,
+        "Structured 7-decision framework": 1,
+        "Feasibility estimation with scenarios": 2,
+        "Scope creep detection": 1,
+        "Client-ready brief output": 1,
+        "Adaptive clarification workflow": 1,
+        "Project persistence & versioning": 3,
+        "Privacy-first (no data upload)": 0,
+        "Freelancer/agency focused": 0,
+        "Free / open source": 0,
+        "AI refinement optional": 0,
+        "Transparent confidence scoring": 1,
+        "Audit trail & conflict detection": 1
+      },
+      "Notion / Confluence": {
+        "Instant analysis (no setup)": 0,
+        "Works offline / local-first": 1,
+        "Evidence-based validation (source quotes)": 0,
+        "Structured 7-decision framework": 0,
+        "Feasibility estimation with scenarios": 0,
+        "Scope creep detection": 0,
+        "Client-ready brief output": 1,
+        "Adaptive clarification workflow": 0,
+        "Project persistence & versioning": 3,
+        "Privacy-first (no data upload)": 1,
+        "Freelancer/agency focused": 1,
+        "Free / open source": 1,
+        "AI refinement optional": 1,
+        "Transparent confidence scoring": 0,
+        "Audit trail & conflict detection": 1
+      },
+      "ChatGPT / Claude (direct)": {
+        "Instant analysis (no setup)": 2,
+        "Works offline / local-first": 0,
+        "Evidence-based validation (source quotes)": 0,
+        "Structured 7-decision framework": 0,
+        "Feasibility estimation with scenarios": 0,
+        "Scope creep detection": 0,
+        "Client-ready brief output": 1,
+        "Adaptive clarification workflow": 2,
+        "Project persistence & versioning": 0,
+        "Privacy-first (no data upload)": 0,
+        "Freelancer/agency focused": 0,
+        "Free / open source": 0,
+        "AI refinement optional": 3,
+        "Transparent confidence scoring": 0,
+        "Audit trail & conflict detection": 0
+      },
+      "ScopeMaster / Similar": {
+        "Instant analysis (no setup)": 0,
+        "Works offline / local-first": 0,
+        "Evidence-based validation (source quotes)": 2,
+        "Structured 7-decision framework": 2,
+        "Feasibility estimation with scenarios": 2,
+        "Scope creep detection": 2,
+        "Client-ready brief output": 1,
+        "Adaptive clarification workflow": 1,
+        "Project persistence & versioning": 2,
+        "Privacy-first (no data upload)": 0,
+        "Freelancer/agency focused": 0,
+        "Free / open source": 0,
+        "AI refinement optional": 0,
+        "Transparent confidence scoring": 2,
+        "Audit trail & conflict detection": 2
+      }
+    },
+    "totals": {
+      "BriefReady": 44,
+      "Typeform / Google Forms": 5,
+      "Productboard / Aha!": 12,
+      "Notion / Confluence": 10,
+      "ChatGPT / Claude (direct)": 8,
+      "ScopeMaster / Similar": 16
+    }
+  },
+  "valueProposition": {
+    "singleSentence": "BriefReady turns messy client conversations into structured, evidence-backed project briefs in seconds — so freelancers and agencies can quote accurately, avoid scope creep, and look professional from the first message.",
+    "elevatorPitch": "Freelancers and agencies lose money on every project because clients can't articulate what they need. BriefReady solves this by instantly extracting seven critical decisions from any client message — type, style, deadline, scope, budget, content, audience — with exact quotes as evidence. It then generates prioritized clarification questions, simulates feasibility scenarios (full/MVP/phased), detects scope creep in replies, and produces a client-ready brief. All instantly, locally, with optional AI refinement. No subscriptions, no data upload, no hallucinations.",
+    "messagingHierarchy": {
+      "headline": "From \"I need a website\" to a signed brief in minutes.",
+      "subHeadline": "Evidence-based requirements extraction for freelancers and agencies.",
+      "pillars": [
+        {
+          "title": "Instant Clarity",
+          "description": "Paste any client message. Get seven decisions with exact quotes in <50ms. No API key, no waiting.",
+          "proof": "Deterministic fallback works offline; 308 tests passing."
+        },
+        {
+          "title": "Trust but Verify",
+          "description": "Every decision cites the client's own words. No hallucinations. No invented requirements.",
+          "proof": "Token-span validator with 90% fuzzy match, numeric exact match."
+        },
+        {
+          "title": "Quote with Confidence",
+          "description": "Feasibility engine simulates Full/MVP/Phased scenarios with hours, cost, timeline, and risk.",
+          "proof": "Feature catalogue with 18 categories, dependency graph, budget/timeline fit analysis."
+        },
+        {
+          "title": "Scope Creep Shield",
+          "description": "Reply analysis detects new features, exclusions, deferrals, and conflicts — clause by clause.",
+          "proof": "12-feature keyword lexicon with negation handling and audit trail."
+        },
+        {
+          "title": "Client-Ready Output",
+          "description": "Generate a professional brief (Markdown/PDF) with acceptance criteria, scope boundaries, and client approval section.",
+          "proof": "12-section brief template, print-to-PDF, audit trail included."
+        }
+      ],
+      "differentiators": [
+        "Local-first: your client data never leaves the browser without consent",
+        "Free forever: open source, no per-seat pricing, no vendor lock-in",
+        "Built by freelancers, for freelancers: solves the actual pain points"
+      ]
+    }
+  },
+  "unfairAdvantages": [
+    {
+      "name": "Deterministic Evidence Pipeline",
+      "description": "Seven-decision framework with token-span validation, exact numeric safeguards, and ordered source fragments. Not a prompt — a reproducible algorithm.",
+      "whyHard": "Requires deep understanding of requirements engineering + NLP validation + 308 test cases covering edge cases (negations, conditionals, conflicts, vague quantifiers). Competitors either use LLMs (hallucinate) or forms (no intelligence).",
+      "moat": "Technical + Data (test corpus)"
+    },
+    {
+      "name": "Local-First Architecture with Optional AI",
+      "description": "Works 100% offline via deterministic rules. AI is a refinement layer, not the core. Zero marginal cost per analysis. No API key required for core value.",
+      "whyHard": "Most \"AI tools\" require API keys and fail offline. Building a competent rules-based fallback that covers 80%+ of cases takes years of iteration. BriefReady has 3+ years of refinement.",
+      "moat": "Architectural + Time"
+    },
+    {
+      "name": "Freelancer/Agency Workflow Integration",
+      "description": "Not just analysis — the full workflow: extract → clarify → simulate → detect creep → brief → persist. Built for the actual conversation pattern: client message → freelancer questions → client replies → scope changes → final brief.",
+      "whyHard": "General tools (Notion, Forms, ChatGPT) don't model this workflow. Product tools (Productboard) model product team workflows, not client-facing discovery. The reply loop with audit trail is unique.",
+      "moat": "Workflow + Domain Expertise"
+    }
+  ],
+  "positioning": {
+    "for": "Freelance developers, designers, and small agencies",
+    "who": "struggle with vague client requests, scope creep, and underquoting",
+    "briefready": "is an AI-assisted requirements extraction tool",
+    "that": "instantly structures client conversations into evidence-backed briefs with feasibility estimates",
+    "unlike": "generic forms, LLMs, or product management tools",
+    "because": "it works locally, cites exact client quotes, simulates scenarios, and generates client-ready output — all free and open source"
+  }
+}

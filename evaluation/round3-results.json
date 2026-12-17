@@ -5,7 +5,7 @@
     {
       "id": "R3-001",
       "split": "development",
-      "ms": 9.536725000000004,
+      "ms": 25.908432999999988,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": false
@@ -22,7 +22,7 @@
     {
       "id": "R3-002",
       "split": "development",
-      "ms": 2.6898800000000023,
+      "ms": 7.840644000000026,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -42,7 +42,7 @@
     {
       "id": "R3-003",
       "split": "development",
-      "ms": 0.5277659999999997,
+      "ms": 1.4118679999999983,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -62,7 +62,7 @@
     {
       "id": "R3-004",
       "split": "held-out",
-      "ms": 0.1981839999999977,
+      "ms": 0.5180909999999983,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -82,7 +82,7 @@
     {
       "id": "R3-005",
       "split": "development",
-      "ms": 0.32022100000000364,
+      "ms": 0.779927999999984,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -102,7 +102,7 @@
     {
       "id": "R3-006",
       "split": "development",
-      "ms": 0.13988200000000006,
+      "ms": 0.3405599999999822,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -122,7 +122,7 @@
     {
       "id": "R3-007",
       "split": "development",
-      "ms": 0.0823649999999958,
+      "ms": 0.2792829999999924,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -142,7 +142,7 @@
     {
       "id": "R3-008",
       "split": "held-out",
-      "ms": 0.08353999999999928,
+      "ms": 0.23833099999998808,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -162,7 +162,7 @@
     {
       "id": "R3-009",
       "split": "development",
-      "ms": 0.10138599999999087,
+      "ms": 0.295125999999982,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -180,7 +180,7 @@
     {
       "id": "R3-010",
       "split": "development",
-      "ms": 0.10303800000001218,
+      "ms": 0.3508980000000008,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -198,7 +198,7 @@
     {
       "id": "R3-011",
       "split": "development",
-      "ms": 0.03554900000000316,
+      "ms": 0.10315599999998426,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -216,7 +216,7 @@
     {
       "id": "R3-012",
       "split": "held-out",
-      "ms": 0.06760400000000288,
+      "ms": 0.20225300000001312,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": false,
@@ -237,7 +237,7 @@
     {
       "id": "R3-013",
       "split": "development",
-      "ms": 5.200907999999998,
+      "ms": 14.942677000000003,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -258,7 +258,7 @@
     {
       "id": "R3-014",
       "split": "development",
-      "ms": 0.6246300000000105,
+      "ms": 1.679598999999996,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -279,7 +279,7 @@
     {
       "id": "R3-015",
       "split": "development",
-      "ms": 1.1209130000000016,
+      "ms": 2.8226259999999854,
       "checks": {
         "Conflict agreement": false,
         "Agreement/budget": false,
@@ -300,7 +300,7 @@
     {
       "id": "R3-016",
       "split": "held-out",
-      "ms": 0.31358800000000997,
+      "ms": 0.5854040000000111,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": false,
@@ -319,7 +319,7 @@
     {
       "id": "R3-017",
       "split": "development",
-      "ms": 0.19042100000000062,
+      "ms": 0.34125499999998965,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -340,7 +340,7 @@
     {
       "id": "R3-018",
       "split": "development",
-      "ms": 18.350599000000003,
+      "ms": 37.16686999999999,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -361,7 +361,7 @@
     {
       "id": "R3-019",
       "split": "development",
-      "ms": 0.7772149999999982,
+      "ms": 1.7272260000000017,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -382,7 +382,7 @@
     {
       "id": "R3-020",
       "split": "held-out",
-      "ms": 0.5522789999999986,
+      "ms": 1.2598950000000002,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -406,7 +406,7 @@
     {
       "id": "R3-021",
       "split": "development",
-      "ms": 1.1132810000000006,
+      "ms": 2.139293000000009,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -427,7 +427,7 @@
     {
       "id": "R3-022",
       "split": "development",
-      "ms": 0.13264900000000068,
+      "ms": 0.2793000000000063,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -448,7 +448,7 @@
     {
       "id": "R3-023",
       "split": "development",
-      "ms": 0.10172699999999679,
+      "ms": 0.23926799999998138,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -470,7 +470,7 @@
     {
       "id": "R3-024",
       "split": "held-out",
-      "ms": 0.07494400000000212,
+      "ms": 0.17872300000001928,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -488,7 +488,7 @@
     {
       "id": "R3-025",
       "split": "development",
-      "ms": 0.09893900000000144,
+      "ms": 0.20144899999999666,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -507,7 +507,7 @@
     {
       "id": "R3-026",
       "split": "development",
-      "ms": 0.12695999999999685,
+      "ms": 0.2864179999999976,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -529,7 +529,7 @@
     {
       "id": "R3-027",
       "split": "development",
-      "ms": 0.06547799999999881,
+      "ms": 0.1644110000000012,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": false,
@@ -551,7 +551,7 @@
     {
       "id": "R3-028",
       "split": "held-out",
-      "ms": 0.7419500000000028,
+      "ms": 1.866184000000004,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": false,
@@ -572,7 +572,7 @@
     {
       "id": "R3-029",
       "split": "development",
-      "ms": 1.2921910000000025,
+      "ms": 3.3690579999999954,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -590,7 +590,7 @@
     {
       "id": "R3-030",
       "split": "development",
-      "ms": 0.08215700000000936,
+      "ms": 0.20136299999998641,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -608,7 +608,7 @@
     {
       "id": "R3-031",
       "split": "development",
-      "ms": 0.4313449999999932,
+      "ms": 1.095134999999999,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -626,7 +626,7 @@
     {
       "id": "R3-032",
       "split": "held-out",
-      "ms": 0.13978099999999927,
+      "ms": 0.3657259999999951,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -646,7 +646,7 @@
     {
       "id": "R3-033",
       "split": "development",
-      "ms": 0.09302100000000735,
+      "ms": 0.22362300000000346,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -667,7 +667,7 @@
     {
       "id": "R3-034",
       "split": "development",
-      "ms": 0.17843100000000334,
+      "ms": 0.37096200000002,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -688,7 +688,7 @@
     {
       "id": "R3-035",
       "split": "development",
-      "ms": 0.46200600000000236,
+      "ms": 0.972280000000012,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -709,7 +709,7 @@
     {
       "id": "R3-036",
       "split": "held-out",
-      "ms": 0.14336400000000538,
+      "ms": 0.4022319999999979,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -730,7 +730,7 @@
     {
       "id": "R3-037",
       "split": "development",
-      "ms": 0.18115799999999638,
+      "ms": 0.5374549999999942,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -754,7 +754,7 @@
     {
       "id": "R3-038",
       "split": "development",
-      "ms": 1.0491610000000122,
+      "ms": 2.6302379999999914,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -772,7 +772,7 @@
     {
       "id": "R3-039",
       "split": "development",
-      "ms": 0.06939400000000262,
+      "ms": 0.12059499999998025,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -790,7 +790,7 @@
     {
       "id": "R3-040",
       "split": "held-out",
-      "ms": 0.4579619999999949,
+      "ms": 1.1018950000000132,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": false,
@@ -811,7 +811,7 @@
     {
       "id": "R3-041",
       "split": "development",
-      "ms": 0.06378300000000081,
+      "ms": 0.15096799999997756,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -829,7 +829,7 @@
     {
       "id": "R3-042",
       "split": "development",
-      "ms": 0.04375199999999779,
+      "ms": 0.12694799999999873,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -847,7 +847,7 @@
     {
       "id": "R3-043",
       "split": "development",
-      "ms": 0.10998999999999626,
+      "ms": 0.2811800000000062,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -869,7 +869,7 @@
     {
       "id": "R3-044",
       "split": "held-out",
-      "ms": 0.06336600000000203,
+      "ms": 0.16708900000000426,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -890,7 +890,7 @@
     {
       "id": "R3-045",
       "split": "development",
-      "ms": 0.05921299999999974,
+      "ms": 0.14979999999999905,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -911,7 +911,7 @@
     {
       "id": "R3-046",
       "split": "development",
-      "ms": 0.1763870000000054,
+      "ms": 0.4301360000000045,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -932,7 +932,7 @@
     {
       "id": "R3-047",
       "split": "development",
-      "ms": 0.07544699999999693,
+      "ms": 0.15232199999999807,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -953,7 +953,7 @@
     {
       "id": "R3-048",
       "split": "held-out",
-      "ms": 0.05000599999999622,
+      "ms": 0.13846599999999398,
       "checks": {
         "Conflict agreement": true,
         "Agreement/style": true,
@@ -971,7 +971,7 @@
     {
       "id": "R3-049",
       "split": "development",
-      "ms": 0.047523000000012416,
+      "ms": 0.11898700000000417,
       "checks": {
         "Conflict agreement": true,
         "Agreement/style": true,
@@ -989,7 +989,7 @@
     {
       "id": "R3-050",
       "split": "development",
-      "ms": 0.46565999999999974,
+      "ms": 1.1481279999999856,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -1010,7 +1010,7 @@
     {
       "id": "R3-051",
       "split": "development",
-      "ms": 0.08044800000000407,
+      "ms": 0.21479700000000435,
       "checks": {
         "Conflict agreement": true,
         "Agreement/content": true,
@@ -1030,7 +1030,7 @@
     {
       "id": "R3-052",
       "split": "held-out",
-      "ms": 0.05775299999999106,
+      "ms": 0.14789600000000291,
       "checks": {
         "Conflict agreement": true,
         "Agreement/content": true,
@@ -1050,7 +1050,7 @@
     {
       "id": "R3-053",
       "split": "development",
-      "ms": 0.0301990000000103,
+      "ms": 0.07558999999997695,
       "checks": {
         "Conflict agreement": true,
         "Agreement/audience": false
@@ -1067,7 +1067,7 @@
     {
       "id": "R3-054",
       "split": "development",
-      "ms": 0.03163500000000852,
+      "ms": 0.07582099999999059,
       "checks": {
         "Conflict agreement": true,
         "Agreement/audience": false
@@ -1084,7 +1084,7 @@
     {
       "id": "R3-055",
       "split": "development",
-      "ms": 0.47073999999999216,
+      "ms": 1.2240570000000162,
       "checks": {
         "Payment scope": true,
         "Negation": true
@@ -1096,7 +1096,7 @@
     {
       "id": "R3-056",
       "split": "held-out",
-      "ms": 0.0919980000000038,
+      "ms": 0.2828389999999956,
       "checks": {
         "Payment scope": true
       },
@@ -1107,7 +1107,7 @@
     {
       "id": "R3-057",
       "split": "development",
-      "ms": 0.1317990000000009,
+      "ms": 0.3821350000000052,
       "checks": {
         "Payment scope": true
       },
@@ -1118,7 +1118,7 @@
     {
       "id": "R3-058",
       "split": "development",
-      "ms": 0.12276799999999355,
+      "ms": 0.3301739999999995,
       "checks": {
         "Payment scope": true
       },
@@ -1129,7 +1129,7 @@
     {
       "id": "R3-059",
       "split": "development",
-      "ms": 0.17931899999999246,
+      "ms": 0.4666029999999921,
       "checks": {
         "Payment scope": true,
         "Negation": true
@@ -1141,7 +1141,7 @@
     {
       "id": "R3-060",
       "split": "held-out",
-      "ms": 0.09863099999999747,
+      "ms": 0.19909299999997643,
       "checks": {
         "Payment scope": true
       },
@@ -1152,7 +1152,7 @@
     {
       "id": "R3-061",
       "split": "development",
-      "ms": 0.05938799999999844,
+      "ms": 0.09457999999997924,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -1213,7 +1213,7 @@
     {
       "id": "R3-062",
       "split": "development",
-      "ms": 0.05074599999998952,
+      "ms": 0.12542300000001205,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -1274,7 +1274,7 @@
     {
       "id": "R3-063",
       "split": "development",
-      "ms": 0.04163300000000447,
+      "ms": 0.1352850000000103,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -1335,7 +1335,7 @@
     {
       "id": "R3-064",
       "split": "held-out",
-      "ms": 0.23846000000000345,
+      "ms": 0.48406999999997424,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -1405,7 +1405,7 @@
     {
       "id": "R3-065",
       "split": "development",
-      "ms": 0.09326500000000237,
+      "ms": 0.20347599999999488,
       "checks": {
         "Risk band": true,
         "Agreement/type": false,
@@ -1465,7 +1465,7 @@
     {
       "id": "R3-066",
       "split": "development",
-      "ms": 0.09545199999999454,
+      "ms": 0.24342699999999695,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -1531,24 +1531,27 @@
     {
       "id": "R3-001",
       "split": "development",
-      "ms": 3.494613000000001,
+      "ms": 16.561331999999993,
       "checks": {
         "Conflict agreement": true,
-        "Agreement/type": false
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false
       },
       "conflicts": [],
       "rows": [
         {
           "id": "type",
-          "status": "missing",
-          "quote": null
+          "status": "confirmed",
+          "quote": "website"
         }
       ]
     },
     {
       "id": "R3-002",
       "split": "development",
-      "ms": 2.80913799999999,
+      "ms": 4.37709000000001,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1568,7 +1571,7 @@
     {
       "id": "R3-003",
       "split": "development",
-      "ms": 0.6449590000000001,
+      "ms": 0.5558010000000309,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1588,7 +1591,7 @@
     {
       "id": "R3-004",
       "split": "held-out",
-      "ms": 0.26475999999999544,
+      "ms": 0.5747499999999945,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1608,7 +1611,7 @@
     {
       "id": "R3-005",
       "split": "development",
-      "ms": 0.20068400000000963,
+      "ms": 0.9721239999999511,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1628,7 +1631,7 @@
     {
       "id": "R3-006",
       "split": "development",
-      "ms": 0.2066599999999994,
+      "ms": 0.6466869999999858,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1648,7 +1651,7 @@
     {
       "id": "R3-007",
       "split": "development",
-      "ms": 0.14375200000000632,
+      "ms": 0.34735699999998815,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1668,7 +1671,7 @@
     {
       "id": "R3-008",
       "split": "held-out",
-      "ms": 0.16328599999999938,
+      "ms": 0.5639659999999935,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1688,7 +1691,7 @@
     {
       "id": "R3-009",
       "split": "development",
-      "ms": 0.10777299999999457,
+      "ms": 0.3434920000000261,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1706,7 +1709,7 @@
     {
       "id": "R3-010",
       "split": "development",
-      "ms": 0.056198000000009074,
+      "ms": 2.4665039999999863,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1724,7 +1727,7 @@
     {
       "id": "R3-011",
       "split": "development",
-      "ms": 0.03776000000000579,
+      "ms": 1.4275749999999903,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1742,7 +1745,7 @@
     {
       "id": "R3-012",
       "split": "held-out",
-      "ms": 0.2000590000000102,
+      "ms": 0.5882690000000252,
       "checks": {
         "Conflict agreement": true,
         "Agreement/type": true,
@@ -1760,7 +1763,7 @@
     {
       "id": "R3-013",
       "split": "development",
-      "ms": 1.9678459999999944,
+      "ms": 7.96276899999998,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -1781,7 +1784,7 @@
     {
       "id": "R3-014",
       "split": "development",
-      "ms": 0.8330859999999802,
+      "ms": 1.486312000000055,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -1802,7 +1805,7 @@
     {
       "id": "R3-015",
       "split": "development",
-      "ms": 0.855829,
+      "ms": 1.6957350000000133,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": false,
@@ -1821,7 +1824,7 @@
     {
       "id": "R3-016",
       "split": "held-out",
-      "ms": 0.428703999999982,
+      "ms": 1.0714530000000195,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": false,
@@ -1840,7 +1843,7 @@
     {
       "id": "R3-017",
       "split": "development",
-      "ms": 0.25293400000001043,
+      "ms": 0.32703099999997676,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -1861,7 +1864,7 @@
     {
       "id": "R3-018",
       "split": "development",
-      "ms": 2.388922000000008,
+      "ms": 4.35997500000002,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -1882,7 +1885,7 @@
     {
       "id": "R3-019",
       "split": "development",
-      "ms": 0.5124380000000031,
+      "ms": 1.0785170000000335,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -1903,7 +1906,7 @@
     {
       "id": "R3-020",
       "split": "held-out",
-      "ms": 0.5446340000000021,
+      "ms": 0.9204940000000192,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -1927,7 +1930,7 @@
     {
       "id": "R3-021",
       "split": "development",
-      "ms": 0.5457309999999893,
+      "ms": 0.8663240000000201,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -1948,7 +1951,7 @@
     {
       "id": "R3-022",
       "split": "development",
-      "ms": 0.15860299999999938,
+      "ms": 0.2907440000000179,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -1969,7 +1972,7 @@
     {
       "id": "R3-023",
       "split": "development",
-      "ms": 0.27023500000001377,
+      "ms": 0.44889899999998306,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -1991,7 +1994,7 @@
     {
       "id": "R3-024",
       "split": "held-out",
-      "ms": 0.17970500000001266,
+      "ms": 0.2467800000000011,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -2009,7 +2012,7 @@
     {
       "id": "R3-025",
       "split": "development",
-      "ms": 0.18700999999998658,
+      "ms": 0.3036180000000286,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -2028,7 +2031,7 @@
     {
       "id": "R3-026",
       "split": "development",
-      "ms": 0.31736000000000786,
+      "ms": 0.504918000000032,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -2050,7 +2053,7 @@
     {
       "id": "R3-027",
       "split": "development",
-      "ms": 0.11968899999999394,
+      "ms": 0.26834300000001576,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -2070,7 +2073,7 @@
     {
       "id": "R3-028",
       "split": "held-out",
-      "ms": 0.15562600000001225,
+      "ms": 1.997192000000041,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -2088,7 +2091,7 @@
     {
       "id": "R3-029",
       "split": "development",
-      "ms": 0.38819499999999607,
+      "ms": 1.4550120000000106,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -2106,7 +2109,7 @@
     {
       "id": "R3-030",
       "split": "development",
-      "ms": 0.06466199999999844,
+      "ms": 0.16885100000001785,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -2124,7 +2127,7 @@
     {
       "id": "R3-031",
       "split": "development",
-      "ms": 0.76177899999999,
+      "ms": 2.9967410000000427,
       "checks": {
         "Conflict agreement": true,
         "Agreement/budget": true,
@@ -2142,7 +2145,7 @@
     {
       "id": "R3-032",
       "split": "held-out",
-      "ms": 0.5184540000000197,
+      "ms": 0.8876600000000394,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2162,7 +2165,7 @@
     {
       "id": "R3-033",
       "split": "development",
-      "ms": 0.1734339999999861,
+      "ms": 0.3315020000000004,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2183,7 +2186,7 @@
     {
       "id": "R3-034",
       "split": "development",
-      "ms": 0.2706100000000049,
+      "ms": 0.5066530000000284,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2204,7 +2207,7 @@
     {
       "id": "R3-035",
       "split": "development",
-      "ms": 0.7843609999999899,
+      "ms": 0.7527240000000006,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2225,7 +2228,7 @@
     {
       "id": "R3-036",
       "split": "held-out",
-      "ms": 0.29242099999999027,
+      "ms": 0.4273630000000139,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2246,7 +2249,7 @@
     {
       "id": "R3-037",
       "split": "development",
-      "ms": 0.3375880000000109,
+      "ms": 0.5789479999999685,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -2270,7 +2273,7 @@
     {
       "id": "R3-038",
       "split": "development",
-      "ms": 0.2722859999999798,
+      "ms": 0.47088600000000724,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2288,7 +2291,7 @@
     {
       "id": "R3-039",
       "split": "development",
-      "ms": 0.07017400000000862,
+      "ms": 0.2063890000000015,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2306,7 +2309,7 @@
     {
       "id": "R3-040",
       "split": "held-out",
-      "ms": 0.14313799999999333,
+      "ms": 0.2964329999999791,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2324,7 +2327,7 @@
     {
       "id": "R3-041",
       "split": "development",
-      "ms": 0.11504199999998832,
+      "ms": 0.17741000000000895,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2342,7 +2345,7 @@
     {
       "id": "R3-042",
       "split": "development",
-      "ms": 0.0886950000000013,
+      "ms": 0.143224000000032,
       "checks": {
         "Conflict agreement": true,
         "Agreement/deadline": true,
@@ -2360,7 +2363,7 @@
     {
       "id": "R3-043",
       "split": "development",
-      "ms": 0.22872599999999466,
+      "ms": 0.3461810000000014,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -2382,7 +2385,7 @@
     {
       "id": "R3-044",
       "split": "held-out",
-      "ms": 0.09606099999999174,
+      "ms": 0.2293269999999552,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -2403,7 +2406,7 @@
     {
       "id": "R3-045",
       "split": "development",
-      "ms": 0.08659500000001685,
+      "ms": 0.1883420000000342,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -2424,7 +2427,7 @@
     {
       "id": "R3-046",
       "split": "development",
-      "ms": 0.2929250000000252,
+      "ms": 0.5001379999999926,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -2445,7 +2448,7 @@
     {
       "id": "R3-047",
       "split": "development",
-      "ms": 0.08802499999998759,
+      "ms": 0.2112849999999753,
       "checks": {
         "Conflict agreement": true,
         "Agreement/scope": true,
@@ -2466,7 +2469,7 @@
     {
       "id": "R3-048",
       "split": "held-out",
-      "ms": 0.11510699999999474,
+      "ms": 0.16091299999999364,
       "checks": {
         "Conflict agreement": true,
         "Agreement/style": true,
@@ -2484,7 +2487,7 @@
     {
       "id": "R3-049",
       "split": "development",
-      "ms": 0.07458900000000313,
+      "ms": 0.14902000000000726,
       "checks": {
         "Conflict agreement": true,
         "Agreement/style": true,
@@ -2502,7 +2505,7 @@
     {
       "id": "R3-050",
       "split": "development",
-      "ms": 0.3064729999999827,
+      "ms": 0.4339160000000106,
       "checks": {
         "Conflict agreement": true,
         "Conflict recall": true,
@@ -2523,7 +2526,7 @@
     {
       "id": "R3-051",
       "split": "development",
-      "ms": 0.09276699999998073,
+      "ms": 0.2431930000000193,
       "checks": {
         "Conflict agreement": true,
         "Agreement/content": true,
@@ -2543,7 +2546,7 @@
     {
       "id": "R3-052",
       "split": "held-out",
-      "ms": 0.06725499999998874,
+      "ms": 0.1768830000000321,
       "checks": {
         "Conflict agreement": true,
         "Agreement/content": true,
@@ -2563,7 +2566,7 @@
     {
       "id": "R3-053",
       "split": "development",
-      "ms": 0.056504000000018095,
+      "ms": 0.16090600000001132,
       "checks": {
         "Conflict agreement": true,
         "Agreement/audience": true,
@@ -2574,14 +2577,14 @@
         {
           "id": "audience",
           "status": "unclear",
-          "quote": "customers"
+          "quote": "For our customers"
         }
       ]
     },
     {
       "id": "R3-054",
       "split": "development",
-      "ms": 0.05784299999999121,
+      "ms": 0.16114200000004075,
       "checks": {
         "Conflict agreement": true,
         "Agreement/audience": true,
@@ -2599,7 +2602,7 @@
     {
       "id": "R3-055",
       "split": "development",
-      "ms": 0.11995899999999438,
+      "ms": 0.29766800000004423,
       "checks": {
         "Payment scope": true,
         "Negation": true
@@ -2611,7 +2614,7 @@
     {
       "id": "R3-056",
       "split": "held-out",
-      "ms": 0.07416200000000117,
+      "ms": 0.21153000000003885,
       "checks": {
         "Payment scope": true
       },
@@ -2622,7 +2625,7 @@
     {
       "id": "R3-057",
       "split": "development",
-      "ms": 0.2027479999999855,
+      "ms": 0.2903009999999995,
       "checks": {
         "Payment scope": true
       },
@@ -2633,7 +2636,7 @@
     {
       "id": "R3-058",
       "split": "development",
-      "ms": 0.1520789999999863,
+      "ms": 0.3248090000000161,
       "checks": {
         "Payment scope": true
       },
@@ -2644,7 +2647,7 @@
     {
       "id": "R3-059",
       "split": "development",
-      "ms": 0.08769000000000915,
+      "ms": 0.23231199999997898,
       "checks": {
         "Payment scope": true,
         "Negation": true
@@ -2656,7 +2659,7 @@
     {
       "id": "R3-060",
       "split": "held-out",
-      "ms": 0.059078999999996995,
+      "ms": 0.15344299999998157,
       "checks": {
         "Payment scope": true
       },
@@ -2667,7 +2670,7 @@
     {
       "id": "R3-061",
       "split": "development",
-      "ms": 0.030864000000008218,
+      "ms": 0.08385500000002821,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -2728,7 +2731,7 @@
     {
       "id": "R3-062",
       "split": "development",
-      "ms": 0.037019999999984066,
+      "ms": 0.08113700000001245,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -2789,7 +2792,7 @@
     {
       "id": "R3-063",
       "split": "development",
-      "ms": 0.032151999999996406,
+      "ms": 0.0801209999999628,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -2850,7 +2853,7 @@
     {
       "id": "R3-064",
       "split": "held-out",
-      "ms": 0.18513599999999997,
+      "ms": 0.40579600000000937,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,
@@ -2920,10 +2923,13 @@
     {
       "id": "R3-065",
       "split": "development",
-      "ms": 0.08259200000000533,
+      "ms": 0.24355600000001232,
       "checks": {
         "Risk band": true,
-        "Agreement/type": false,
+        "Agreement/type": true,
+        "Literal evidence/type": true,
+        "Confirmed precision/type": true,
+        "Unsupported confirmations/type": false,
         "Agreement/style": true,
         "Literal evidence/style": true,
         "Agreement/deadline": true,
@@ -2942,8 +2948,8 @@
       "rows": [
         {
           "id": "type",
-          "status": "missing",
-          "quote": null
+          "status": "confirmed",
+          "quote": "website"
         },
         {
           "id": "style",
@@ -2980,7 +2986,7 @@
     {
       "id": "R3-066",
       "split": "development",
-      "ms": 0.13238900000001763,
+      "ms": 0.26531300000004876,
       "checks": {
         "Risk band": true,
         "Agreement/type": true,

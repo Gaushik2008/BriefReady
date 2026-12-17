@@ -4,7 +4,7 @@ The [Round 2 verification record](ROUND2_VERIFICATION_REPORT.md) describes one r
 
 ## Request boundary
 
-[App](src/App.jsx) runs the initial analysis and reply updates locally. Refine with AI is available before replies. It sends request text to [the extraction endpoint](api/extract.js). NVIDIA_API_KEY and LLM_MODEL belong in the server environment. Keep client material out of test cases. The UI checks in-flight state and a run token before applying a refinement. A failed refinement leaves the instant read visible.
+[App](src/App.jsx) starts AI analysis automatically on Analyze request, with a Waiting state until it finishes, and handles reply updates locally. It sends request text to [the extraction endpoint](api/extract.js). NVIDIA_API_KEY and LLM_MODEL belong in the server environment. Keep client material out of test cases. The UI checks in-flight state, cancellation and a run token before applying a result. If AI fails, a clearly labelled local analysis is shown.
 
 The handler shares one abort signal across at most two attempts. LLM_TIMEOUT_MS defaults to 20,000 and caps at 25,000. Retryable statuses are 408, 429, 500, 502, 503 and 504. A transport failure can also be retried. Retry-After accepts seconds or an HTTP date. Otherwise the first retry waits 100–199 ms. The remaining budget must exceed the wait plus 500 ms. A rejected attempt's response body is cancelled before retry. Authentication rejection does not trigger a retry.
 

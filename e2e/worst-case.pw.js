@@ -30,7 +30,7 @@ for (const mode of MODES) {
           }, zoom);
         }
 
-        await page.goto(`/?data=${mode}`, { waitUntil: 'networkidle' });
+        await page.goto(`/demo.html?data=${mode}`, { waitUntil: 'networkidle' });
 
         // Check for horizontal overflow
         const bodyWidth = await page.evaluate(() => document.body.scrollWidth);
@@ -105,9 +105,12 @@ for (const mode of MODES) {
 test('worst-case: RTL mode', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/?data=worst', { waitUntil: 'networkidle' });
+  await page.goto('/demo.html?data=worst', { waitUntil: 'networkidle' });
 
   // Add RTL to body
   await page.evaluate(() => {
@@ -134,9 +137,12 @@ test('worst-case: RTL mode', async ({ page }) => {
 test('worst-case: dark mode', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/?data=worst', { waitUntil: 'networkidle' });
+  await page.goto('/demo.html?data=worst', { waitUntil: 'networkidle' });
 
   // Add dark mode
   await page.evaluate(() => {

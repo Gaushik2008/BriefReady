@@ -33,7 +33,7 @@ export default function DecisionTable({ rows, droppedCount = 0 }) {
         </table>
       </div>
       {droppedCount > 0 && (
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-3 text-sm text-slate-600 tabular-nums">
           {droppedCount} {droppedCount === 1 ? 'item' : 'items'} dropped: the quote was not in the request, or did not support the decision.
         </p>
       )}
@@ -48,15 +48,15 @@ function Row({ r, open, onToggle }) {
       <tr className="border-b border-slate-100 align-top">
         <th id={`decision-${r.id}`} scope="row" className="py-3 pr-2 font-semibold text-ink sm:pr-3">{r.label}</th>
         <td className="py-3 pr-2 sm:pr-3">
-          <span className={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-bold ${BADGE[r.status].cls}`}>
+          <span className={`inline-block shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-bold ${BADGE[r.status].cls}`}>
             {BADGE[r.status].text}
           </span>
           <span className="mt-1 hidden text-xs text-slate-600 sm:block">{evidenceLabel(r)}</span>
         </td>
-        <td className="py-3 text-ink">
+        <td className="py-3 text-ink max-w-[300px]">
           {r.quote ? (
             <>
-              <q>{r.quote}</q>
+              <q className="block truncate" title={r.quote}>{r.quote}</q>
               {r.match === 'approximate' && <span className="ml-2 text-xs text-slate-600">(approximate match)</span>}
             </>
           ) : (

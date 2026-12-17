@@ -33,7 +33,7 @@ export default function ProjectChecklist({ type, topics }) {
                     <em className="ml-2 text-slate-600">Not mentioned</em>
                   )}
                 </div>
-                <span className={`rounded px-2 py-0.5 text-xs font-bold uppercase ${BADGE[t.status].cls}`}>{BADGE[t.status].text}</span>
+                <span className={`shrink-0 whitespace-nowrap rounded px-2 py-0.5 text-xs font-bold uppercase ${BADGE[t.status].cls}`}>{BADGE[t.status].text}</span>
               </li>
             ))}
           </ul>

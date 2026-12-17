@@ -6,7 +6,7 @@ export default function ScopePanel({ boundaries, criteria }) {
       <h2 id="scope-title" className="text-lg font-semibold text-ink">Scope boundaries</h2>
       <p className="mt-1 text-sm text-slate-600">Built only from the client's words. Nothing is assumed.</p>
 
-      <div className="mt-3 grid gap-5 sm:grid-cols-3">
+      <div className="mt-3 grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         <div>
           <h3 className="text-sm font-semibold text-ink">Included (client stated)</h3>
           <ul className="mt-1 space-y-1 text-sm text-ink">

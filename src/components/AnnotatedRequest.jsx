@@ -39,7 +39,7 @@ export default function AnnotatedRequest({ text, rows, showBlanks = true }) {
           {blanks.map((r) => (
             <li key={r.id} className="flex items-baseline gap-3 text-ink">
               <span className="w-44 shrink-0 text-sm font-semibold">{r.label}</span>
-              <span className="min-w-8 flex-1 border-b border-dashed border-slate-400" aria-hidden="true" />
+              <span className="min-w-[120px] flex-1 border-b border-dashed border-slate-400" aria-hidden="true" />
               <span className="text-sm italic text-slate-600">not stated</span>
             </li>
           ))}

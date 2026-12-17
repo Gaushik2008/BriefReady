@@ -24,6 +24,7 @@ import ReplyLoop from './components/ReplyLoop.jsx';
 import DownloadBrief from './components/DownloadBrief.jsx';
 import { buildExport } from './engine/exportBrief.js';
 import { analyse, analyseFast, clearAnalysisCache } from './engine/analyse.js';
+import WaitingAnalysis from './components/WaitingAnalysis.jsx';
 import { createBrief, updateDraft } from './engine/brief.js';
 import { buildQuestions } from './engine/questions.js';
 import { buildReadings } from './engine/readings.js';
@@ -43,6 +44,8 @@ function summarise(rows) {
 
 export default function App() {
   const [busy, setBusy] = useState(false);
+  const [analysis, setAnalysis] = useState(null); // { text } while the automatic AI analysis is running
+  const abortRef = useRef(null);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null); // first analysis: notice, dropped count
   const [loop, setLoop] = useState(null);
@@ -101,10 +104,7 @@ export default function App() {
   const state = useMemo(() => loop ? {result,loop,items:draft.items,settings,answers} : null,
     [result,loop,draft.items,settings,answers]);
 
-  function loadProject(saved) {
-    clearAnalysisCache();
-    runToken.current++;
-    setSession(n => n+1);
+  function applySaved(saved) {
     setSettings(saved?.settings ?? {});
     setAnswers(saved?.answers ?? {});
     setLoop(saved?.loop ?? null);
@@ -121,60 +121,82 @@ export default function App() {
     if (!saved) onProject(null);
   }
 
+  function loadProject(saved) {
+    clearAnalysisCache();
+    runToken.current++;
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setAnalysis(null);
+    setSession(n => n+1);
+    applySaved(saved);
+  }
+
   function changeLoop(next) {
     setLoop(next);
     setDraft((current) => updateDraft(current, currentRows(next)));
   }
 
-  // The default read is instant and stays in the browser: exact numbers, dates and keywords. No network.
+  // Automatic analysis: Analyze request starts AI inference at once. Requirements stay Waiting while it runs.
+  // If AI fails, the clearly labelled local analysis replaces it. Responses from older requests are ignored.
   function run(text) {
     if (inFlight.current) return;
     setError(null);
     setReplyError(null);
     setReplyNotice(null);
+    let fast;
     try {
-      const f = analyseFast(text);
-      if (result && !window.confirm('Replace this analysis and its draft, replies and audit history?')) return;
-      loadProject(null);
-      resetManager(n=>n+1);
-      setResult(f);
-      setLoop(createLoop(f.rows, f.text));
-      setDraft({ items: createBrief(f.rows), history: new Map() });
-      setTab('overview');
-      setEditing(false);
-      setAi('idle');
-      refine(f.text, runToken.current);
+      fast = analyseFast(text);
     } catch (e) {
       setError(e.message || 'Something went wrong. Try again.');
+      return;
     }
-  }
-
-  // Optional: send the text to the AI for a deeper read. Only offered before any client reply is added,
-  // because it replaces the quick read.
-  async function refine(text, token) {
-    if (inFlight.current) return;
+    if (loop && !window.confirm('Replace this analysis and its draft, replies and audit history?')) return;
+    const previous = loop ? { state, ai } : null;
+    loadProject(null);
+    resetManager(n => n+1);
+    const token = ++runToken.current;
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
     inFlight.current = true;
+    setAnalysis({ text: fast.text });
     setBusy(true);
     setAi('running');
-    try {
-      const full = await analyse(text);
+    analyse(fast.text, { signal: ctrl.signal }).then((full) => {
       if (token !== runToken.current) return;
-      if (full.notice) {
-        setAi('failed'); // keep the instant read; no error box
-        return;
+      const shown = full.notice ? fast : full;
+      setResult(shown);
+      setLoop(createLoop(shown.rows, shown.text));
+      setDraft({ items: createBrief(shown.rows), history: new Map() });
+      setTab('overview');
+      setEditing(false);
+      setAi(full.notice ? 'failed' : 'done');
+      setAnalysis(null);
+    }).catch((e) => {
+      if (token !== runToken.current || e?.name === 'AbortError') return;
+      setAnalysis(null);
+      if (previous) {
+        applySaved(previous.state);
+        setAi(previous.ai);
       }
-      setResult(full);
-      setLoop(createLoop(full.rows, full.text));
-      setDraft((current) => updateDraft(current, full.rows));
-      setAi('done');
-    } catch (e) {
-      if (token !== runToken.current) return;
-      setError(e.message || 'The AI read failed. The quick read is still shown.');
-      setAi('failed');
-    } finally {
-      if (token === runToken.current) { inFlight.current = false; setBusy(false); }
-    }
+      setError(e.message || 'The analysis could not finish. The request is still in the box, so you can try again.');
+    }).finally(() => {
+      if (token === runToken.current) { inFlight.current = false; setBusy(false); abortRef.current = null; }
+    });
   }
+
+  function cancelAnalysis() {
+    runToken.current++;
+    abortRef.current?.abort();
+    abortRef.current = null;
+    inFlight.current = false;
+    setAnalysis(null);
+    setBusy(false);
+    setAi('idle');
+    setError(null);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  }
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   async function reply(text) {
     if (inFlight.current) return false;
@@ -259,6 +281,8 @@ export default function App() {
           <RequestInput key={result?.text ?? 'new'} initialText={editing ? result?.text ?? '' : ''} inputRef={inputRef} onSubmit={run} busy={busy} />
         </div>
 
+        {analysis && !loop && <WaitingAnalysis text={analysis.text} onCancel={cancelAnalysis} />}
+
         {!loop && (
           <ol className="no-print mt-10 grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-3">
             {[
@@ -279,7 +303,7 @@ export default function App() {
           {error && <p role="alert" className="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-800">{error}</p>}
           {loop && (
             <p className="no-print text-sm text-slate-600" role="status">
-              {ai === 'running' ? 'Reading with AI…' : ai === 'done' ? 'Read by AI, then checked against the client\'s exact words.' : ai === 'failed' ? 'AI read was not available, so this is the rules-based read of the exact words. Nothing unquoted is shown.' : ''}
+              {ai === 'running' ? 'Analysing with AI…' : ai === 'done' ? 'Read by AI, then checked against the client\'s exact words.' : ai === 'failed' ? 'AI read was not available, so this is the locally analysed read of the exact words. Nothing unquoted is shown.' : ''}
             </p>
           )}
         </div>
@@ -354,7 +378,7 @@ export default function App() {
                   <RiskMeter counts={counts} risk={risk} />
                   <ReadinessPanel readiness={readiness} />
                 </div>
-                <RiskFactors factors={factors} />
+                <RiskFactors factors={factors} topics={topics} />
                 <Readings readings={buildReadings(rows)} />
                 <ProjectChecklist type={type} topics={topics} />
               </div>

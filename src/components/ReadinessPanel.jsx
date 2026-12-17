@@ -11,16 +11,16 @@ export default function ReadinessPanel({ readiness }) {
   return (
     <section className="panel" aria-labelledby="ready-title">
       <h2 id="ready-title" className="text-lg font-semibold text-ink">Ready to start?</h2>
-      <p className="mt-1 text-ink">
+      <p className="mt-1 text-ink tabular-nums">
         <strong className={tone}>{r.verdict}</strong>: {r.percent}% of the brief is pinned down.
         {r.blockers.length > 0 && <> Blocking: {r.blockers.join(', ')}.</>}
-        {r.unresolvedConflicts > 0 && <> {r.unresolvedConflicts} conflicting {r.unresolvedConflicts === 1 ? 'statement' : 'statements'} to resolve.</>}
+        {r.unresolvedConflicts > 0 && <> <span className="tabular-nums">{r.unresolvedConflicts}</span> conflicting {r.unresolvedConflicts === 1 ? 'statement' : 'statements'} to resolve.</>}
       </p>
 
       <ul className="mt-3 divide-y divide-slate-100 text-sm">
         {r.dimensions.map((d) => (
           <li key={d.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
-            <span className="w-48 shrink-0 font-semibold text-ink">{d.label}</span>
+            <span className="w-auto min-w-[120px] max-w-[40%] shrink-0 font-semibold text-ink">{d.label}</span>
             <span className={`rounded px-2 py-0.5 text-xs font-bold uppercase ${STATE[d.state].cls}`}>{STATE[d.state].text}</span>
             <span className="min-w-0 flex-1 text-ink">
               {d.evidence.length ? d.evidence.map((e, i) => <span key={i}>{i > 0 && ', '}<q>{e}</q></span>) : <em className="text-slate-600">not stated</em>}

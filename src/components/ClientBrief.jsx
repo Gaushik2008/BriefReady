@@ -48,9 +48,9 @@ export default function ClientBrief({ doc, onMarkdown }) {
         <div>
           <h3 className="font-bold">12. Client approval</h3>
           <p>{doc.approval}</p>
-          <p className="mt-4">Client name: ______________________</p>
-          <p className="mt-4">Signature: ________________________</p>
-          <p className="mt-4">Date: _____________________________</p>
+          <p className="mt-4">Client name:<span className="mt-1 block h-5 w-full max-w-64 border-b border-ink" aria-label="Client name line" /></p>
+          <p className="mt-4">Signature:<span className="mt-1 block h-5 w-full max-w-64 border-b border-ink" aria-label="Signature line" /></p>
+          <p className="mt-4">Date:<span className="mt-1 block h-5 w-full max-w-48 border-b border-ink" aria-label="Date line" /></p>
         </div>
         <footer className="border-t border-slate-200 pt-2 text-xs text-slate-600">{doc.disclaimer}</footer>
       </article>

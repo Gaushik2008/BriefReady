@@ -311,7 +311,7 @@ Browser (React + Vite + Tailwind)          Serverless function (Vercel)        L
 
 ## 14. Getting Started
 
-Use Node.js 22. The quick read works in the browser without credentials or a network request. `Refine with AI` requires `NVIDIA_API_KEY` and `LLM_MODEL`; if unavailable, the quick read stays on screen and the UI explains the failure.
+Use Node.js 22. **Analyze request** starts AI analysis automatically and shows a Waiting state until it finishes. Live AI requires `NVIDIA_API_KEY` and `LLM_MODEL`; if unavailable, a clearly labelled local analysis runs in the browser and the UI explains that it was locally analysed.
 
 ```bash
 # 1. Clone
@@ -506,7 +506,7 @@ The default read is instant and never leaves the browser. Measured on a laptop w
 | Production bundle | about 77 kB gzipped |
 
 - **Instant by default.** "Analyze request" runs the rules, the keyword patterns and the quote validator in the browser. No network, so nothing is sent anywhere. Client replies use the same instant path.
-- **Refine with AI is optional.** After a quick read, "Refine with AI" sends the text to the model for a deeper read (a few seconds, depending on the model). It is offered only before any client reply is added, because it replaces the quick read. If the AI fails, the quick read stays on screen.
+- **AI analysis is automatic.** Selecting "Analyze request" sends the text to the model at once. While it runs, requirements show Waiting and no risk, readiness or questions are calculated. If AI fails, the clearly labelled local rules-based analysis replaces it. Replies are read with the same local rules and validator.
 - **What the instant read can miss.** It recognises exact numbers and dates, vague words, named features, page lists, a dark theme or brand guide, "customers should be able to ...", and similar plain statements. Unusual phrasing needs the AI step. It never confirms anything it cannot quote.
 - **Repeat AI reads are instant.** An AI answer for a text already refined in this tab is cached in memory.
 - **The AI call fails fast.** The function stops waiting on the model after `LLM_TIMEOUT_MS` (default 20000). Optional environment settings: `LLM_MAX_TOKENS` (default 2000) and `LLM_EXTRA_BODY`, a JSON object merged into the model request, for example `{"chat_template_kwargs":{"enable_thinking":false}}` to turn off reasoning on models that support it (model-specific; check with `npm run live-check`). The biggest lever is the model: a smaller, non-reasoning model answers in a fraction of the time.

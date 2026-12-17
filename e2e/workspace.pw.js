@@ -188,6 +188,53 @@ test('all work areas fit the responsive width matrix', async ({ page }, testInfo
   }
 });
 
+test('automatic AI analysis shows a Waiting state, then AI results, without a Refine step', async ({ page }) => {
+  let release;
+  await page.route('**/api/extract', async (route) => {
+    await new Promise((resolve) => { release = resolve; });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ items: [{ decision: 'budget', status: 'confirmed', quote: 'Budget ₹50,000' }] }),
+    });
+  });
+  await page.goto('/');
+  await page.getByLabel('Client request', { exact: true }).fill('Build an online store. Budget ₹50,000.');
+  await page.getByRole('button', { name: 'Analyze request' }).click();
+  await expect(page.getByRole('heading', { name: /Analysing request/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Summary' })).toHaveCount(0);
+  await expect(page.getByRole('tablist')).toHaveCount(0);
+  await expect(page.getByText('Missing', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Reading request…' })).toBeDisabled();
+  release();
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Read by AI' })).toBeVisible();
+  await expect(page.getByRole('row', { name: /Budget/ })).toContainText('50,000');
+  await expect(page.getByRole('button', { name: /Refine/i })).toHaveCount(0);
+});
+
+test('cancelling an analysis restores the editable request and ignores late responses', async ({ page }) => {
+  const pending = [];
+  await page.route('**/api/extract', (route) => { pending.push(route); });
+  await page.goto('/');
+  const input = page.getByLabel('Client request', { exact: true });
+  await input.fill('First alpha request.');
+  await page.getByRole('button', { name: 'Analyze request' }).click();
+  await expect(page.getByRole('heading', { name: /Analysing request/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel analysis' }).click();
+  await expect(input).toHaveValue('First alpha request.');
+  await expect(input).not.toHaveAttribute('readonly');
+  await expect(page.getByRole('region', { name: 'Summary' })).toHaveCount(0);
+  await input.fill('Second beta request.');
+  await page.getByRole('button', { name: 'Analyze request' }).click();
+  await expect(page.getByRole('heading', { name: /Analysing request/ })).toBeVisible();
+  await pending[1].fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [] }) });
+  await expect(page.getByRole('region', { name: 'Summary' })).toBeVisible();
+  await expect(page.locator('main > header')).not.toContainText('First alpha request');
+  if (pending[0]) await pending[0].fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [{ decision: 'budget', status: 'confirmed', quote: 'First alpha request' }] }) }).catch(() => {});
+  await expect(page.locator('#panel-overview')).not.toContainText('First alpha request');
+});
+
 test('conflict resolution separates certain scope additions from future ideas', async ({ page }) => {
   await page.goto('/');
   await start(page, 'Build a portfolio website. Finish within two weeks.');

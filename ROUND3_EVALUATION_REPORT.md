@@ -7,11 +7,11 @@ The [66 synthetic cases](evaluation/round3-cases.json) have agent-reviewed label
 | Measure | Dev R2 | Dev R3 | Held out R2 | Held out R3 |
 |---|---:|---:|---:|---:|
 | Conflict agreement | 40/41 | 41/41 | 13/13 | 13/13 |
-| Agreement | 70/76 | 73/76 | 16/20 | 19/20 |
-| type | 12/14 | 12/14 | 3/4 | 4/4 |
-| Literal evidence | 33/33 | 35/35 | 16/16 | 13/13 |
-| Confirmed precision | 20/22 | 21/21 | 9/13 | 10/10 |
-| Unsupported confirmations | 2/22 | 0/21 | 4/13 | 0/10 |
+| Agreement | 70/76 | 75/76 | 16/20 | 19/20 |
+| type | 12/14 | 14/14 | 3/4 | 4/4 |
+| Literal evidence | 33/33 | 37/37 | 16/16 | 13/13 |
+| Confirmed precision | 20/22 | 23/23 | 9/13 | 10/10 |
+| Unsupported confirmations | 2/22 | 0/23 | 4/13 | 0/10 |
 | Missing recall | 39/39 | 39/39 | 4/7 | 7/7 |
 | budget | 18/20 | 19/20 | 3/5 | 4/5 |
 | Numeric anchor | 21/21 | 21/21 | 7/7 | 7/7 |
@@ -24,9 +24,9 @@ The [66 synthetic cases](evaluation/round3-cases.json) have agent-reviewed label
 | audience | 5/7 | 7/7 | 1/1 | 1/1 |
 | Payment scope | 4/4 | 4/4 | 2/2 | 2/2 |
 | Risk band | 5/5 | 5/5 | 1/1 | 1/1 |
-| Median ms | 0.127 | 0.187 | 0.140 | 0.180 |
+| Median ms | 0.330 | 0.346 | 0.366 | 0.427 |
 
-R3-012 type changed from confirmed to missing. R3-027 budget changed from confirmed to unclear. R3-028 budget changed from confirmed to missing. R3-040 deadline changed from confirmed to missing. R3-053 audience changed from missing to unclear. R3-054 audience changed from missing to unclear.
+R3-001 type changed from missing to confirmed. R3-012 type changed from confirmed to missing. R3-027 budget changed from confirmed to unclear. R3-028 budget changed from confirmed to missing. R3-040 deadline changed from confirmed to missing. R3-053 audience changed from missing to unclear. R3-054 audience changed from missing to unclear. R3-065 type changed from missing to confirmed.
 
 Counts show matching checks over eligible checks except unsupported confirmations, where lower is better. A dash means no eligible observations. Most cases score only the named category after the final turn. Six whole requests score all seven categories with omitted labels treated as missing and independent weighted risk bands. Payment cases score scope disposition separately. Pending conflicts retain the previous value. Conflict agreement includes negatives and recall covers labeled positives.
 

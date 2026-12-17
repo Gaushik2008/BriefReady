@@ -377,9 +377,77 @@ export const PROJECT_TYPES = [
     ],
   },
   {
+    id: 'game',
+    label: 'Game',
+    detect: /\b(?:(?:2d|3d|2-d|3-d)\s+)?(?:(?:multiplayer|single[- ]player|mobile|pc|console|web|pixel[- ]art|horror|racing|puzzle|strategy|action|adventure|role[- ]?playing|rpg|shooter|fps|sandbox|platform)\s+){0,3}(?:video\s+)?(?:game|platformer)\b|\b(?:2d|3d)\s+platformer\b|\b(?:rpg|mmo)\b/i,
+    common: ['acceptance', 'maintenance'],
+    topics: [
+      {
+        id: 'dimensionality',
+        label: 'Dimensionality',
+        priority: 'P1',
+        mention: /\b(?:2d|3d|2-d|3-d|two[- ]dimensional|three[- ]dimensional|isometric|top[- ]down|side[- ]scrolling)\b/i,
+        specific: /\b(?:2d|3d|2-d|3-d|two[- ]dimensional|three[- ]dimensional)\b/i,
+        question: 'Should the game be 2D or 3D?',
+        why: 'Dimensionality changes the art pipeline, tools and effort.',
+        accept: 'The game renders and plays in the agreed dimensionality.',
+      },
+      {
+        id: 'genre',
+        label: 'Genre',
+        priority: 'P1',
+        mention: /\b(?:platformer|racing|horror|puzzle|rpg|role[- ]?playing|shooter|fps|adventure|strategy|sandbox|mmo|sports?|simulation|fighting|survival|roguelike|arcade)\b/i,
+        question: 'What genre is the game (for example action, racing, puzzle or role-playing)?',
+        why: 'The genre decides the core loop, content and testing effort.',
+      },
+      {
+        id: 'platforms',
+        label: 'Target platforms',
+        priority: 'P1',
+        mention: /\b(?:android|ios|iphone|ipad|mobile|pc|windows|mac(?:os)?|linux|steam|playstation|ps[45]|xbox|switch|nintendo|console|browser|web)\b/i,
+        question: 'Which platforms must the first version run on (PC, console, mobile or web)?',
+        why: 'Each platform adds controls, performance limits and release steps.',
+      },
+      {
+        id: 'mechanics',
+        label: 'Gameplay mechanics',
+        priority: 'P1',
+        mention: /\b(?:mechanics?|gameplay|levels?|worlds?|combat|crafting|inventory|quests?|missions?|weapons?|power[- ]ups?|scoring|leaderboards?|checkpoints?|campaign|story|physics|controls?)\b/i,
+        question: 'What are the core gameplay mechanics the first version must include?',
+        why: 'The mechanic list is the main driver of effort; without it nobody can estimate.',
+      },
+      {
+        id: 'multiplayer',
+        label: 'Multiplayer',
+        priority: 'P2',
+        mention: /\b(?:multiplayer|single[- ]player|co-?op(?:erative)?|online play|pvp|local multiplayer|mmo)\b/i,
+        specific: /\b(?:\d+|two|three|four)\s+players?\b|\bonline multiplayer\b|\blocal multiplayer\b|\bco-?op(?:erative)?\b|\bpvp\b/i,
+        question: 'How many players, and is it online, local or single-player only?',
+        why: 'Online multiplayer adds servers, matchmaking, accounts and anti-cheat work.',
+      },
+      {
+        id: 'art-style',
+        label: 'Art style',
+        priority: 'P2',
+        mention: /\b(?:pixel[- ]art|low[- ]poly|realistic(?:[- ]looking)?|photorealistic|cartoon|stylized|cel[- ]shaded|hand[- ]drawn|voxel|anime)\b/i,
+        question: 'What visual style should the game use (pixel art, low-poly, realistic or cartoon)?',
+        why: 'The visual style decides the asset pipeline and art cost.',
+      },
+      {
+        id: 'reference',
+        label: 'Reference product',
+        priority: 'P2',
+        weak: true,
+        mention: /\b(?:like|similar to|inspired by|clone of|copy of)\s+[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*/,
+        question: 'Which features should it borrow from that reference, and which parts should be original?',
+        why: 'A reference product is inspiration, not a specification; every borrowed feature adds scope and may need a licence.',
+      },
+    ],
+  },
+  {
     id: 'app',
-    label: 'App or game',
-    detect: /\b(app|apps|application|game|software|tool|extension|plugin|bot)\b/i,
+    label: 'App',
+    detect: /\b(app|apps|application|software|tool|extension|plugin|bot)\b/i,
     topics: [
       {
         id: 'platforms',
@@ -450,7 +518,8 @@ export function detectProjectType(text) {
 export function coverTopics(text, typeId) {
   const type = PROJECT_TYPES.find((t) => t.id === typeId);
   if (!type) return [];
-  return [...type.topics, ...COMMON_TOPICS].map((t) => {
+  const common = type.common ? COMMON_TOPICS.filter((t) => type.common.includes(t.id)) : COMMON_TOPICS;
+  return [...type.topics, ...common].map((t) => {
     const spec = t.specific ? distinctMatches(t.specific, text) : [];
     const ment = t.mention ? distinctMatches(t.mention, text) : [];
     const mentions = [...(t.specific ? classifiedMatches(t.specific, text) : []), ...(t.mention ? classifiedMatches(t.mention, text) : [])];
@@ -469,7 +538,7 @@ export function coverTopics(text, typeId) {
       status = 'confirmed';
       quote = spec.join(' … ');
     } else if (ment.length) {
-      status = t.specific ? 'unclear' : 'confirmed';
+      status = t.specific || t.weak ? 'unclear' : 'confirmed';
       quote = ment.join(' … ');
     }
     return {

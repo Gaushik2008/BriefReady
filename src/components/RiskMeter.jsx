@@ -10,7 +10,7 @@ export default function RiskMeter({ counts, risk }) {
   return (
     <section className="panel" aria-labelledby="risk-title" aria-live="polite">
       <h2 id="risk-title" className="font-serif text-xl font-bold text-ink">Safe to quote?</h2>
-      <p className={`mt-2 font-serif text-6xl font-bold leading-none ${tone.text}`}>
+      <p className={`mt-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-none ${tone.text} whitespace-nowrap tabular-nums`}>
         {risk.score}
         <span className="ml-2 text-lg font-normal text-slate-600">out of 100</span>
       </p>
@@ -35,7 +35,7 @@ export default function RiskMeter({ counts, risk }) {
         <span>High 61 to 100</span>
       </p>
 
-      <p className="mt-4 text-sm text-ink">
+      <p className="mt-4 text-sm text-ink tabular-nums">
         <strong>{counts.unclear + counts.missing} of 7</strong> decisions are unclear or missing: {counts.confirmed} confirmed,{' '}
         {counts.unclear} unclear, {counts.missing} missing.
       </p>
