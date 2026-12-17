@@ -58,6 +58,25 @@ describe('Scenario 2: detailed portfolio request', () => {
     expect(row(r, 'audience').status).toBe('missing');
     expect(never(r)).toBe(true);
   });
+
+  it('flags competing page counts while keeping independent listed pages additive', async () => {
+    expect(row(await run('Build a website. Include 5 pages. We also need 10 pages.'), 'scope').status).toBe('unclear');
+    expect(row(await run('Create a portfolio website with Home, About, Services, Projects and Contact pages.'), 'scope').status).toBe('confirmed');
+  });
+
+  it('marks explicitly undecided scope as unclear rather than absent', async () => {
+    for (const text of ['We need a website but don’t know what pages yet.', 'Build a website. We still need to decide how many pages.', 'We want a dashboard but have not decided what it should track.']) {
+      expect(row(await run(text), 'scope').status).toBe('unclear');
+    }
+    expect(row(await run('We need a mobile app but have not decided Android or iOS.'), 'scope').status).toBe('missing');
+    expect(row(await run('Build an app for busy parents.'), 'audience').status).toBe('unclear');
+  });
+
+  it('keeps negation clause-local and handles emphatic not without wording', async () => {
+    const result = await run('Do not build a dashboard. Build a portfolio website, not without a contact form.');
+    expect(result.type.id).toBe('portfolio');
+    expect(result.candidates.some(x => x.category === 'scope' && /contact form/i.test(x.quote))).toBe(true);
+  });
   it('extracts the five pages, the theme and both contact options as grounded topics', async () => {
     const r = await run(text, items);
     expect(r.type.id).toBe('portfolio');
@@ -124,5 +143,31 @@ describe('no-AI fallback keeps the type consistent with the detected project typ
     expect(analyseFast('Build an AI chatbot for customer support.').statuses.type).toBe('confirmed');
     expect(analyseFast('Build an AI chatbot for customer support.').rows.find((r) => r.id === 'type').quote).toBe('AI');
     expect(analyseFast('Build a website with an AI chatbot.').rows.find((r) => r.id === 'type').quote).toBe('website');
+  });
+
+  it('keeps the named primary type when feature words name another category', () => {
+    const text = 'Build a mobile app with login, sign-up and a shopping cart. Include a search bar.';
+    expect(detectProjectType(text).id).toBe('mobile');
+    expect(analyseFast(text).statuses).toMatchObject({ type: 'confirmed', scope: 'confirmed' });
+    expect(detectProjectType("We don't need an online store, just a simple website.").id).toBe('website');
+    expect(detectProjectType('Build a backend API for inventory.').id).toBe('backend');
+  });
+
+  it('keeps explicit project types confirmed when platform details remain open', () => {
+    const result = analyseFast('We need a mobile app but have not decided Android or iOS.');
+    expect(result.rows.find((r) => r.id === 'type')).toMatchObject({ status: 'confirmed', quote: 'mobile app' });
+  });
+
+  it('keeps additive scope confirmed and marks explicit vague timing as unclear', () => {
+    const scope = analyseFast('Build a website with online payments, an admin dashboard and a gift card feature.');
+    expect(scope.statuses.scope).toBe('confirmed');
+    for (const text of ['Need it before the festival.', 'Finish in a few weeks.', 'Deliver it as early as you can.', 'We need it next month.']) {
+      expect(analyseFast(text).statuses.deadline).toBe('unclear');
+    }
+  });
+
+  it('captures concrete game styles and contradictory content provision', () => {
+    expect(analyseFast('Develop a pixel-art horror game.').statuses.style).toBe('confirmed');
+    expect(analyseFast('We will provide the logo, but also need you to design a new logo.').statuses.content).toBe('unclear');
   });
 });

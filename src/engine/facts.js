@@ -12,7 +12,7 @@ const UNIT = /^(day|week|month|hour|page|section|screen)s?$/;
 const SUFFIX = /^(lakhs?|lacs?|crores?|k)$/;
 const CURRENCY = [
   ['₹', /₹|\b(?:rs|inr|ru?pp?ees?)\b/i],
-  ['£', /£|\b(?:gbp|pounds? sterling)\b/i],
+  ['£', /£|\b(?:gbp|pounds?(?: sterling)?)\b/i],
   ['€', /€|\b(?:eur|euros?)\b/i],
   ['USD ', /\busd\b/i],
   ['$', /\$|\bdollars?\b/i],
@@ -100,7 +100,7 @@ export function splitSentences(text) {
   return out.map((s) => ({ ...s, text: text.slice(s.start, s.end) }));
 }
 
-const CLAUSE_BREAK = /,\s*(?:and|but|also|plus)\s+|\s+(?:and also|but|also|plus)\s+|\s+and\s+(?=(?:the|our|my|we|please)\b)/i;
+const CLAUSE_BREAK = /,\s*(?:and|but|also|plus)\s+|,\s*(?=(?:just|not sure|not without|it is|it’s|it's|instead|rather|with|add|include|build|create)\b)|\s+(?:and also|but|also|plus)\s+|\s+and\s+(?=(?:the|our|my|we|please|will)\b)/i;
 
 function clauseBoundsAt(text, index) {
   const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
@@ -135,18 +135,20 @@ export function changeCue(replyText, quote) {
 const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|may be|may add|later|in (?:the )?future|future|phase (?:2|two)|second phase|next phase|eventually|down the line|someday|nice to have|if (?:the )?(?:budget|time) allows|if time permits|v2)\b/i;
 const NEG_WORDS = /\b(?:don'?t|do not|doesn'?t|does not|won'?t|will not|no need|not need(?:ed)?|isn'?t needed|skip|drop|remove|exclude|excluding|cancel|scrap|instead of|rather than|no|not|without|never|nor)\b/gi;
 const NEG_BARE = /^(?:no|not|without|never|nor)$/i; // short negators only reach a few words ("no payments"), not across a list
-const POSITIVE_ACTION = /\b(?:add|include|including|build|create|plus)\b/i; // "skip the blog, ADD payments" resets the negation
 
 function negated(prefix) {
   let last = null;
   for (const m of prefix.matchAll(NEG_WORDS)) {
     // "Not only X, but also Y" adds X; the word "not" is not an exclusion.
     if (/^not$/i.test(m[0]) && /^\s+(?:only|just)\b/i.test(prefix.slice(m.index + m[0].length))) continue;
+    if (/^not$/i.test(m[0]) && /^\s+without\b/i.test(prefix.slice(m.index + m[0].length))) continue;
     if (NEG_BARE.test(m[0]) && prefix.length - (m.index + m[0].length) > 30) continue;
+    // "not without" is an emphatic positive, not an exclusion.
+    if (/^without$/i.test(m[0]) && /\bnot\s+$/.test(prefix.slice(0, m.index))) continue;
     last = m;
   }
   if (!last) return false;
-  return !POSITIVE_ACTION.test(prefix.slice(last.index + last[0].length));
+  return true;
 }
 
 // kind of one feature mention at `index` in `text`: 'new' | 'excluded' | 'future'

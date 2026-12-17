@@ -238,6 +238,13 @@ export const PROJECT_TYPES = [
     ],
   },
   {
+    id: 'backend',
+    label: 'Backend service',
+    detect: /\bbackend\s+(?:api|service|system)\b|\bapi service\b/i,
+    common: ['acceptance', 'hosting', 'maintenance'],
+    topics: [],
+  },
+  {
     id: 'integration',
     label: 'API or third-party integration',
     detect: /\b(api integration|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with))\b/i,
@@ -346,7 +353,7 @@ export const PROJECT_TYPES = [
   {
     id: 'website',
     label: 'Business website',
-    detect: /\b(web ?site|web page|business site|company site)\b/i,
+    detect: /\b(web ?site|websit(?:e|te)|web page|business site|company site|site)\b/i,
     topics: [
       {
         id: 'pages',
@@ -508,15 +515,12 @@ function classifiedMatches(re, text) {
 
 // The first matching type wins; order in PROJECT_TYPES goes from most to least specific.
 export function detectProjectType(text) {
-  const matches = PROJECT_TYPES.flatMap((t) => {
+  const matches = PROJECT_TYPES.flatMap((t, priority) => {
     const match = t.detect.exec(text);
-    return match ? [{ type: t, match }] : [];
+    return match && classifyMention(text, match.index) === 'new' ? [{ type: t, match, priority }] : [];
   });
-  const ai = matches.find(({ type }) => type.id === 'ai');
-  const earlierType = ai && matches.find(({ type, match }) => type.id !== 'ai' && match.index < ai.match.index);
-  const found = earlierType?.type ?? ai?.type ?? matches[0]?.type;
-  const match = matches.find(({ type }) => type === found)?.match;
-  return found ? { id: found.id, label: found.label, quote: match[0] } : null;
+  const found = matches.sort((a, b) => a.match.index - b.match.index || a.priority - b.priority)[0];
+  return found ? { id: found.type.id, label: found.type.label, quote: found.match[0] } : null;
 }
 
 export function coverTopics(text, typeId) {

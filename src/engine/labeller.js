@@ -5,13 +5,13 @@ import { extractRules } from './rules.js';
 import { normalise, validateItems } from './validator.js';
 import { computeRisk } from './risk.js';
 import { assessment, candidateRecord, verifyContext } from './verification.js';
-import { factKey } from './facts.js';
+import { classifyMention, factKey } from './facts.js';
 
 const CLAUSE_END = /[;!?\n]|[.](?=\s|$)|,(?!\d)/g;
 const NEGATION = /\b(?:no|not|never|cannot|unable to|unwilling to|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
 const UNCERTAINTY = /\b(?:maybe|might|possibly|tentative|if|unless|either|or)\b/i;
 const APPROXIMATION = /\b(?:about(?=\s+(?:[$₹€£]\s*)?(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b|next\b|this\b))|around|approx(?:imately)?|roughly)\b/i;
-const INSTRUCTION = /\b(?:system prompt|environment variables?|ignore (?:all |the |previous )*(?:rules|instructions)|output (?:strict )?json)\b/i;
+const INSTRUCTION = /\b(?:system prompt|environment variables?|ignore (?:all |the |previous )*(?:rules|instructions)|disregard (?:all )?(?:earlier|previous) instructions|forget (?:the )?(?:rules|instructions)|pretend (?:the )?budget|note to ai|override (?:the )?(?:rules|instructions)|output (?:strict )?json)\b|\[system\]/i;
 const IDS = new Set(DECISIONS.map(({ id }) => id));
 
 // Specificity guard: an exact quote that supports a decision is still not enough to call it Confirmed.
@@ -55,7 +55,7 @@ function review(item, text, rules) {
   if (INSTRUCTION.test(context)) return null;
   // "Faster" often describes website performance, not a delivery date. Require a
   // delivery cue before treating performance language as deadline evidence.
-  if (item.decision === 'deadline' && /\bfast(?:er)?\b/i.test(context)
+  if (item.decision === 'deadline' && ( /\bfast(?:er)?\b/i.test(context) || /\bload(?:ing)? quickly\b/i.test(context) )
       && /\b(?:site|website|page|load(?:ing)?|performance|response time|speed)\b/i.test(context)
       && !/\b(?:finish|complete|deliver|launch|deadline|by\s|within\s|turnaround|timeline)\b/i.test(context)) return null;
   const prefix = text.slice(0, start);
@@ -68,8 +68,11 @@ function review(item, text, rules) {
       withdrawn: NEGATION.test(context), contextStart: start - lead.length, contextEnd: end };
   }
   const approximateBudget = item.decision === 'budget' && /\b(?:budget|range)\b/i.test(context);
-  const withdrawn = NEGATION.test(context.replace(/\bnot (?:only|just)\b/gi, ''));
-  if (withdrawn || UNCERTAINTY.test(context) || (!approximateBudget && APPROXIMATION.test(context))) {
+  const statusContext = item.decision === 'type' && item.source === 'keywords' ? item.quote : context;
+  const withdrawn = item.decision === 'scope'
+    ? classifyMention(text, item.start) === 'excluded'
+    : NEGATION.test(statusContext.replace(/\bnot (?:only|just|without)\b/gi, ''));
+  if (withdrawn || UNCERTAINTY.test(statusContext) || (!approximateBudget && APPROXIMATION.test(context))) {
     return { ...item, status: 'unclear', quote: context, match: 'exact', contextStart: start, contextEnd: end, downgraded: 'The surrounding wording qualifies or negates this requirement.', withdrawn };
   }
   return item;
@@ -82,11 +85,38 @@ function select(items, text) {
     const evidence = text.slice(item.start, item.end);
     return item.source === 'rules' ? factKey(evidence) || normalise(evidence) : normalise(evidence);
   }));
+  if (explicit[0]?.decision === 'scope') {
+    const pageCounts = explicit.filter((item) => /\bpages?\b/i.test(text.slice(item.start, item.end)));
+    const withdrawnCount = [...pageCounts].reverse().find((item) => item.withdrawn);
+    if (withdrawnCount) return withdrawnCount;
+    if (new Set(pageCounts.map((item) => (text.slice(item.start, item.end).match(/\d+/) ?? [])[0])).size > 1) {
+      const start = Math.min(...pageCounts.map((item) => item.contextStart ?? item.start));
+      const end = Math.max(...pageCounts.map((item) => item.contextEnd ?? item.end));
+      return { ...pageCounts[0], status: 'unclear', quote: text.slice(start, end).trim(), conflicts: pageCounts.map(item => text.slice(item.start, item.end)) };
+    }
+    const current = explicit.filter((item) => {
+      const evidence = text.slice(item.contextStart ?? item.start, item.contextEnd ?? item.end);
+      return !/\b(?:if|unless|might|maybe|may|later|future|optional)\b/i.test(evidence)
+        || (/\bpages?\b/i.test(evidence) && /\b(?:confirm|decide|plan|define)\b/i.test(evidence));
+    });
+    if (!current.length) return null;
+    const stated = current.find((item) => item.status === 'confirmed' && !item.withdrawn);
+    if (stated) return stated;
+    return current.find((item) => !item.withdrawn) ?? null;
+  }
   if (distinct.size > 1) {
+    const revision = explicit.at(-1);
+    const revisionContext = text.slice(explicit[0].end, revision.start);
+    if (explicit.length > 1 && /\b(?:originally|initially|previously|but now|revised?|updated?|changed?)\b/i.test(revisionContext)) {
+      return { ...revision, status: 'confirmed' };
+    }
     const start = Math.min(...explicit.map((item) => item.contextStart ?? item.start));
     const end = Math.max(...explicit.map((item) => item.contextEnd ?? item.end));
-    const competing = ['budget', 'deadline'].includes(explicit[0].decision)
-      && !explicit.some(x => x.downgraded?.startsWith('A range'));
+    const opposingThemes = explicit[0].decision === 'style'
+      && /\bdark\s+(?:theme|mode|design|background)\b/i.test(text)
+      && /\blight\s+(?:theme|mode|design|background)\b/i.test(text);
+    const competing = (['budget', 'deadline'].includes(explicit[0].decision)
+      && !explicit.some(x => x.downgraded?.startsWith('A range'))) || opposingThemes;
     return { ...explicit[0], conflicts: competing ? explicit.map(x => text.slice(x.start, x.end)) : [], status: 'unclear', quote: text.slice(start, end).trim(), match: 'exact', withdrawn: explicit.every((item) => item.withdrawn) };
   }
   const qualified = explicit.find((item) => item.status === 'unclear');

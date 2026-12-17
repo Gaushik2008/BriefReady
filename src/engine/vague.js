@@ -9,11 +9,11 @@ const VAGUE = [
   },
   {
     decision: 'deadline',
-    re: /\b(quickly|asap|as soon as possible|soon|urgent(?:ly)?|fast|right away|immediately|in a hurry|quick turnaround)\b/i,
+    re: /\b(quickly|asap|as soon as possible|as early as (?:you|we) can|soon|urgent(?:ly)?|fast|right away|immediately|in a hurry|quick turnaround|before (?:the )?(?:festival|holiday season|diwali)|by (?:the end of )?(?:next )?quarter|(?:in|within) a few weeks|next month|next quarter|next summer|before next summer|someday|in the future|deadline is flexible)\b/i,
   },
   {
     decision: 'budget',
-    re: /\b(affordable|cheap(?:ly)?|low[- ]cost|reasonable (?:price|budget|cost)|flexible budget|budget (?:is )?flexible)\b/i,
+    re: /\b(affordable|cheap(?:ly)?|low[- ]cost|reasonable (?:price|budget|cost)|flexible budget|budget (?:is )?flexible|budget but have not decided (?:how much|the amount)|not sure about the budget|budget is still being discussed|budget is not final|budget depends on the proposal|modest amount|money is tight|smaller budget)\b/i,
   },
 ];
 

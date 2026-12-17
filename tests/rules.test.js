@@ -42,6 +42,12 @@ describe('rules: explicit numbers, dates, currencies, page counts', () => {
   it('recognizes written pound currencies', () => {
     expect(byDecision('Budget is 3,000 pounds.')).toEqual({ budget: ['Budget is 3,000 pounds'] });
     expect(byDecision('Budget 1,800 pounds sterling.')).toEqual({ budget: ['Budget 1,800 pounds sterling'] });
+    expect(byDecision('Budget is 50k rupees.')).toEqual({ budget: ['Budget is 50k rupees'] });
+    expect(byDecision('Budget is 1,20,000/- rupees.')).toEqual({ budget: ['Budget is 1,20,000/- rupees'] });
+  });
+
+  it('recognizes dot-separated day-first deadlines', () => {
+    expect(byDecision('Please deliver by 25.11.2027.').deadline).toEqual(['by 25.11.2027']);
   });
 
   it('does not mistake an About page for an approximate amount', () => {

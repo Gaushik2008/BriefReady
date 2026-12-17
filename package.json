@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "evaluate:round3": "node scripts/eval3.mjs",
+    "evaluate:frozen": "node scripts/evaluate-frozen-1000.mjs",
     "evaluate:round2": "node scripts/evaluate-round2.mjs",
     "lint": "eslint .",
     "live-check": "node scripts/live-check.mjs"

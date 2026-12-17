@@ -1,6 +1,6 @@
 // Independent of the extraction model. A paraphrase can suggest a question,
 // but only source spans accepted by validator.js can support a decision.
-const RANGE = /\d[\d,.]*\s*(?:k|m|lakhs?)?\s*(?:[-–—]|to\b)\s*(?:[$₹€£]|USD|INR|GBP|EUR)?\s*\d|\bbetween\b.+\band\b.+\d/i;
+const RANGE = /\d[\d,.]*\s*(?:k|m|lakhs?)?\s*(?:[-–—]|to\b)\s*(?:[$₹€£]|USD|INR|GBP|EUR)?\s*\d|\bbetween\b.+\band\b.+\d|\b(?:under|below|less than|up to|at most|no more than)\s*(?:[$₹€£]|USD|INR|GBP|EUR)?\s*\d/i;
 const LATER = /\b(?:later|defer(?:red)?|phase (?:two|2)|next phase|eventually|optional|except|pending|subject to|provided that|depending on)\b/i;
 
 function invalidDate(quote) {
@@ -27,7 +27,7 @@ export function verifyContext(item, context, prefix) {
   const right = context.slice(offset + quote.length).split(/\b(?:and|but|while|whereas)\b/i)[0];
   const local = left + quote + right;
   if (decision === 'budget' && !/\b(?:project budget|budget (?:is |of )?[$₹€£])\b/i.test(local)
-      && /\b(?:sells?|selling|sold|retails?|retailing|unit price|priced at|list price|sale price|revenue|spent|last year|per item|each|product price|salary|subscription fee)\b/i.test(local))
+      && /\b(?:sells?|selling|sold|retails?|retailing|unit price|priced at|list price|sale price|revenue|spent|last year|per item|each|product price|salary|subscription fee|plan costs?|membership costs?)\b/i.test(local))
     return reject('This amount describes another transaction.');
   if (decision === 'deadline') {
     if (/\b(?:ago|response time|reply time|sla|response target|responds?|repl(?:y|ies)|responding|turnaround for support|last year|last month|previously|warranty|trial period)\b/i.test(local))

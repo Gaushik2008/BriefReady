@@ -9,16 +9,17 @@ const NUMWORD = '(?:one|two|three|four|five|six|seven|eight|nine|ten)';
 
 const DATE_LEAD = '(?:(?:launch|live|go\\s+live|ready|done|due|delivered?)\\s+)?(?:(?:by|before|on|until|till)\\s+)?';
 const DATE_CORE =
-  `(?:\\d{1,2}${ORD}\\s+(?:of\\s+)?${MONTH}\\b|\\b${MONTH}\\s+\\d{1,2}${ORD}\\b|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{2,4})(?:,?\\s+\\d{4})?`;
+  `(?:\\d{1,2}${ORD}\\s+(?:of\\s+)?${MONTH}\\b|\\b${MONTH}\\s+\\d{1,2}${ORD}\\b|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[./]\\d{1,2}[./]\\d{2,4})(?:,?\\s+\\d{4})?`;
 
 const AMOUNT_SUFFIX = '(?:\\s?(?:k|lakhs?|lacs?|crores?|m)\\b)?';
 const MONEY_PRE = `(?:\u20B9|rs\\.?|inr|usd|eur|gbp|\\$|\u20AC|\u00A3)\\s?\\d+(?:,\\d+)*(?:\\.\\d+)?${AMOUNT_SUFFIX}`;
-const MONEY_POST = '\\d+(?:,\\d+)*(?:\\.\\d+)?\\s?(?:rupees|ruppees|rupes|rs|inr|usd|eur|gbp|dollars|euros|pounds?(?:\\s+sterling)?|lakhs?|lacs?|crores?)\\b';
+const MONEY_POST = '\\d+(?:,\\d+)*(?:\\.\\d+)?\\s?(?:k|lakhs?|lacs?|crores?|m)?\\s*(?:/-\\s*)?(?:rupees|ruppees|rupes|rs|inr|usd|eur|gbp|dollars|euros|pounds?(?:\\s+sterling)?)\\b';
+const MONEY_SUFFIX = '\\d+(?:,\\d+)*(?:\\.\\d+)?\\s?(?:k|lakhs?|lacs?|crores?|m)\\b';
 const BUDGET_LEAD = '(?:budget\\s*(?:of|is|around|about|approx\\.?|:)?\\s*)?';
 
 const RULES = [
   { decision: 'style', re: /\b(?:dark|light)\s+(?:theme|mode)\b/giu },
-  { decision: 'budget', re: new RegExp(`${BUDGET_LEAD}(?:${MONEY_PRE}|${MONEY_POST})`, 'giu') },
+  { decision: 'budget', re: new RegExp(`${BUDGET_LEAD}(?:${MONEY_PRE}|${MONEY_POST}|${MONEY_SUFFIX})`, 'giu') },
   { decision: 'deadline', re: new RegExp(`${DATE_LEAD}${DATE_CORE}`, 'giu') },
   {
     decision: 'deadline',
