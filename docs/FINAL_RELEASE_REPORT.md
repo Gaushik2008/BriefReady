@@ -9,6 +9,7 @@ This is a verified local development checkpoint, not a production release.
 - Working tree: clean after that report commit.
 - GitHub push/CI: none for this candidate.
 - Vercel deployment: not triggered; the deployed remote version was not changed.
+- Existing production root health check: HTTP 200; no production analysis/fallback flow test was run.
 - Validation: 375 unit tests, lint, production build, Chromium and Firefox E2E 51/51 each, audit zero vulnerabilities; see `FINAL_VERIFICATION.md`.
 - WebKit could not launch because host libraries `libicu74`, `libevent-2.1-7t64`, and `libavif16` are absent.
 - Original frozen offline benchmark: 99.25% assertion accuracy, 96.6% request-level accuracy. The request-level target remains unmet.
