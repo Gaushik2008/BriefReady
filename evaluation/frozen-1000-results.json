@@ -6,16 +6,16 @@
   "uniqueRequests": 1000,
   "assertionAccuracy": {
     "checks": 13025,
-    "passed": 12927,
-    "failedRequests": 34,
-    "failedAssertions": 98,
-    "fraction": 0.992476
+    "passed": 12907,
+    "failedRequests": 52,
+    "failedAssertions": 118,
+    "fraction": 0.99094
   },
   "requestAccuracy": {
-    "passed": 966,
-    "failed": 34,
+    "passed": 948,
+    "failed": 52,
     "total": 1000,
-    "fraction": 0.966
+    "fraction": 0.948
   },
   "byCategory": {
     "website": {
@@ -69,10 +69,10 @@
     "automation": {
       "requests": 100,
       "checks": 1280,
-      "passed": 1210,
-      "failedRequests": 24,
-      "assertionAccuracy": 0.945313,
-      "requestAccuracy": 0.76
+      "passed": 1190,
+      "failedRequests": 42,
+      "assertionAccuracy": 0.929688,
+      "requestAccuracy": 0.58
     },
     "ambiguous": {
       "requests": 100,
@@ -104,7 +104,7 @@
     "risk/score": 33,
     "risk/band": 13,
     "status/deadline": 11,
-    "projectType": 4,
+    "projectType": 24,
     "status/type": 4,
     "anchor/type": 5,
     "status/budget": 1
@@ -1393,6 +1393,350 @@
       ]
     },
     {
+      "id": "AUTO-041",
+      "category": "automation",
+      "text": "Build an automation tool that emails the daily sales report every Monday. Budget is ₹65,000. It must be ready by 2027-06-30.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "2027-06-30"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 65000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "ready by 2027-06-30",
+          "scope": null,
+          "budget": "Budget is ₹65,000",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is ₹65,000"
+          ],
+          "deadline": [
+            "ready by 2027-06-30"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-042",
+      "category": "automation",
+      "text": "Build an automation tool that emails new invoice summaries every Monday. Budget is USD 800. Launch on 12 November 2027.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "12 November 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 800
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "Launch on 12 November 2027",
+          "scope": null,
+          "budget": "Budget is USD 800",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is USD 800"
+          ],
+          "deadline": [
+            "Launch on 12 November 2027"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-043",
+      "category": "automation",
+      "text": "Build an automation tool that emails weekly stock alerts every Monday. Budget is EUR 6,000. Complete the work in 45 days.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "in 45 days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 6000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "in 45 days",
+          "scope": null,
+          "budget": "Budget is EUR 6,000",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is EUR 6,000"
+          ],
+          "deadline": [
+            "in 45 days"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-044",
+      "category": "automation",
+      "text": "Build an automation tool that emails the Monday KPI email every Monday. Budget is 4,500 pounds. We want to launch by 5 December 2027.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "5 December 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 4500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "launch by 5 December 2027",
+          "scope": null,
+          "budget": "Budget is 4,500 pounds",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is 4,500 pounds"
+          ],
+          "deadline": [
+            "launch by 5 December 2027"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
       "id": "AUTO-045",
       "category": "automation",
       "text": "Build an automation tool that emails new signup summaries every Monday. Budget is 50,000 rupees. Finish everything within 3 months.",
@@ -1436,7 +1780,7 @@
         }
       },
       "actual": {
-        "projectType": "app",
+        "projectType": "automation",
         "statuses": {
           "type": "confirmed",
           "style": "missing",
@@ -1454,7 +1798,7 @@
           "advice": "Ask first"
         },
         "quotes": {
-          "type": "tool",
+          "type": "automation tool",
           "style": null,
           "deadline": "within 3 months",
           "scope": "signup",
@@ -1473,13 +1817,800 @@
             "signup"
           ],
           "type": [
-            "tool"
+            "automation tool"
           ]
         }
       },
       "failedAssertions": [
+        "projectType",
         "status/scope",
         "risk/score"
+      ]
+    },
+    {
+      "id": "AUTO-046",
+      "category": "automation",
+      "text": "Build an automation tool that emails overdue task reminders every Monday. Budget is $4k. Ready by 28 February 2027.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "28 February 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 4000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "Ready by 28 February 2027",
+          "scope": null,
+          "budget": "Budget is $4k",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is $4k"
+          ],
+          "deadline": [
+            "Ready by 28 February 2027"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-047",
+      "category": "automation",
+      "text": "Build an automation tool that emails support ticket digests every Monday. Budget is €900. Go live within 10 working days.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "within 10 working days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 900
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "within 10 working days",
+          "scope": null,
+          "budget": "Budget is €900",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is €900"
+          ],
+          "deadline": [
+            "within 10 working days"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-048",
+      "category": "automation",
+      "text": "Build an automation tool that emails attendance summaries every Monday. Budget is £2,500. Deadline is 7 October 2027.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "7 October 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 2500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "7 October 2027",
+          "scope": null,
+          "budget": "Budget is £2,500",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is £2,500"
+          ],
+          "deadline": [
+            "7 October 2027"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-049",
+      "category": "automation",
+      "text": "Build an automation tool that emails monthly expense reports every Monday. Budget is 60,000 ruppees. We need to launch by 15 March 2027.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "15 March 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 60000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "launch by 15 March 2027",
+          "scope": null,
+          "budget": "Budget is 60,000 ruppees",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is 60,000 ruppees"
+          ],
+          "deadline": [
+            "launch by 15 March 2027"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-050",
+      "category": "automation",
+      "text": "Build an automation tool that emails delivery delay alerts every Monday. Budget is $1,200. Please go live on 20 January 2027.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "20 January 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 1200
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "go live on 20 January 2027",
+          "scope": null,
+          "budget": "Budget is $1,200",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is $1,200"
+          ],
+          "deadline": [
+            "go live on 20 January 2027"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-081",
+      "category": "automation",
+      "text": "Lumen Yoga needs an automation tool that syncs orders. Budget is €900–€1,200. We need it ASAP.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "EUR",
+          "range": [
+            900,
+            1200
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "ASAP",
+          "scope": null,
+          "budget": "Budget is €900–€1,200",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is €900–€1,200",
+            "Budget is €900–€1,200"
+          ],
+          "deadline": [
+            "ASAP"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-082",
+      "category": "automation",
+      "text": "Copper Kettle Bakery needs an automation tool that syncs contacts. Budget is between $500 and $800. Please deliver it quickly.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "USD",
+          "range": [
+            500,
+            800
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "quickly",
+          "scope": null,
+          "budget": "Budget is between $500 and $800",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is between $500 and $800",
+            "$800"
+          ],
+          "deadline": [
+            "quickly"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-083",
+      "category": "automation",
+      "text": "Harbor Realty needs an automation tool that syncs invoices. Budget: ₹40,000 to ₹60,000. It should be done soon.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "INR",
+          "range": [
+            40000,
+            60000
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "soon",
+          "scope": null,
+          "budget": "Budget: ₹40,000 to ₹60,000",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget: ₹40,000 to ₹60,000",
+            "Budget: ₹40,000 to ₹60,000"
+          ],
+          "deadline": [
+            "soon"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-084",
+      "category": "automation",
+      "text": "Pixel Grove needs an automation tool that syncs bookings. Budget is between £2,000 and £3,000. Finish as soon as possible.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "GBP",
+          "range": [
+            2000,
+            3000
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "as soon as possible",
+          "scope": null,
+          "budget": "Budget is between £2,000 and £3,000",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is between £2,000 and £3,000",
+            "£3,000"
+          ],
+          "deadline": [
+            "as soon as possible"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
       ]
     },
     {
@@ -1528,7 +2659,7 @@
         }
       },
       "actual": {
-        "projectType": "app",
+        "projectType": "automation",
         "statuses": {
           "type": "confirmed",
           "style": "missing",
@@ -1546,7 +2677,7 @@
           "advice": "Ask first"
         },
         "quotes": {
-          "type": "tool",
+          "type": "automation tool",
           "style": null,
           "deadline": "urgent",
           "scope": "inventory",
@@ -1566,14 +2697,460 @@
             "inventory"
           ],
           "type": [
-            "tool"
+            "automation tool"
           ]
         }
       },
       "failedAssertions": [
+        "projectType",
         "status/scope",
         "risk/score",
         "risk/band"
+      ]
+    },
+    {
+      "id": "AUTO-086",
+      "category": "automation",
+      "text": "Saffron Kitchen needs an automation tool that syncs tickets. Budget is $1,000 to $1,500. We need it before the festival.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "USD",
+          "range": [
+            1000,
+            1500
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "before the festival",
+          "scope": null,
+          "budget": "Budget is $1,000 to $1,500",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is $1,000 to $1,500",
+            "Budget is $1,000 to $1,500"
+          ],
+          "deadline": [
+            "before the festival"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-087",
+      "category": "automation",
+      "text": "Atlas Tutoring needs an automation tool that syncs payments. Budget between ₹80,000 and ₹1,20,000. Can you finish in a few weeks?",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "INR",
+          "range": [
+            80000,
+            120000
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "in a few weeks",
+          "scope": null,
+          "budget": "Budget between ₹80,000 and ₹1,20,000",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget between ₹80,000 and ₹1,20,000",
+            "₹1,20,000"
+          ],
+          "deadline": [
+            "in a few weeks"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-088",
+      "category": "automation",
+      "text": "Meadow Salon needs an automation tool that syncs emails. Budget is £3,000–£4,000. We need it live next month.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "GBP",
+          "range": [
+            3000,
+            4000
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "next month",
+          "scope": null,
+          "budget": "Budget is £3,000–£4,000",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is £3,000–£4,000",
+            "Budget is £3,000–£4,000"
+          ],
+          "deadline": [
+            "next month"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-089",
+      "category": "automation",
+      "text": "BrightPath Learning needs an automation tool that syncs events. Budget is €2,000–€2,800. It has to be ready before the holiday season.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "EUR",
+          "range": [
+            2000,
+            2800
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "before the holiday season",
+          "scope": null,
+          "budget": "Budget is €2,000–€2,800",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is €2,000–€2,800",
+            "Budget is €2,000–€2,800"
+          ],
+          "deadline": [
+            "before the holiday season"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "AUTO-090",
+      "category": "automation",
+      "text": "Juniper Hotel needs an automation tool that syncs documents. Budget is $2,000 to $3,000. Deliver as early as you can.",
+      "expected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "USD",
+          "range": [
+            2000,
+            3000
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "as early as you can",
+          "scope": null,
+          "budget": "Budget is $2,000 to $3,000",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is $2,000 to $3,000",
+            "Budget is $2,000 to $3,000"
+          ],
+          "deadline": [
+            "as early as you can"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
       ]
     },
     {

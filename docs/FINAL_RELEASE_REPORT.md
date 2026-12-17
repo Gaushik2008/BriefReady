@@ -1,20 +1,36 @@
 # Final release report
 
-This is a verified local development checkpoint, not a production release.
+## Release candidate
 
-- Branch: `main`.
-- Starting commit: `cdef4dc`.
-- Remote baseline at inspection: `origin/main` at `2d7b1b7`; local `main` contained verified work ahead of origin.
-- Candidate implementation commit: `1f8ea53` (`Adjudicate benchmark label conflicts`), containing the final code, frozen report, and adjudication evidence; this report is tracked in a subsequent documentation-only commit.
-- Working tree: clean after that report commit.
-- GitHub push/CI: none for this candidate.
-- Vercel deployment: not triggered; the deployed remote version was not changed.
-- Existing production root health check: HTTP 200; no production analysis/fallback flow test was run.
-- Validation: 375 unit tests, lint, production build, Chromium and Firefox E2E 51/51 each, audit zero vulnerabilities; see `FINAL_VERIFICATION.md`.
-- WebKit could not launch because host libraries `libicu74`, `libevent-2.1-7t64`, and `libavif16` are absent.
-- Original frozen offline benchmark: 99.25% assertion accuracy, 96.6% request-level accuracy. The request-level target remains unmet.
-- Separately adjudicated v1: 100% on its corrected 13,021 assertions and 1,000 requests; labels are agent-reviewed and awaiting human review, so this is not an independent holdout or replacement for the original result.
-- Round 3: 19/20; one reviewed check remains unsuccessful.
-- Live provider evaluation and independent holdout: not run.
+- Repository: `Gaushik2008/BriefReady`; branch: `main`.
+- Starting comparison checkpoint: `33991a8`; selected source candidate: `02c8e59` plus verified local corrections.
+- The selected candidate adds explicit automation classification and fixes additional extraction and quoted-request cases. It is semantically broader than `33991a8`, although it scores lower against older frozen labels.
+- Direct push and production deployment are authorized under the deadline exception. Final commit, CI and deployment status must be filled after release.
 
-Do not claim the 10/10 or production release criteria are met. The synthetic benchmark contains questionable expected scope labels; original cases and measured failures were preserved.
+## Measured results
+
+| Check | Result |
+|---|---:|
+| Frozen benchmark assertions | 12,907 / 13,025 (99.09%) |
+| Frozen full requests | 948 / 1,000 (94.8%); 52 failed |
+| `33991a8` frozen baseline | 12,927 / 13,025 (99.25%); 966 / 1,000 (96.6%) |
+| Agent-adjudicated v3 | 13,011 / 13,011; 1,000 / 1,000. Agent-reviewed labels, not independent human validation |
+| Cycle-5 development set | 598 / 598; tuned during development, not an independent holdout |
+| Unit tests | 500 / 500 |
+| Round 2 | 56 / 56 statuses; evidence 23 / 23; risk 8 / 8 |
+| Round 3 | 19 / 20 |
+| Chromium E2E | 51 / 51 |
+| Firefox E2E | Pending final run |
+| Lint / build / dependency audit | Passed / passed / zero reported vulnerabilities |
+
+The 18-request decrease from the `33991a8` frozen score is primarily due to the explicit `automation` project type: 20 cases previously labelled as generic `app` no longer match. The newer category is retained as a supported project type; frozen expectations remain unchanged. Other classifier changes reduce some mismatches. The original benchmark is synthetic and its request-level target is waived for this deadline release.
+
+R3-016 remains disputed: its bounded budget range (`$500` to `$800`) is labelled confirmed by Round 3, while Round 2 treats a range without one committed amount as unclear. The deterministic behavior preserves the ambiguity; this is not a known critical defect.
+
+## Limitations and release checks
+
+- Independent holdout: incomplete. No independent accuracy claim is made.
+- Live NVIDIA inference: not evaluated; local provider credentials were unavailable. Prior production API probes used deterministic fallback and are not counted as live AI success.
+- WebKit: unavailable because host libraries are missing (`libicu74`, `libevent-2.1-7t64`, `libavif16`).
+- Production UI smoke checks and expected deployed commit: pending after Vercel deployment.
+- GitHub Actions for the release commit: pending push.

@@ -1,0 +1,241 @@
+{
+  "benchmark": "BriefReady development regression set cycle 3",
+  "datasetSchema": "briefready-development-210-cycle3-v1",
+  "frozenAgainstCommit": "c2715fd01c9e8f60d7b7c1586f6d42e4e70c4e69",
+  "methodology": "Deterministic offline engine; assertion agreement and request-level pass rate are reported separately. Synthetic expectations are not human validation.",
+  "uniqueRequests": 210,
+  "assertionAccuracy": {
+    "checks": 644,
+    "passed": 641,
+    "failedRequests": 2,
+    "failedAssertions": 3,
+    "fraction": 0.995342
+  },
+  "requestAccuracy": {
+    "passed": 208,
+    "failed": 2,
+    "total": 210,
+    "fraction": 0.990476
+  },
+  "byCategory": {
+    "website": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "mobile": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "fullstack": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ecommerce": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ai": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "saas": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "game": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "enterprise": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "analytics": {
+      "requests": 10,
+      "checks": 30,
+      "passed": 30,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "automation": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ambiguous": {
+      "requests": 15,
+      "checks": 46,
+      "passed": 45,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.978261,
+      "requestAccuracy": 0.933333
+    },
+    "contradictory": {
+      "requests": 15,
+      "checks": 48,
+      "passed": 46,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.958333,
+      "requestAccuracy": 0.933333
+    },
+    "unrealistic": {
+      "requests": 10,
+      "checks": 40,
+      "passed": 40,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "exclusions": {
+      "requests": 10,
+      "checks": 30,
+      "passed": 30,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "adversarial": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    }
+  },
+  "failedAssertions": {
+    "status/budget": 1,
+    "projectType": 1,
+    "status/type": 1
+  },
+  "failures": [
+    {
+      "id": "Z-152",
+      "category": "ambiguous",
+      "text": "We may consider an online service once next year’s budget is known.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "budget": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "status/budget"
+      ]
+    },
+    {
+      "id": "Z-173",
+      "category": "contradictory",
+      "text": "The original concept is a 2D game, but the newest brief requires 3D rendering.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "game",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "2D game",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "2D game"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    }
+  ]
+}

@@ -72,7 +72,7 @@ function review(item, text, rules) {
   const withdrawn = item.decision === 'scope'
     ? classifyMention(text, item.start, item.quote) === 'excluded'
     : NEGATION.test(statusContext.replace(/\bnot (?:only|just|without)\b/gi, ''));
-  if (withdrawn || UNCERTAINTY.test(statusContext) || (!approximateBudget && APPROXIMATION.test(context))) {
+  if (withdrawn || UNCERTAINTY.test(statusContext) || (item.decision === 'scope' && APPROXIMATION.test(context)) || (item.decision === 'budget' && !approximateBudget && APPROXIMATION.test(context))) {
     return { ...item, status: 'unclear', quote: context, match: 'exact', contextStart: start, contextEnd: end, downgraded: 'The surrounding wording qualifies or negates this requirement.', withdrawn };
   }
   return item;

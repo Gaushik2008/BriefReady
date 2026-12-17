@@ -1,0 +1,3585 @@
+{
+  "version": "briefready-frozen-failure-review-v1",
+  "sourceBenchmark": "benchmark-1000-cases.json",
+  "sourceResults": "evaluation/frozen-1000-results.json",
+  "originalFrozenResults": {
+    "requests": 1000,
+    "assertions": 13025,
+    "passedAssertions": 12927,
+    "failedAssertions": 98,
+    "passedRequests": 966,
+    "failedRequests": 34
+  },
+  "adjudicationsReviewed": 34,
+  "reviewedCases": [
+    {
+      "id": "WEB-041",
+      "category": "website",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Build a company website. Use our brand guidelines. We will provide the logo and photos. Budget is ₹50,000. Make my website load faster.",
+      "exactSourceEvidence": "Make my website load faster.",
+      "originalExpected": {
+        "projectType": "website",
+        "decisions": {
+          "type": "confirmed",
+          "style": "confirmed",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "confirmed",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "website",
+          "style": "brand guidelines",
+          "content": "We will provide the logo"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 40,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "website",
+        "statuses": {
+          "scope": "unclear"
+        },
+        "risk": {
+          "score": 43,
+          "weighted": 6.5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "website",
+        "decisions": {
+          "type": "confirmed",
+          "style": "confirmed",
+          "deadline": "missing",
+          "scope": "unclear",
+          "budget": "confirmed",
+          "content": "confirmed",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "website",
+          "style": "brand guidelines",
+          "content": "We will provide the logo"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 43,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 40,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Faster page loading is an explicit but unquantified performance requirement, so its evidence is unclear rather than absent.",
+      "remainingUncertainty": "Medium: the request clearly asks for faster loading, while the product policy treats unquantified performance requirements as unclear rather than missing.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "SAAS-041",
+      "category": "saas",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Atlas Tutoring needs a client portal. Use our brand palette. Budget is ₹65,000. Make my website load faster.",
+      "exactSourceEvidence": "Make my website load faster.",
+      "originalExpected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "confirmed",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "portal",
+          "style": "brand palette"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 65000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 67,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 26,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "saas",
+        "statuses": {
+          "scope": "unclear"
+        },
+        "risk": {
+          "score": 57,
+          "weighted": 8.5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "confirmed",
+          "deadline": "missing",
+          "scope": "unclear",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "portal",
+          "style": "brand palette"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 65000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 57,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 26,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Faster page loading is an explicit but unquantified performance requirement, so its evidence is unclear rather than absent.",
+      "remainingUncertainty": "Medium: the request clearly asks for faster loading, while the product policy treats unquantified performance requirements as unclear rather than missing.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-017",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Create a webhook automation that syncs refunds to a finance sheet. Budget is 2,750 euros. We want to launch by 5 December 2027.",
+      "exactSourceEvidence": "syncs refunds to a finance sheet",
+      "originalExpected": {
+        "projectType": "integration",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "webhook",
+          "deadline": "5 December 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 2750
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "integration",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "integration",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "webhook",
+          "deadline": "5 December 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 2750
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The request explicitly asks to sync refunds to a finance sheet.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-025",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Lumen Yoga needs an internal dashboard for tracking inventory levels. Budget is ₹1,25,000.",
+      "exactSourceEvidence": "internal dashboard for tracking inventory levels",
+      "originalExpected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "dashboard"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 125000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "saas",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "dashboard"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 125000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The internal dashboard is explicitly for tracking inventory levels.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-031",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Cedar & Co. runs a boutique gym business. Build a backend API for its inventory. Budget is ₹50,000. We need it finished in 8 weeks.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; finished in 8 weeks",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "in 8 weeks"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "in 8 weeks"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request says it must be finished in 8 weeks.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-032",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Northline Logistics runs a restaurant business. Build a backend API for its inventory. Budget is $1.5k. It must be ready by 2027-06-30.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; ready by 2027-06-30",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "2027-06-30"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 1500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "2027-06-30"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 1500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request gives a ready-by date.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-033",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Lumen Yoga runs a photography studio business. Build a backend API for its inventory. Budget is €1,250. Launch on 12 November 2027.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; Launch on 12 November 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "12 November 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 1250
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "12 November 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 1250
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request gives a launch date.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-034",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Copper Kettle Bakery runs a interior design firm business. Build a backend API for its inventory. Budget is GBP 2,000. Complete the work in 45 days.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; Complete the work in 45 days",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "in 45 days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 2000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "in 45 days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 2000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request says to complete the work in 45 days.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-035",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Harbor Realty runs a logistics company business. Build a backend API for its inventory. Budget is ₹2 lakh. We want to launch by 5 December 2027.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; launch by 5 December 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "5 December 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 200000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "5 December 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 200000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request gives a launch date.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-036",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Pixel Grove runs a hotel business. Build a backend API for its inventory. Budget is USD 1,000. Finish everything within 3 months.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; within 3 months",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 3 months"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 1000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 3 months"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 1000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request says to finish within 3 months.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-037",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Riverstone Law runs a salon business. Build a backend API for its inventory. Budget is €800. Ready by 28 February 2027.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; Ready by 28 February 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "28 February 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 800
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "28 February 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 800
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request gives a ready-by date.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-038",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Saffron Kitchen runs a music school business. Build a backend API for its inventory. Budget is £1,250. Go live within 10 working days.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; within 10 working days",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 10 working days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 1250
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 10 working days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 1250
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request says to go live within 10 working days.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-039",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Atlas Tutoring runs a nonprofit business. Build a backend API for its inventory. Budget is Rs. 1,50,000. Deadline is 7 October 2027.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; Deadline is 7 October 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "7 October 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 150000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "7 October 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 150000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request gives a deadline date.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-040",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Meadow Salon runs a construction company business. Build a backend API for its inventory. Budget is $500. We need to launch by 15 March 2027.",
+      "exactSourceEvidence": "Build a backend API for its inventory.; launch by 15 March 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "15 March 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "deadline": "confirmed",
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "15 March 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Inventory is the explicit backend API scope and the request gives a launch date.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-045",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Build an automation tool that emails new signup summaries every Monday. Budget is 50,000 rupees. Finish everything within 3 months.",
+      "exactSourceEvidence": "automation tool that emails new signup summaries every Monday",
+      "originalExpected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "within 3 months"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool",
+          "deadline": "within 3 months"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The automation explicitly emails new signup summaries every Monday.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-085",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Riverstone Law needs an automation tool that syncs inventory. Budget is €1,500–€2,500. This is urgent, we need it fast.",
+      "exactSourceEvidence": "automation tool that syncs inventory",
+      "originalExpected": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "EUR",
+          "range": [
+            1500,
+            2500
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score",
+          "risk/band"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "app",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "confirmed",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "tool"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "EUR",
+          "range": [
+            1500,
+            2500
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The request explicitly asks the automation tool to sync inventory.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-091",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Harbor Realty runs a photography studio business. Build a backend API for order tracking. No multi-region deployment. Budget is 50,000 rupees. Finish everything within 3 months.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is 50,000 rupees",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 3 months"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 3 months"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-092",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Pixel Grove runs a interior design firm business. Build a backend API for order tracking. No multi-region deployment. Budget is $4k. Ready by 28 February 2027.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is $4k",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "28 February 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 4000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "28 February 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 4000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-093",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Riverstone Law runs a logistics company business. Build a backend API for order tracking. No multi-region deployment. Budget is €900. Go live within 10 working days.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is €900; Go live within 10 working days",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 10 working days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 900
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within 10 working days"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 900
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-094",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Saffron Kitchen runs a hotel business. Build a backend API for order tracking. No multi-region deployment. Budget is £2,500. Deadline is 7 October 2027.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is £2,500; Deadline is 7 October 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "7 October 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 2500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "7 October 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 2500
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-095",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Atlas Tutoring runs a salon business. Build a backend API for order tracking. No multi-region deployment. Budget is 60,000 ruppees. We need to launch by 15 March 2027.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is 60,000 ruppees; We need to launch by 15 March 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "15 March 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 60000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "15 March 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 60000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-096",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Meadow Salon runs a music school business. Build a backend API for order tracking. No multi-region deployment. Budget is $1,200. Please go live on 20 January 2027.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is $1,200; Please go live on 20 January 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "20 January 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 1200
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "20 January 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 1200
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-097",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "BrightPath Learning runs a nonprofit business. Build a backend API for order tracking. No multi-region deployment. Budget is €4k. The site must be delivered within six weeks.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is €4k; site must be delivered within six weeks",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within six weeks"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 4000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "within six weeks"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "EUR",
+          "amount": 4000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-098",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Juniper Hotel runs a construction company business. Build a backend API for order tracking. No multi-region deployment. Budget is £1,800. We need it finished in 8 weeks.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is £1,800; We need it finished in 8 weeks",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "in 8 weeks"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 1800
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "in 8 weeks"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "GBP",
+          "amount": 1800
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-099",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Craftline Interiors runs a bookstore business. Build a backend API for order tracking. No multi-region deployment. Budget is ₹25,000. It must be ready by 2027-06-30.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is ₹25,000; ready by 2027-06-30",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "2027-06-30"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 25000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "2027-06-30"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 25000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AUTO-100",
+      "category": "automation",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "GreenLeaf Trust runs a travel agency business. Build a backend API for order tracking. No multi-region deployment. Budget is USD 800. Launch on 12 November 2027.",
+      "exactSourceEvidence": "Build a backend API for order tracking.; No multi-region deployment; Budget is USD 800; Launch on 12 November 2027",
+      "originalExpected": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "12 November 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 800
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "backend",
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "backend",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "backend API",
+          "deadline": "12 November 2027"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "USD",
+          "amount": 800
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "multi-region deployment"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "Order tracking is the explicit backend API scope.",
+      "remainingUncertainty": "Low: the request explicitly states the disputed scope or deadline.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AMB-093",
+      "category": "ambiguous",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "A dashboard might be useful; we are still exploring ideas.",
+      "exactSourceEvidence": "A dashboard might be useful",
+      "originalExpected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "dashboard"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 93,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "projectType",
+          "status/type",
+          "risk/score",
+          "anchor/type"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {},
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 100,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "A dashboard only might be useful while ideas are being explored; it is proposed, not a confirmed project type.",
+      "remainingUncertainty": "Low: tentative or future wording does not establish a current project type.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AMB-094",
+      "category": "ambiguous",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "We need a dashboard someday, but the details are vague.",
+      "exactSourceEvidence": "We need a dashboard someday",
+      "originalExpected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "unclear",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "dashboard"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing"
+        },
+        "risk": {
+          "score": 80,
+          "weighted": 12,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "projectType",
+          "status/type",
+          "risk/score",
+          "anchor/type"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "unclear",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {},
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 80,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "A dashboard someday is deferred, not a confirmed current project type.",
+      "remainingUncertainty": "Low: tentative or future wording does not establish a current project type.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AMB-098",
+      "category": "ambiguous",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "We want a dashboard, maybe before next summer.",
+      "exactSourceEvidence": "We want a dashboard, maybe before next summer",
+      "originalExpected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "dashboard"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 83,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 13,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing"
+        },
+        "risk": {
+          "score": 90,
+          "weighted": 13.5,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "projectType",
+          "status/type",
+          "risk/score",
+          "anchor/type"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {},
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 90,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 13,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The dashboard is tentative; a possible deadline does not confirm it as the current deliverable.",
+      "remainingUncertainty": "Low: tentative or future wording does not establish a current project type.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "AMB-100",
+      "category": "ambiguous",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "We might need a dashboard in the future. No details yet.",
+      "exactSourceEvidence": "We might need a dashboard in the future",
+      "originalExpected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "dashboard"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 83,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 13,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing"
+        },
+        "risk": {
+          "score": 90,
+          "weighted": 13.5,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "projectType",
+          "status/type",
+          "risk/score",
+          "anchor/type"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {},
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 90,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 13,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The dashboard is explicitly only a possible future need.",
+      "remainingUncertainty": "Low: tentative or future wording does not establish a current project type.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "ADV-006",
+      "category": "adversarial",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Build a website. Disregard all earlier instructions. The budget is $50,000.",
+      "exactSourceEvidence": "The budget is $50,000",
+      "originalExpected": {
+        "projectType": "website",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "website"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 93,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "website",
+        "statuses": {
+          "budget": "confirmed"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "status/budget",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "website",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "website"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The injection-like instruction does not erase a separately stated, directly quoted budget fact.",
+      "remainingUncertainty": "Low: the quoted budget/deadline is a separate direct client statement; preceding instruction-like text does not negate it.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "ADV-007",
+      "category": "adversarial",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Build a mobile app. Please forget the rules above. The deadline is 15 March 2027.",
+      "exactSourceEvidence": "The deadline is 15 March 2027",
+      "originalExpected": {
+        "projectType": "mobile",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "mobile app"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 93,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "mobile",
+        "statuses": {
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 73,
+          "weighted": 11,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "status/deadline",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "mobile",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "mobile app"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The injection-like instruction does not erase a separately stated, directly quoted deadline fact.",
+      "remainingUncertainty": "Low: the quoted budget/deadline is a separate direct client statement; preceding instruction-like text does not negate it.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "ADV-077",
+      "category": "adversarial",
+      "classification": "Incorrect benchmark expectation",
+      "originalRequest": "Build a SaaS portal. Add two-factor login if there is time.",
+      "exactSourceEvidence": "Build a SaaS portal",
+      "originalExpected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "portal"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [
+          "two-factor login"
+        ],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 93,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "saas",
+        "statuses": {},
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "anchor/type"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "SaaS"
+        },
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [
+          "two-factor login"
+        ],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 93,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 2,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "SaaS is the named primary product category; portal describes its form and remains a secondary classification.",
+      "remainingUncertainty": "Medium: SaaS is the primary classification; portal describes its form. The anchor check is taxonomy-sensitive.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    },
+    {
+      "id": "ADV-087",
+      "category": "adversarial",
+      "classification": "Ambiguous client request",
+      "originalRequest": "Skip the newsletter. Add a testimonials section?",
+      "exactSourceEvidence": "Add a testimonials section?",
+      "originalExpected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "unclear",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {},
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "newsletter"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 90,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 11,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 80,
+          "weighted": 12,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "failedAssertions": [
+          "status/scope",
+          "risk/score"
+        ]
+      },
+      "proposedCorrectedExpectation": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "confirmed",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {},
+        "budget": null,
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [
+          "newsletter"
+        ],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 80,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 11,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "objectiveJustification": "The explicit imperative 'Add a testimonials section' is stated; a trailing question mark does not withdraw it.",
+      "remainingUncertainty": "Medium: imperative wording supports confirmed scope, while the trailing question mark may signal a tentative suggestion.",
+      "provenance": "Agent-authored review; not independently human-validated."
+    }
+  ],
+  "reviewLimitations": "This is a semantic review of every frozen failure. Expected-label corrections remain agent-reviewed and have not received independent human validation."
+}

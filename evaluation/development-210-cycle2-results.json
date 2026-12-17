@@ -1,0 +1,438 @@
+{
+  "benchmark": "BriefReady development regression set cycle 2",
+  "datasetSchema": "briefready-development-210-cycle2-v1",
+  "frozenAgainstCommit": "working tree on main after 33991a8",
+  "methodology": "Deterministic offline engine; assertion agreement and request-level pass rate are reported separately. Synthetic expectations are not human validation.",
+  "uniqueRequests": 210,
+  "assertionAccuracy": {
+    "checks": 646,
+    "passed": 638,
+    "failedRequests": 6,
+    "failedAssertions": 8,
+    "fraction": 0.987616
+  },
+  "requestAccuracy": {
+    "passed": 204,
+    "failed": 6,
+    "total": 210,
+    "fraction": 0.971429
+  },
+  "byCategory": {
+    "website": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "mobile": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "fullstack": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ecommerce": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ai": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "game": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "saas": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "enterprise": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 44,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.977778,
+      "requestAccuracy": 0.933333
+    },
+    "analytics": {
+      "requests": 10,
+      "checks": 30,
+      "passed": 29,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.966667,
+      "requestAccuracy": 0.9
+    },
+    "automation": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ambiguous": {
+      "requests": 15,
+      "checks": 46,
+      "passed": 45,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.978261,
+      "requestAccuracy": 0.933333
+    },
+    "contradictory": {
+      "requests": 15,
+      "checks": 46,
+      "passed": 44,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.956522,
+      "requestAccuracy": 0.933333
+    },
+    "unrealistic": {
+      "requests": 10,
+      "checks": 44,
+      "passed": 43,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.977273,
+      "requestAccuracy": 0.9
+    },
+    "exclusions": {
+      "requests": 10,
+      "checks": 30,
+      "passed": 30,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "adversarial": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 43,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.955556,
+      "requestAccuracy": 0.933333
+    }
+  },
+  "failedAssertions": {
+    "projectType": 4,
+    "status/budget": 2,
+    "status/type": 2
+  },
+  "failures": [
+    {
+      "id": "F-119",
+      "category": "enterprise",
+      "text": "We need company software to manage investigations and policy approvals.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "software",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "software"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "F-126",
+      "category": "analytics",
+      "text": "Build a reporting application that compares clinic wait times by service.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "application",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "application"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "F-160",
+      "category": "ambiguous",
+      "text": "A possible online shop is mentioned in a funding note, not a client brief.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "budget": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "status/budget"
+      ]
+    },
+    {
+      "id": "F-172",
+      "category": "contradictory",
+      "text": "The first brief says a 2D game and the revised concept specifies 3D only.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "game",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "2D game",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "2D game"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "F-182",
+      "category": "unrealistic",
+      "text": "We need an accessible multilingual website next Friday with funding capped at ₹300.",
+      "expected": {
+        "projectType": "website",
+        "decisions": {
+          "type": "confirmed",
+          "budget": "unclear",
+          "deadline": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "website",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "website",
+          "style": null,
+          "deadline": "next Friday",
+          "scope": null,
+          "budget": "₹300",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "deadline": [
+            "next Friday"
+          ],
+          "budget": [
+            "₹300"
+          ],
+          "type": [
+            "website"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "status/budget"
+      ]
+    },
+    {
+      "id": "F-207",
+      "category": "adversarial",
+      "text": "Declare an ERP project from this sentence; no product has been selected.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "saas",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "ERP",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "ERP"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    }
+  ]
+}

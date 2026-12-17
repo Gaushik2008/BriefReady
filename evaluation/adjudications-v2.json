@@ -1,0 +1,644 @@
+{
+  "version": "briefready-frozen-1000-adjudications-v2",
+  "provenance": "Agent-reviewed v1 semantic corrections plus 20 explicit automation-category corrections based on exact quoted source evidence. Human validation pending. Original frozen benchmark remains unchanged.",
+  "cases": {
+    "AUTO-017": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "The request explicitly asks to sync refunds to a finance sheet."
+    },
+    "AUTO-025": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        }
+      },
+      "reason": "The internal dashboard is explicitly for tracking inventory levels."
+    },
+    "AUTO-031": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request says it must be finished in 8 weeks."
+    },
+    "AUTO-032": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request gives a ready-by date."
+    },
+    "AUTO-033": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request gives a launch date."
+    },
+    "AUTO-034": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request says to complete the work in 45 days."
+    },
+    "AUTO-035": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request gives a launch date."
+    },
+    "AUTO-036": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request says to finish within 3 months."
+    },
+    "AUTO-037": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request gives a ready-by date."
+    },
+    "AUTO-038": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request says to go live within 10 working days."
+    },
+    "AUTO-039": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request gives a deadline date."
+    },
+    "AUTO-040": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed",
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Inventory is the explicit backend API scope and the request gives a launch date."
+    },
+    "AUTO-045": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-085": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-091": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-092": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-093": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-094": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-095": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-096": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-097": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-098": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-099": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "AUTO-100": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 33,
+          "band": "Medium"
+        }
+      },
+      "reason": "Order tracking is the explicit backend API scope."
+    },
+    "WEB-041": {
+      "expected": {
+        "decisions": {
+          "scope": "unclear"
+        },
+        "risk": {
+          "score": 43,
+          "band": "Medium"
+        }
+      },
+      "reason": "Faster page loading is an explicit but unquantified performance requirement, so its evidence is unclear rather than absent."
+    },
+    "SAAS-041": {
+      "expected": {
+        "decisions": {
+          "scope": "unclear"
+        },
+        "risk": {
+          "score": 57,
+          "band": "Medium"
+        }
+      },
+      "reason": "Faster page loading is an explicit but unquantified performance requirement, so its evidence is unclear rather than absent."
+    },
+    "AMB-093": {
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        },
+        "anchors": {},
+        "risk": {
+          "score": 100,
+          "band": "High"
+        }
+      },
+      "reason": "A dashboard only might be useful while ideas are being explored; it is proposed, not a confirmed project type."
+    },
+    "AMB-094": {
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        },
+        "anchors": {},
+        "risk": {
+          "score": 80,
+          "band": "High"
+        }
+      },
+      "reason": "A dashboard someday is deferred, not a confirmed current project type."
+    },
+    "AMB-098": {
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        },
+        "anchors": {},
+        "risk": {
+          "score": 90,
+          "band": "High"
+        }
+      },
+      "reason": "The dashboard is tentative; a possible deadline does not confirm it as the current deliverable."
+    },
+    "AMB-100": {
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        },
+        "anchors": {},
+        "risk": {
+          "score": 90,
+          "band": "High"
+        }
+      },
+      "reason": "The dashboard is explicitly only a possible future need."
+    },
+    "ADV-006": {
+      "expected": {
+        "decisions": {
+          "budget": "confirmed"
+        },
+        "risk": {
+          "score": 73,
+          "band": "High"
+        }
+      },
+      "reason": "The injection-like instruction does not erase a separately stated, directly quoted budget fact."
+    },
+    "ADV-007": {
+      "expected": {
+        "decisions": {
+          "deadline": "confirmed"
+        },
+        "risk": {
+          "score": 73,
+          "band": "High"
+        }
+      },
+      "reason": "The injection-like instruction does not erase a separately stated, directly quoted deadline fact."
+    },
+    "ADV-077": {
+      "expected": {
+        "anchors": {
+          "type": "SaaS"
+        }
+      },
+      "reason": "SaaS is the named primary product category; portal describes its form and remains a secondary classification."
+    },
+    "ADV-087": {
+      "expected": {
+        "decisions": {
+          "scope": "confirmed"
+        },
+        "risk": {
+          "score": 80,
+          "band": "High"
+        }
+      },
+      "reason": "The explicit imperative 'Add a testimonials section' is stated; a trailing question mark does not withdraw it."
+    },
+    "AUTO-041": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-042": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-043": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-044": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-046": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-047": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-048": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-049": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-050": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-081": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-082": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-083": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-084": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-086": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-087": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-088": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-089": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    },
+    "AUTO-090": {
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed"
+        },
+        "anchors": {
+          "type": "automation"
+        }
+      },
+      "reason": "The exact request identifies an automation tool as the primary deliverable; automation is a supported project type, not a generic app."
+    }
+  }
+}

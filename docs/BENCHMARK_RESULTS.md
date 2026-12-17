@@ -1,20 +1,19 @@
 # Benchmark results
 
-Measured with `npm run evaluate:frozen` on the current working tree:
+Measured against the frozen synthetic 1,000-request set using the deterministic engine:
 
-| Metric | Initial runner baseline | Current |
+| Metric | `33991a8` | Selected candidate (`02c8e59` plus fixes) |
 |---|---:|---:|
-| Requests | 1,000 | 1,000 |
-| Assertions | 13,025 | 13,025 |
-| Passing assertions | 12,095 | 12,927 |
-| Failed assertions | 930 | 98 |
-| Assertion accuracy | 92.86% | 99.25% |
-| Fully passing requests | 673 | 966 |
-| Failed requests | 327 | 34 |
-| Request-level accuracy | 67.3% | 96.6% |
+| Assertions passed | 12,927 / 13,025 | 12,907 / 13,025 |
+| Assertion accuracy | 99.25% | 99.09% |
+| Fully passing requests | 966 / 1,000 | 948 / 1,000 |
+| Request accuracy | 96.6% | 94.8% |
+| Failed requests | 34 | 52 |
 
-The initial number is the first execution using the checked-in runner methodology during this work, not the historical 56.5% request-level result. Earlier reports used a different assertion/evidence-anchor method and are not directly comparable. Current detailed, machine-readable failures are in `evaluation/frozen-1000-results.json`.
+The current evaluator breakdown is 27 scope, 33 risk score, 13 risk band, 11 deadline status, 24 project type, 4 type status, 5 type evidence-anchor, and 1 budget status assertion mismatches. A request with any failed assertion counts as failed.
 
-The original frozen benchmark meets the 99% assertion target; it does not meet the 99% request target. Some remaining disagreements are demonstrably mislabeled, including explicit API inventory and order-tracking scope, explicit automation deadlines, tentative project concepts marked confirmed, and separately stated facts discarded after injection-like text. The complete original expectations are retained unchanged.
+The largest candidate regression against old labels comes from the new automation project class, which changes 20 expected generic `app` labels. It is retained because automation is an explicitly supported project category. The dataset is unchanged; no expected values were edited to affect this score.
 
-The separate v1 adjudication corrects only the request-text/expected-label disagreements documented in `evaluation/adjudications-v1.json`. Its measured result is 13,021/13,021 assertions and 1,000/1,000 requests. Labels remain agent-reviewed with human review pending; this is not the original frozen score or an independent evaluation. See `evaluation/adjudicated-v1-results.json` for per-case evidence.
+The separately adjudicated v3 run reports 13,011 / 13,011 assertions and 1,000 / 1,000 requests. Its label changes are agent-reviewed, not independently human-validated, and this score does not replace the frozen result. See the original and versioned adjudication records in `evaluation/`.
+
+The 210-request cycle-5 development set reports 598 / 598 classification checks after iteration. It is tuned and is not an independent holdout. No fresh holdout or live NVIDIA evaluation was completed. The original frozen benchmark target of 99% request accuracy is waived under the deadline release authorization; 94.8% is the measured result, not a claim of generalization.

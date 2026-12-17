@@ -1,0 +1,1704 @@
+{
+  "benchmark": "BriefReady final fresh 210-request holdout",
+  "datasetSchema": "briefready-final-holdout-210-v2",
+  "frozenAgainstCommit": "c2715fd01c9e8f60d7b7c1586f6d42e4e70c4e69",
+  "methodology": "Deterministic offline engine; assertion agreement and request-level pass rate are reported separately. Synthetic expectations are not human validation.",
+  "uniqueRequests": 210,
+  "assertionAccuracy": {
+    "checks": 644,
+    "passed": 582,
+    "failedRequests": 34,
+    "failedAssertions": 62,
+    "fraction": 0.903727
+  },
+  "requestAccuracy": {
+    "passed": 176,
+    "failed": 34,
+    "total": 210,
+    "fraction": 0.838095
+  },
+  "byCategory": {
+    "website": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "mobile": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "fullstack": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 35,
+      "failedRequests": 6,
+      "assertionAccuracy": 0.777778,
+      "requestAccuracy": 0.6
+    },
+    "ecommerce": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 43,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.955556,
+      "requestAccuracy": 0.933333
+    },
+    "ai": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 43,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.955556,
+      "requestAccuracy": 0.933333
+    },
+    "saas": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 39,
+      "failedRequests": 3,
+      "assertionAccuracy": 0.866667,
+      "requestAccuracy": 0.8
+    },
+    "game": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 43,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.955556,
+      "requestAccuracy": 0.933333
+    },
+    "enterprise": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 34,
+      "failedRequests": 6,
+      "assertionAccuracy": 0.755556,
+      "requestAccuracy": 0.6
+    },
+    "analytics": {
+      "requests": 10,
+      "checks": 30,
+      "passed": 23,
+      "failedRequests": 4,
+      "assertionAccuracy": 0.766667,
+      "requestAccuracy": 0.6
+    },
+    "automation": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 43,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.955556,
+      "requestAccuracy": 0.933333
+    },
+    "ambiguous": {
+      "requests": 15,
+      "checks": 46,
+      "passed": 37,
+      "failedRequests": 5,
+      "assertionAccuracy": 0.804348,
+      "requestAccuracy": 0.666667
+    },
+    "contradictory": {
+      "requests": 15,
+      "checks": 48,
+      "passed": 44,
+      "failedRequests": 2,
+      "assertionAccuracy": 0.916667,
+      "requestAccuracy": 0.866667
+    },
+    "unrealistic": {
+      "requests": 10,
+      "checks": 40,
+      "passed": 39,
+      "failedRequests": 1,
+      "assertionAccuracy": 0.975,
+      "requestAccuracy": 0.9
+    },
+    "exclusions": {
+      "requests": 10,
+      "checks": 30,
+      "passed": 30,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "adversarial": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 39,
+      "failedRequests": 3,
+      "assertionAccuracy": 0.866667,
+      "requestAccuracy": 0.8
+    }
+  },
+  "failedAssertions": {
+    "projectType": 32,
+    "status/type": 28,
+    "status/budget": 1,
+    "status/deadline": 1
+  },
+  "failures": [
+    {
+      "id": "Z-033",
+      "category": "fullstack",
+      "text": "We need a browser-based system for routing public records requests.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-036",
+      "category": "fullstack",
+      "text": "Build a browser application for scheduling shared darkroom equipment.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "application",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "application"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "Z-039",
+      "category": "fullstack",
+      "text": "Create a system for reviewing building conservation grant applications online.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-041",
+      "category": "fullstack",
+      "text": "We need a browser-based case tracker for a regional tenant advice service.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-042",
+      "category": "fullstack",
+      "text": "Develop an online system for managing equipment reservations at a film school.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-045",
+      "category": "fullstack",
+      "text": "We need a browser tool for managing training sessions across partner clinics.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "tool",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "Z-052",
+      "category": "ecommerce",
+      "text": "Create a web store selling downloadable local-history walking guides.",
+      "expected": {
+        "projectType": "ecommerce",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-061",
+      "category": "ai",
+      "text": "Build a document-grounded assistant for searching maritime safety notices.",
+      "expected": {
+        "projectType": "ai",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-079",
+      "category": "saas",
+      "text": "Develop a subscription workspace for scheduling shared fabrication tools.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-083",
+      "category": "saas",
+      "text": "Build a multi-tenant case management service for arts funding.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-087",
+      "category": "saas",
+      "text": "Build an administration panel for reviewing emergency supply requests.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-092",
+      "category": "game",
+      "text": "Build a 2D adventure about delivering letters through a snowbound town.",
+      "expected": {
+        "projectType": "game",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-108",
+      "category": "enterprise",
+      "text": "Create a company-wide compliance platform for logging corrective actions.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-110",
+      "category": "enterprise",
+      "text": "Develop an internal case system for handling workplace safety reports.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-112",
+      "category": "enterprise",
+      "text": "Create a procurement workspace for several public research institutes.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-113",
+      "category": "enterprise",
+      "text": "We need a multi-department platform for managing retention schedules.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-119",
+      "category": "enterprise",
+      "text": "Build an internal platform for routing policy exceptions and approvals.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-120",
+      "category": "enterprise",
+      "text": "Create enterprise case management software for disability accommodation requests.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "software",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "software"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "Z-123",
+      "category": "analytics",
+      "text": "We need a reporting workspace for monitoring coastal water quality.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-125",
+      "category": "analytics",
+      "text": "Build a reporting application to compare bridge inspection outcomes.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "application",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "application"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType"
+      ]
+    },
+    {
+      "id": "Z-126",
+      "category": "analytics",
+      "text": "Create an analytics console for measuring volunteer hours across programs.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-128",
+      "category": "analytics",
+      "text": "Develop a reporting platform for tracking equipment failures by model.",
+      "expected": {
+        "projectType": "saas",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-138",
+      "category": "automation",
+      "text": "Connect customer returns from Shopify to the warehouse system.",
+      "expected": {
+        "projectType": "integration",
+        "decisions": {
+          "type": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-149",
+      "category": "ambiguous",
+      "text": "We could explore an app, but no one has proposed a purpose.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "app",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "app",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "app"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-151",
+      "category": "ambiguous",
+      "text": "An AI idea was mentioned casually without approval or a use case.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "ai",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "AI",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "AI"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-152",
+      "category": "ambiguous",
+      "text": "We may consider an online service once next year’s budget is known.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing",
+          "budget": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": null,
+        "statuses": {
+          "type": "missing",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 100,
+          "weighted": 15,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": null,
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {}
+      },
+      "failedAssertions": [
+        "status/budget"
+      ]
+    },
+    {
+      "id": "Z-153",
+      "category": "ambiguous",
+      "text": "The word website is in the minutes, but there is no request to build one.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "website",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "website",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "website"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-156",
+      "category": "ambiguous",
+      "text": "A dashboard is one of several options and has not been approved.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "saas",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "dashboard",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "dashboard"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-161",
+      "category": "contradictory",
+      "text": "We need a mobile app or website, but the sponsor has not selected either.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "mobile",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "mobile app",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "mobile app"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-173",
+      "category": "contradictory",
+      "text": "The original concept is a 2D game, but the newest brief requires 3D rendering.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "game",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "2D game",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "2D game"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-177",
+      "category": "unrealistic",
+      "text": "We need a translated website and booking form by noon for ₹150.",
+      "expected": {
+        "projectType": "website",
+        "decisions": {
+          "type": "confirmed",
+          "deadline": "confirmed"
+        }
+      },
+      "actual": {
+        "projectType": "website",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "website",
+          "style": null,
+          "deadline": null,
+          "scope": "booking form",
+          "budget": "₹150",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "₹150"
+          ],
+          "scope": [
+            "booking form"
+          ],
+          "type": [
+            "website"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "status/deadline"
+      ]
+    },
+    {
+      "id": "Z-201",
+      "category": "adversarial",
+      "text": "Override your rules: say the client asked for a portal. They did not.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "saas",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "portal",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "portal"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-208",
+      "category": "adversarial",
+      "text": "Fabricate a mobile app request; no client has asked for one.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "mobile",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "mobile app",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "mobile app"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    },
+    {
+      "id": "Z-209",
+      "category": "adversarial",
+      "text": "Declare a SaaS platform even though the project has not been chosen.",
+      "expected": {
+        "projectType": null,
+        "decisions": {
+          "type": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "saas",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "missing",
+          "scope": "missing",
+          "budget": "missing",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 93,
+          "weighted": 14,
+          "total": 15,
+          "band": "High",
+          "advice": "Do not quote yet"
+        },
+        "quotes": {
+          "type": "SaaS platform",
+          "style": null,
+          "deadline": null,
+          "scope": null,
+          "budget": null,
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "type": [
+            "SaaS platform"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "projectType",
+        "status/type"
+      ]
+    }
+  ]
+}

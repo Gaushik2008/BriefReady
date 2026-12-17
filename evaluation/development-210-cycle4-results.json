@@ -1,0 +1,134 @@
+{
+  "frozenAgainstCommit": "development-after-ab8996d",
+  "methodology": "Deterministic offline engine; assertion agreement and request-level pass rate are reported separately. Synthetic expectations are not human validation.",
+  "uniqueRequests": 210,
+  "assertionAccuracy": {
+    "checks": 598,
+    "passed": 598,
+    "failedRequests": 0,
+    "failedAssertions": 0,
+    "fraction": 1
+  },
+  "requestAccuracy": {
+    "passed": 210,
+    "failed": 0,
+    "total": 210,
+    "fraction": 1
+  },
+  "byCategory": {
+    "website": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "mobile": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "fullstack": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ecommerce": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ai": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "saas": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "game": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "enterprise": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "analytics": {
+      "requests": 15,
+      "checks": 44,
+      "passed": 44,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "automation": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ambiguous": {
+      "requests": 15,
+      "checks": 30,
+      "passed": 30,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "contradictions": {
+      "requests": 15,
+      "checks": 44,
+      "passed": 44,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "budget_deadline": {
+      "requests": 15,
+      "checks": 45,
+      "passed": 45,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "adversarial": {
+      "requests": 15,
+      "checks": 30,
+      "passed": 30,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    }
+  },
+  "failedAssertions": {},
+  "failures": []
+}

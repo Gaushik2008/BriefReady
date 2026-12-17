@@ -1,0 +1,292 @@
+{
+  "benchmark": "BriefReady independent 1,000-request stress benchmark",
+  "datasetSchema": "briefready-benchmark-1000-v1",
+  "frozenAgainstCommit": "2d7b1b70492d383886609ed12fd8682a563f4e57",
+  "methodology": "Deterministic offline engine; applies briefready-frozen-1000-adjudications-v2 semantic adjudications without altering frozen input. Agent-reviewed v1 semantic corrections plus 20 explicit automation-category corrections based on exact quoted source evidence. Human validation pending. Original frozen benchmark remains unchanged.",
+  "uniqueRequests": 1000,
+  "assertionAccuracy": {
+    "checks": 13011,
+    "passed": 13006,
+    "failedRequests": 2,
+    "failedAssertions": 5,
+    "fraction": 0.999616
+  },
+  "requestAccuracy": {
+    "passed": 998,
+    "failed": 2,
+    "total": 1000,
+    "fraction": 0.998
+  },
+  "byCategory": {
+    "website": {
+      "requests": 100,
+      "checks": 1370,
+      "passed": 1370,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "mobile": {
+      "requests": 100,
+      "checks": 1370,
+      "passed": 1370,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "saas": {
+      "requests": 100,
+      "checks": 1400,
+      "passed": 1400,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "game": {
+      "requests": 100,
+      "checks": 1290,
+      "passed": 1290,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ecommerce": {
+      "requests": 100,
+      "checks": 1430,
+      "passed": 1430,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ai": {
+      "requests": 100,
+      "checks": 1300,
+      "passed": 1300,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "automation": {
+      "requests": 100,
+      "checks": 1270,
+      "passed": 1265,
+      "failedRequests": 2,
+      "assertionAccuracy": 0.996063,
+      "requestAccuracy": 0.98
+    },
+    "ambiguous": {
+      "requests": 100,
+      "checks": 1156,
+      "passed": 1156,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "contradictory": {
+      "requests": 100,
+      "checks": 1265,
+      "passed": 1265,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "adversarial": {
+      "requests": 100,
+      "checks": 1160,
+      "passed": 1160,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    }
+  },
+  "failedAssertions": {
+    "status/scope": 2,
+    "risk/score": 2,
+    "risk/band": 1
+  },
+  "failures": [
+    {
+      "id": "AUTO-045",
+      "category": "automation",
+      "text": "Build an automation tool that emails new signup summaries every Monday. Budget is 50,000 rupees. Finish everything within 3 months.",
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "missing",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "automation"
+        },
+        "budget": {
+          "status": "confirmed",
+          "currency": "INR",
+          "amount": 50000
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 53,
+          "band": "Medium"
+        },
+        "readiness": {
+          "percent": 45,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "confirmed",
+          "scope": "confirmed",
+          "budget": "confirmed",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 33,
+          "weighted": 5,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "within 3 months",
+          "scope": "signup",
+          "budget": "Budget is 50,000 rupees",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is 50,000 rupees"
+          ],
+          "deadline": [
+            "within 3 months"
+          ],
+          "scope": [
+            "signup"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "status/scope",
+        "risk/score"
+      ]
+    },
+    {
+      "id": "AUTO-085",
+      "category": "automation",
+      "text": "Riverstone Law needs an automation tool that syncs inventory. Budget is €1,500–€2,500. This is urgent, we need it fast.",
+      "expected": {
+        "projectType": "automation",
+        "decisions": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "missing",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "anchors": {
+          "type": "automation"
+        },
+        "budget": {
+          "status": "unclear",
+          "currency": "EUR",
+          "range": [
+            1500,
+            2500
+          ]
+        },
+        "conflicts": [],
+        "conflictIncludes": [],
+        "excludedContains": [],
+        "futureFeatures": [],
+        "additiveFeatures": [],
+        "forbiddenTopicIds": [],
+        "forbiddenQuestionRegex": null,
+        "error": null,
+        "risk": {
+          "score": 73,
+          "band": "High"
+        },
+        "readiness": {
+          "percent": 24,
+          "verdict": "Not ready",
+          "ready": false,
+          "acceptance": "missing"
+        }
+      },
+      "actual": {
+        "projectType": "automation",
+        "statuses": {
+          "type": "confirmed",
+          "style": "missing",
+          "deadline": "unclear",
+          "scope": "confirmed",
+          "budget": "unclear",
+          "content": "missing",
+          "audience": "missing"
+        },
+        "risk": {
+          "score": 53,
+          "weighted": 8,
+          "total": 15,
+          "band": "Medium",
+          "advice": "Ask first"
+        },
+        "quotes": {
+          "type": "automation tool",
+          "style": null,
+          "deadline": "urgent",
+          "scope": "inventory",
+          "budget": "Budget is €1,500–€2,500",
+          "content": null,
+          "audience": null
+        },
+        "evidenceQuotes": {
+          "budget": [
+            "Budget is €1,500–€2,500",
+            "Budget is €1,500–€2,500"
+          ],
+          "deadline": [
+            "urgent"
+          ],
+          "scope": [
+            "inventory"
+          ],
+          "type": [
+            "automation tool"
+          ]
+        }
+      },
+      "failedAssertions": [
+        "status/scope",
+        "risk/score",
+        "risk/band"
+      ]
+    }
+  ]
+}

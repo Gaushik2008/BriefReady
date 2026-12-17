@@ -24,7 +24,7 @@ The [66 synthetic cases](evaluation/round3-cases.json) have agent-reviewed label
 | audience | 5/7 | 7/7 | 1/1 | 1/1 |
 | Payment scope | 4/4 | 4/4 | 2/2 | 2/2 |
 | Risk band | 5/5 | 5/5 | 1/1 | 1/1 |
-| Median ms | 0.267 | 0.294 | 0.327 | 0.378 |
+| Median ms | 0.451 | 0.638 | 0.474 | 0.650 |
 
 R3-001 type changed from missing to confirmed. R3-012 type changed from confirmed to missing. R3-027 budget changed from confirmed to unclear. R3-028 budget changed from confirmed to missing. R3-040 deadline changed from confirmed to missing. R3-053 audience changed from missing to unclear. R3-054 audience changed from missing to unclear. R3-065 type changed from missing to confirmed.
 

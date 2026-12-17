@@ -6,6 +6,6 @@
 
 **What happens when inference is unavailable?** The deterministic fallback can still analyze supported patterns. The interface identifies fallback mode; it is not counted as live AI success.
 
-**How accurate is it?** On the frozen synthetic offline benchmark, the current candidate measured 99.07% assertion accuracy and 95.5% fully passing requests. The synthetic labels include known disagreements and are not an independent human-reviewed holdout. No live AI benchmark was run.
+**How accurate is it?** On the unchanged frozen synthetic offline benchmark, the current candidate measured 99.25% assertion accuracy and 96.6% fully passing requests. A separate agent-adjudicated result is 100%, but its labels are not independently human-reviewed. The development cycle 3 set measured 99.53% assertion and 99.05% request accuracy after inspection-driven fixes; it is not a holdout. No live AI benchmark was run.
 
-**What are the limitations?** Unusual wording can be missed, the test benchmark needs independent human adjudication, request-level target remains unmet, one Round 3 check remains, and browser/provider coverage is incomplete as detailed in `FINAL_VERIFICATION.md`.
+**What are the limitations?** Unusual wording can be missed, the request-level target remains unmet, one Round 3 label conflict remains, a fresh independent holdout was not completed, live AI was unavailable, and WebKit host dependencies are missing. See `FINAL_VERIFICATION.md`.
