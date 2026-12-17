@@ -5,7 +5,9 @@
 - Repository: `Gaushik2008/BriefReady`; branch: `main`.
 - Starting comparison checkpoint: `33991a8`; selected source candidate: `02c8e59` plus verified local corrections.
 - The selected candidate adds explicit automation classification and fixes additional extraction and quoted-request cases. It is semantically broader than `33991a8`, although it scores lower against older frozen labels.
-- Direct push and production deployment are authorized under the deadline exception. Final commit, CI and deployment status must be filled after release.
+- Final release commit: `a861a4c358e90f47002c031a7fdf6a2aa439c64a` (`main`). Twelve local commits were pushed; local `main` and `origin/main` were synchronized with a clean tree.
+- GitHub Actions run [50181694949](https://github.com/Gaushik2008/BriefReady/actions/runs/50181694949) passed for the release commit.
+- Vercel served the candidate's exact production JS/CSS asset hashes after the push. Production URL: https://brief-ready-xi-teal.vercel.app/ .
 
 ## Measured results
 
@@ -20,7 +22,7 @@
 | Round 2 | 56 / 56 statuses; evidence 23 / 23; risk 8 / 8 |
 | Round 3 | 19 / 20 |
 | Chromium E2E | 51 / 51 |
-| Firefox E2E | Pending final run |
+| Firefox E2E | 51 / 51 |
 | Lint / build / dependency audit | Passed / passed / zero reported vulnerabilities |
 
 The 18-request decrease from the `33991a8` frozen score is primarily due to the explicit `automation` project type: 20 cases previously labelled as generic `app` no longer match. The newer category is retained as a supported project type; frozen expectations remain unchanged. Other classifier changes reduce some mismatches. The original benchmark is synthetic and its request-level target is waived for this deadline release.
@@ -32,5 +34,6 @@ R3-016 remains disputed: its bounded budget range (`$500` to `$800`) is labelled
 - Independent holdout: incomplete. No independent accuracy claim is made.
 - Live NVIDIA inference: not evaluated; local provider credentials were unavailable. Prior production API probes used deterministic fallback and are not counted as live AI success.
 - WebKit: unavailable because host libraries are missing (`libicu74`, `libevent-2.1-7t64`, `libavif16`).
-- Production UI smoke checks and expected deployed commit: pending after Vercel deployment.
-- GitHub Actions for the release commit: pending push.
+- Production Chromium smoke journey: passed the Round 3 browser workflow against the deployed URL, including requirement replies, persistence, feasibility, scenario comparison, version history, restore, exports, and approval document generation. One initial run timed out at the test's 5-second assertion setting while production inference was pending; it passed when the assertion timeout was extended.
+- A direct production `/api/extract` probe returned `code: truncated` with the message that local analysis remains available. This is evidence of provider truncation/fallback behavior for that request, not a successful live AI evaluation. NVIDIA live inference was not measured.
+- Candidate push, GitHub Actions and Vercel production asset deployment verified. The app's root returned HTTP 200.

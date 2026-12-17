@@ -17,4 +17,6 @@ Candidate verification was run locally on `main` before the deadline release.
 | `npm audit` | Zero reported vulnerabilities |
 | WebKit | Not run; required host libraries are unavailable |
 
-Frozen request accuracy, independent holdout, live NVIDIA inference, WebKit, CI for the release commit and deployed production workflows were not established at this point. The repository owner waived the benchmark and provider/browser limitations for this deadline release. CI and deployment results must be appended after the push.
+GitHub Actions passed on release commit `a861a4c358e90f47002c031a7fdf6a2aa439c64a` (run 50181694949). Vercel served the candidate's built asset hashes, and a production Chromium journey passed through persistent project revisions, scenario simulation, restore, and approval export. The production extraction endpoint returned an explicit truncated-response error and disclosed local analysis fallback. This is not live AI success.
+
+Frozen request accuracy below 99%, Round 3 at 19/20 (bounded-budget label disagreement), incomplete independent holdout/live NVIDIA evaluation, and unavailable WebKit were explicitly waived for the deadline release. No claim of independent validation or 100% real-world accuracy is made.
