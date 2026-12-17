@@ -1,6 +1,6 @@
 // The master-prompt scenarios, run through the real pipeline: analyse (rules, fallback or mocked AI) -> type -> topics -> questions.
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { analyse, clearAnalysisCache } from '../src/engine/analyse.js';
+import { analyse, analyseFast, clearAnalysisCache } from '../src/engine/analyse.js';
 
 // The analysis cache is per tab; each test must start without answers cached by another test.
 beforeEach(() => clearAnalysisCache());
@@ -118,5 +118,11 @@ describe('no-AI fallback keeps the type consistent with the detected project typ
     expect(row(store, 'type')).toMatchObject({ status: 'confirmed', quote: 'online store' });
     const site = await run('Build a modern website for my business. Make it attractive and finish it quickly.');
     expect(row(site, 'type')).toMatchObject({ status: 'confirmed', quote: 'website' });
+  });
+
+  it('recognizes explicit AI projects offline and keeps a website with a chatbot a website', () => {
+    expect(analyseFast('Build an AI chatbot for customer support.').statuses.type).toBe('confirmed');
+    expect(analyseFast('Build an AI chatbot for customer support.').rows.find((r) => r.id === 'type').quote).toBe('AI');
+    expect(analyseFast('Build a website with an AI chatbot.').rows.find((r) => r.id === 'type').quote).toBe('website');
   });
 });

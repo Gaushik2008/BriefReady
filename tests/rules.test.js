@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { extractRules } from '../src/engine/rules.js';
+import { analyseFast } from '../src/engine/analyse.js';
 import fixtures from './fixtures/requests.json';
 
 const byDecision = (text) => {
@@ -36,6 +37,17 @@ describe('rules: explicit numbers, dates, currencies, page counts', () => {
     expect(byDecision('a 5-page site').scope).toEqual(['5-page']);
     expect(byDecision('five pages please').scope).toEqual(['five pages']);
     expect(byDecision('around Rs. 50k or 2 lakh').budget).toEqual(['Rs. 50k', '2 lakh']);
+  });
+
+  it('recognizes written pound currencies', () => {
+    expect(byDecision('Budget is 3,000 pounds.')).toEqual({ budget: ['Budget is 3,000 pounds'] });
+    expect(byDecision('Budget 1,800 pounds sterling.')).toEqual({ budget: ['Budget 1,800 pounds sterling'] });
+  });
+
+  it('does not mistake an About page for an approximate amount', () => {
+    const text = 'Create a portfolio website. Include Home, About, Services, Projects and Contact pages.';
+    expect(analyseFast(text).statuses.scope).toBe('confirmed');
+    expect(analyseFast('Create a website with about 8 pages.').statuses.scope).toBe('unclear');
   });
 
   it('every quote is an exact substring of the text', () => {

@@ -161,7 +161,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ai',
     label: 'AI feature or application',
-    detect: /\b(ai|chat ?bot|llm|gpt|machine learning|recommendation engine)\b/i,
+    detect: /\b(ai|chat ?bot|llm|gpt|machine learning|recommendation engine|rag(?:[- ]powered)?|autonomous (?:research )?agent)\b/i,
     topics: [
       {
         id: 'ai-goal',
@@ -508,11 +508,15 @@ function classifiedMatches(re, text) {
 
 // The first matching type wins; order in PROJECT_TYPES goes from most to least specific.
 export function detectProjectType(text) {
-  for (const t of PROJECT_TYPES) {
-    const m = t.detect.exec(text);
-    if (m) return { id: t.id, label: t.label, quote: m[0] };
-  }
-  return null;
+  const matches = PROJECT_TYPES.flatMap((t) => {
+    const match = t.detect.exec(text);
+    return match ? [{ type: t, match }] : [];
+  });
+  const ai = matches.find(({ type }) => type.id === 'ai');
+  const earlierType = ai && matches.find(({ type, match }) => type.id !== 'ai' && match.index < ai.match.index);
+  const found = earlierType?.type ?? ai?.type ?? matches[0]?.type;
+  const match = matches.find(({ type }) => type === found)?.match;
+  return found ? { id: found.id, label: found.label, quote: match[0] } : null;
 }
 
 export function coverTopics(text, typeId) {

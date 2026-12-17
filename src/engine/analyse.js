@@ -23,7 +23,7 @@ function cleanInput(text) {
 function keywordItems(clean) {
   const items = [...vagueItems(clean), ...keywordExtract(clean)];
   const t = detectProjectType(clean);
-  if (t && t.id !== 'ai') items.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
+  if (t) items.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
   return items;
 }
 

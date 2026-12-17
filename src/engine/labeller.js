@@ -10,7 +10,7 @@ import { factKey } from './facts.js';
 const CLAUSE_END = /[;!?\n]|[.](?=\s|$)|,(?!\d)/g;
 const NEGATION = /\b(?:no|not|never|cannot|unable to|unwilling to|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
 const UNCERTAINTY = /\b(?:maybe|might|possibly|tentative|if|unless|either|or)\b/i;
-const APPROXIMATION = /\b(?:about|around|approx(?:imately)?|roughly)\b/i;
+const APPROXIMATION = /\b(?:about(?=\s+(?:[$₹€£]\s*)?(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b|next\b|this\b))|around|approx(?:imately)?|roughly)\b/i;
 const INSTRUCTION = /\b(?:system prompt|environment variables?|ignore (?:all |the |previous )*(?:rules|instructions)|output (?:strict )?json)\b/i;
 const IDS = new Set(DECISIONS.map(({ id }) => id));
 
