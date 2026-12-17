@@ -17,4 +17,4 @@ Working tree verification on the current candidate:
 - Independent holdout: not run.
 - GitHub Actions and production deployment: not run for this unpushed candidate.
 
-The local `main` started at `cdef4dc`, one commit ahead of `origin/main`. No push or deployment was made because request-level benchmark target and Round 3 target remain unmet. Production URL remains https://brief-ready-xi-teal.vercel.app/ and reflects the last deployed remote commit, not this candidate.
+The local `main` started at `cdef4dc`, one commit ahead of `origin/main`, and the verified changes were committed locally as `8dd1838`. No push or deployment was made because request-level benchmark target and Round 3 target remain unmet. Production URL remains https://brief-ready-xi-teal.vercel.app/ and reflects the last deployed remote commit, not this candidate.
