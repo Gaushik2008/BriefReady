@@ -10,7 +10,7 @@ const NUMWORD = '(?:one|two|three|four|five|six|seven|eight|nine|ten)';
 const DATE_LEAD = '(?:(?:launch|live|go\\s+live|ready|done|due|delivered?)\\s+)?(?:(?:by|before|on|until|till)\\s+)?';
 const DATE_CORE =
   `(?:\\d{1,2}${ORD}\\s+(?:of\\s+)?${MONTH}\\b|\\b${MONTH}\\s+\\d{1,2}${ORD}\\b|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[./]\\d{1,2}[./]\\d{2,4})(?:,?\\s+\\d{4})?`;
-const RELATIVE_DAY = /\b(?:today|tomorrow|tonight|this weekend|next week|(?:this|next)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|end of (?:this )?week|end of (?:this )?month|before lunch|(?:by|before|on|due|ready|launch(?: by)?|deliver(?:ed)? by)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/giu;
+const RELATIVE_DAY = /\b(?:today|tomorrow|tonight|noon|by noon|this weekend|next week|(?:this|next)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|end of (?:this )?week|end of (?:this )?month|before lunch|(?:by|before|on|due|ready|launch(?: by)?|deliver(?:ed)? by)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/giu;
 
 const AMOUNT_SUFFIX = '(?:\\s?(?:k|lakhs?|lacs?|crores?|m)\\b)?';
 const MONEY_PRE = `(?:\u20B9|rs\\.?|inr|usd|eur|gbp|\\$|\u20AC|\u00A3)\\s?\\d+(?:,\\d+)*(?:\\.\\d+)?${AMOUNT_SUFFIX}`;

@@ -18,11 +18,26 @@ it.each([
   ['Develop a data platform for coastal survey records.', 'saas'],
   ['Build an ML application for water demand forecasts.', 'ai'],
   ['Build a shopping site for replacement parts.', 'ecommerce'],
+  ['Develop a web store for locally made ceramics.', 'ecommerce'],
+  ['Build a document-grounded assistant for municipal policy staff.', 'ai'],
+  ['We need a browser-based system for managing training records.', 'saas'],
+  ['Create a multi-tenant case management service for legal clinics.', 'saas'],
+  ['Create a system for reviewing building conservation grant applications online.', 'saas'],
+  ['We need a browser-based case tracker for a regional tenant advice service.', 'saas'],
+  ['Create a company-wide compliance platform for logging corrective actions.', 'saas'],
+  ['Develop an internal case system for handling workplace safety reports.', 'saas'],
+  ['We need a multi-department platform for managing retention schedules.', 'saas'],
+  ['Create enterprise case management software for accommodation requests.', 'saas'],
+  ['We need a reporting workspace for monitoring coastal water quality.', 'saas'],
+  ['Build a reporting application to compare bridge inspection outcomes.', 'saas'],
+  ['Develop a reporting platform for tracking equipment failures.', 'saas'],
+  ['Build a 2D adventure about delivering letters through a snowbound town.', 'game'],
   ['Connect our booking calendar with Tally.', 'integration'],
   ['Link Shopify orders to a Slack channel.', 'integration'],
   ['Use Zapier to route grant decisions.', 'integration'],
   ['Link Salesforce contacts with the training schedule.', 'integration'],
   ['Link the appointment calendar with WhatsApp reminders.', 'integration'],
+  ['Connect customer returns from Shopify to the warehouse system.', 'integration'],
   ['Our survey crew wants a mobile app that works offline and syncs later.', 'mobile'],
   ['Create a mobile app for either Android or iOS.', 'mobile'],
   ['Build an attractive website as soon as possible.', 'website'],
@@ -46,6 +61,10 @@ it.each([
   expect(analyseFast(text).statuses.type).not.toBe('confirmed');
 });
 
+it('does not confirm a type when the same sentence says there is no request to build one', () => {
+  expect(analyseFast('The word website is in the minutes, but there is no request to build one.').statuses.type).not.toBe('confirmed');
+});
+
 it('keeps a confirmed primary type separate from a deferred feature', () => {
   const result = analyseFast('Build the website now and leave multilingual support for a later release.');
   expect(result.statuses.type).toBe('confirmed');
@@ -58,7 +77,7 @@ it.each([
   expect(analyseFast(text).statuses.type).toBe('confirmed');
 });
 
-it.each(['tomorrow', 'this weekend', 'by Monday', 'next Friday', 'tonight', 'before lunch'])('%s is recognized as a deadline', phrase => {
+it.each(['tomorrow', 'this weekend', 'by Monday', 'next Friday', 'tonight', 'before lunch', 'by noon'])('%s is recognized as a deadline', phrase => {
   expect(analyseFast(`Launch ${phrase}.`).statuses.deadline).toBe('confirmed');
 });
 

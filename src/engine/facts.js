@@ -132,7 +132,7 @@ export function changeCue(replyText, quote) {
 }
 
 // ---- mentions: new / excluded / future ----
-const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|could (?:make|build|create|commission)|may be|may add|later|in (?:the )?future|future|phase (?:2|two)|second phase|next phase|eventually|down the line|someday|nice to have|undecided|floated|came up in conversation|under consideration|before deciding whether|no agreement(?: to start)?|not (?:yet )?(?:chosen|decided|approved|commissioned|selected)|no use case|do not have a use case|no specific request|without a specific request|no request to build|no project|no client project|not a client brief|no work yet|no direction (?:is|has been )?chosen|only discussing|only planning|if (?:the )?(?:budget|time) allows|if time permits|v2)\b/i;
+const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|could (?:make|build|create|commission|explore)|may be|may add|later|in (?:the )?future|future|phase (?:2|two)|second phase|next phase|eventually|down the line|someday|nice to have|undecided|floated|came up in conversation|under consideration|before deciding whether|no agreement(?: to start)?|not (?:yet |been )?(?:chosen|decided|approved|commissioned|selected)|no use case|do not have a use case|without (?:approval|a specific request)|no specific request|no request to build|no request to commission|no project|no client project|not a client brief|no work yet|no direction (?:is|has been )?chosen|only discussing|only planning|if (?:the )?(?:budget|time) allows|if time permits|v2)\b/i;
 const NEG_WORDS = /\b(?:don'?t|do not|doesn'?t|does not|won'?t|will not|no need|not need(?:ed)?|isn'?t needed|skip|drop|remove|exclude|excluding|cancel|scrap|instead of|rather than|no|not|without|never|nor)\b/gi;
 const NEG_BARE = /^(?:no|not|without|never|nor)$/i; // short negators only reach a few words ("no payments"), not across a list
 
@@ -156,9 +156,12 @@ export function classifyMention(text, index, quote = '') {
   const clause = clauseBoundsAt(text, index);
   if (!clause) return 'new';
   if (UNSURE.test(clause.text)) return 'future';
+  const sentence = splitSentences(text).find((part) => index >= part.start && index < part.end);
+  if (/\bno request to (?:build|create|commission|develop) (?:one|it|this|that)\b/i.test(text.slice(index + quote.length, sentence?.end ?? text.length))) return 'future';
   const prefix = text.slice(clause.start, index);
   const suffix = text.slice(index + quote.length, clause.start + clause.text.length);
   if (/\bpossible\s+$/i.test(prefix)) return 'future';
+  if (/\b(?:mobile )?app\s+or\s+(?:a\s+)?(?:website|web app|site)\b|\bwebsite\s+or\s+(?:a\s+)?(?:mobile )?app\b/i.test(clause.text)) return 'future';
   if (/\beither\b[^.;!?]*\b(?:app|website|web app|mobile app|application|software|system|platform|game)\b[^.;!?]*\bor\b/i.test(prefix + quote)) return 'future';
   if (/\beither\b/i.test(prefix) && /\bor\b[^.;!?]*\b(?:app|website|web app|mobile app|application|software|system|platform|game)\b/i.test(suffix)) return 'future';
   return negated(prefix) ? 'excluded' : 'new';

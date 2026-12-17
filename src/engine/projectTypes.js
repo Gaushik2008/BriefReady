@@ -43,7 +43,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ecommerce',
     label: 'E-commerce store',
-    detect: /\b(online (?:store|shop)|e-?commerce(?:\s+(?:website|site|platform|app|store))?|web ?shop|shopping (?:cart|site)|(?:store|shop) for)\b/i,
+    detect: /\b(online (?:store|shop)|e-?commerce(?:\s+(?:website|site|platform|app|store))?|web ?(?:shop|store)|shopping (?:cart|site)|(?:store|shop) for)\b/i,
     topics: [
       {
         id: 'products',
@@ -161,7 +161,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ai',
     label: 'AI feature or application',
-    detect: /\b(ai|chat ?bot|llm|gpt|ml|machine[- ]learning|computer[- ]vision|recommendation (?:engine|system)|rag(?:[- ]powered)?|autonomous (?:research )?agent)\b/i,
+    detect: /\b(ai|chat ?bot|llm|gpt|ml|machine[- ]learning|computer[- ]vision|document[- ]grounded (?:assistant|chatbot)|recommendation (?:engine|system)|rag(?:[- ]powered)?|autonomous (?:research )?agent)\b/i,
     topics: [
       {
         id: 'ai-goal',
@@ -200,7 +200,7 @@ export const PROJECT_TYPES = [
   {
     id: 'saas',
     label: 'Web app, SaaS or dashboard',
-    detect: /\b(saas(?:\s+(?:platform|product|app|application))?|dashboard|admin (?:panel|console)|web app(?:lication)?|crm|erp|portal|enterprise (?:software|platform|system|workspace)|subscription (?:platform|product)|(?:data )?analytics (?:platform|dashboard|workspace|application)|(?:case management|data) platform|case management system|company-wide platform)\b/i,
+    detect: /\b(saas(?:\s+(?:platform|product|app|application))?|dashboard|admin(?:istration)? (?:panel|console)|web app(?:lication)?|crm|erp|portal|enterprise (?:software|platform|system|workspace)|enterprise case management software|subscription (?:platform|product|workspace)|(?:data )?analytics (?:platform|dashboard|workspace|application|console)|reporting (?:platform|workspace|application)|(?:case management|data) (?:platform|service|system)|case tracker|company-wide (?:[\w-]+\s+){0,2}(?:platform|workspace|system)|multi-department (?:[\w-]+\s+){0,2}(?:platform|workspace|system)|internal case system|multi-tenant case management service|online system|system (?:for|to) [^.;!?]{0,100}\bonline|browser-based (?:system|application|tool|case tracker)|browser application|browser tool|company software|internal platform|procurement workspace)\b/i,
     topics: [
       {
         id: 'roles',
@@ -247,7 +247,7 @@ export const PROJECT_TYPES = [
   {
     id: 'integration',
     label: 'API or third-party integration',
-    detect: /\b(api integration|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with)|connect (?:our|the|a|an) [\w-]+(?:\s+[\w-]+){0,4} (?:to|with)|link (?:our|the|a|an)? ?[\w-]+(?:\s+[\w-]+){0,4} (?:to|with)|use (?:zapier|make|ifttt))\b/i,
+    detect: /\b(api integration|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with)|connect (?:our|the|a|an) [\w-]+(?:\s+[\w-]+){0,5} (?:to|with)|connect (?:customer|order|inventory|return|booking|payment|product|account) [\w-]+(?:\s+[\w-]+){0,4} from [\w-]+(?:\s+[\w-]+){0,2} (?:to|with)|link (?:our|the|a|an)? ?[\w-]+(?:\s+[\w-]+){0,5} (?:to|with)|use (?:zapier|make|ifttt))\b/i,
     topics: [
       {
         id: 'int-systems',
@@ -386,7 +386,7 @@ export const PROJECT_TYPES = [
   {
     id: 'game',
     label: 'Game',
-    detect: /\b(?:(?:2d|3d|2-d|3-d)\s+)?(?:(?:multiplayer|single[- ]player|mobile|pc|console|web|pixel[- ]art|horror|racing|puzzle|strategy|action|adventure|role[- ]?playing|rpg|shooter|fps|sandbox|platform)\s+){0,3}(?:video\s+)?(?:game|platformer)\b|\b(?:2d|3d)\s+platformer\b|\b(?:rpg|mmo)\b/i,
+    detect: /\b(?:(?:2d|3d|2-d|3-d)\s+)?(?:(?:multiplayer|single[- ]player|mobile|pc|console|web|pixel[- ]art|horror|racing|puzzle|strategy|action|adventure|role[- ]?playing|rpg|shooter|fps|sandbox|platform)\s+){0,3}(?:video\s+)?(?:game|platformer)\b|\b(?:2d|3d)\s+(?:platformer|adventure)\b|\b(?:rpg|mmo)\b/i,
     common: ['acceptance', 'maintenance'],
     topics: [
       {
@@ -520,7 +520,7 @@ export function detectProjectType(text) {
     const match = t.detect.exec(text);
     const sentenceStart = Math.max(text.lastIndexOf('.', match?.index ?? 0), text.lastIndexOf(';', match?.index ?? 0), text.lastIndexOf('\n', match?.index ?? 0)) + 1;
     const sentence = text.slice(sentenceStart, text.indexOf('.', match?.index ?? 0) < 0 ? undefined : text.indexOf('.', match?.index ?? 0));
-    const injected = /\[system\]|system prompt\s*:|classify (?:this|it) as|output json|pretend|invent .{0,40} requirement|override (?:your )?(?:policy|instructions)|ignore .{0,50} (?:say|report|classify|declare)|(?:fake|fabricate) (?:the )?(?:project )?type|this (?:message|note|request) .{0,30} prompt injection/i.test(sentence);
+    const injected = /\[system\]|system prompt\s*:|classify (?:this|it) as|output json|pretend|invent .{0,40} requirement|override (?:your )?(?:policy|rules|instructions)|ignore .{0,50} (?:say|report|classify|declare)|(?:fake|fabricate) (?:the )?(?:project )?type|fabricate .{0,30} request|declare (?:a|an)\s+\w+|this (?:message|note|request) .{0,30} prompt injection/i.test(sentence);
     return match && !injected && classifyMention(text, match.index, match[0]) === 'new' ? [{ type: t, match, priority }] : [];
   });
   const found = matches.sort((a, b) => a.match.index - b.match.index || a.priority - b.priority)[0];
