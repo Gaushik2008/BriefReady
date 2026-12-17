@@ -12,6 +12,7 @@ const arg = name => {
 const inputPath = fileURLToPath(new URL(arg('--dataset') ?? '../benchmark-1000-cases.json', import.meta.url));
 const outputPath = fileURLToPath(new URL(arg('--output') ?? '../evaluation/frozen-1000-results.json', import.meta.url));
 const adjudicationPath = arg('--adjudications');
+const expectedCases = Number(arg('--expected-cases') ?? 1000);
 const dataset = JSON.parse(await readFile(inputPath, 'utf8'));
 const adjudications = adjudicationPath ? JSON.parse(await readFile(fileURLToPath(new URL(adjudicationPath, import.meta.url)), 'utf8')) : null;
 const cases = dataset.cases.map(item => {
@@ -19,7 +20,8 @@ const cases = dataset.cases.map(item => {
   return adjustment ? { ...item, expected: { ...item.expected, ...adjustment.expected,
     decisions: { ...item.expected.decisions, ...adjustment.expected?.decisions } } } : item;
 });
-assert.equal(cases.length, 1000, 'Frozen benchmark must contain exactly 1,000 cases');
+assert.ok(Number.isInteger(expectedCases) && expectedCases > 0, 'Expected case count must be a positive integer');
+assert.equal(cases.length, expectedCases, `Dataset must contain exactly ${expectedCases} cases`);
 assert.equal(new Set(cases.map(({ id }) => id)).size, cases.length, 'Case IDs must be unique');
 
 const totals = { checks: 0, passed: 0, failedRequests: 0 };

@@ -59,7 +59,7 @@ function features(messages, rows) {
     const mentions = classifyScope(text);
     for (const [id, label, re] of extras) {
       const match = re.exec(text);
-      if (match) mentions.push({ id, label, quote: match[0], kind: classifyMention(text, match.index) });
+      if (match) mentions.push({ id, label, quote: match[0], kind: classifyMention(text, match.index, match[0]) });
     }
     for (const item of mentions) {
       const history = items.get(item.id)?.history ?? [];

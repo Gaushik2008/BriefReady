@@ -24,7 +24,7 @@ const FEATURES = [
 
 function mentions(re, text) {
   const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
-  return [...text.matchAll(g)].map((m) => ({ quote: m[0], index: m.index, kind: classifyMention(text, m.index) }));
+  return [...text.matchAll(g)].map((m) => ({ quote: m[0], index: m.index, kind: classifyMention(text, m.index, m[0]) }));
 }
 
 // Every feature mentioned in the reply, classified as new, excluded or future.

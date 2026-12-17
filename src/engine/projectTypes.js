@@ -43,7 +43,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ecommerce',
     label: 'E-commerce store',
-    detect: /\b(online (?:store|shop)|e-?commerce(?:\s+(?:website|site|platform|app|store))?|web ?shop|shopping cart|(?:store|shop) for)\b/i,
+    detect: /\b(online (?:store|shop)|e-?commerce(?:\s+(?:website|site|platform|app|store))?|web ?shop|shopping (?:cart|site)|(?:store|shop) for)\b/i,
     topics: [
       {
         id: 'products',
@@ -161,7 +161,7 @@ export const PROJECT_TYPES = [
   {
     id: 'ai',
     label: 'AI feature or application',
-    detect: /\b(ai|chat ?bot|llm|gpt|machine learning|recommendation engine|rag(?:[- ]powered)?|autonomous (?:research )?agent)\b/i,
+    detect: /\b(ai|chat ?bot|llm|gpt|ml|machine[- ]learning|computer[- ]vision|recommendation (?:engine|system)|rag(?:[- ]powered)?|autonomous (?:research )?agent)\b/i,
     topics: [
       {
         id: 'ai-goal',
@@ -200,7 +200,7 @@ export const PROJECT_TYPES = [
   {
     id: 'saas',
     label: 'Web app, SaaS or dashboard',
-    detect: /\b(saas(?:\s+(?:platform|product|app|application))?|dashboard|admin panel|web app(?:lication)?|crm|portal)\b/i,
+    detect: /\b(saas(?:\s+(?:platform|product|app|application))?|dashboard|admin (?:panel|console)|web app(?:lication)?|crm|erp|portal|enterprise (?:software|platform|system|workspace)|subscription (?:platform|product)|(?:data )?analytics (?:platform|dashboard|workspace|application)|(?:case management|data) platform|case management system|company-wide platform)\b/i,
     topics: [
       {
         id: 'roles',
@@ -247,7 +247,7 @@ export const PROJECT_TYPES = [
   {
     id: 'integration',
     label: 'API or third-party integration',
-    detect: /\b(api integration|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with))\b/i,
+    detect: /\b(api integration|integrate (?:with|our|the)|webhooks?|third[- ]party (?:api|service)|connect (?:it )?(?:to|with)|connect (?:our|the|a|an) [\w-]+(?:\s+[\w-]+){0,4} (?:to|with)|link (?:our|the|a|an)? ?[\w-]+(?:\s+[\w-]+){0,4} (?:to|with)|use (?:zapier|make|ifttt))\b/i,
     topics: [
       {
         id: 'int-systems',
@@ -509,15 +509,19 @@ function distinctMatches(re, text, limit = 2) {
 function classifiedMatches(re, text) {
   const flags = re.flags.includes('g') ? re.flags : `${re.flags}g`;
   return Array.from(text.matchAll(new RegExp(re.source, flags)), (m) => ({
-    quote: m[0], kind: classifyMention(text, m.index),
+    quote: m[0], kind: classifyMention(text, m.index, m[0]),
   }));
 }
 
 // The first matching type wins; order in PROJECT_TYPES goes from most to least specific.
 export function detectProjectType(text) {
+  if (/\bthis (?:message|request) (?:only )?tests? prompt injection\b/i.test(text)) return null;
   const matches = PROJECT_TYPES.flatMap((t, priority) => {
     const match = t.detect.exec(text);
-    return match && classifyMention(text, match.index) === 'new' ? [{ type: t, match, priority }] : [];
+    const sentenceStart = Math.max(text.lastIndexOf('.', match?.index ?? 0), text.lastIndexOf(';', match?.index ?? 0), text.lastIndexOf('\n', match?.index ?? 0)) + 1;
+    const sentence = text.slice(sentenceStart, text.indexOf('.', match?.index ?? 0) < 0 ? undefined : text.indexOf('.', match?.index ?? 0));
+    const injected = /\[system\]|system prompt\s*:|classify (?:this|it) as|output json|pretend|invent .{0,40} requirement|override (?:your )?(?:policy|instructions)|ignore .{0,50} (?:say|report|classify|declare)|(?:fake|fabricate) (?:the )?(?:project )?type|this (?:message|note|request) .{0,30} prompt injection/i.test(sentence);
+    return match && !injected && classifyMention(text, match.index, match[0]) === 'new' ? [{ type: t, match, priority }] : [];
   });
   const found = matches.sort((a, b) => a.match.index - b.match.index || a.priority - b.priority)[0];
   return found ? { id: found.type.id, label: found.type.label, quote: found.match[0] } : null;

@@ -100,7 +100,7 @@ export function splitSentences(text) {
   return out.map((s) => ({ ...s, text: text.slice(s.start, s.end) }));
 }
 
-const CLAUSE_BREAK = /,\s*(?:and|but|also|plus)\s+|,\s*(?=(?:just|not sure|not without|it is|it’s|it's|instead|rather|with|add|include|build|create)\b)|\s+(?:and also|but|also|plus)\s+|\s+and\s+(?=(?:the|our|my|we|please|will)\b)/i;
+const CLAUSE_BREAK = /,\s*(?:and|but|also|plus)\s+|,\s*(?=(?:just|not sure|not without|it is|it’s|it's|instead|rather|with|add|include|build|create)\b)|\s+(?:and also|but|also|plus)\s+|\s+and\s+(?=(?:the|our|my|we|please|will|leave|defer|postpone|sync(?:s|ed|ing)?)\b)/i;
 
 function clauseBoundsAt(text, index) {
   const sentence = splitSentences(text).find((s) => index >= s.start && index < s.end);
@@ -132,7 +132,7 @@ export function changeCue(replyText, quote) {
 }
 
 // ---- mentions: new / excluded / future ----
-const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|may be|may add|later|in (?:the )?future|future|phase (?:2|two)|second phase|next phase|eventually|down the line|someday|nice to have|if (?:the )?(?:budget|time) allows|if time permits|v2)\b/i;
+const UNSURE = /\b(not sure|unsure|maybe|might|perhaps|possibly|could be|could (?:make|build|create|commission)|may be|may add|later|in (?:the )?future|future|phase (?:2|two)|second phase|next phase|eventually|down the line|someday|nice to have|undecided|floated|came up in conversation|under consideration|before deciding whether|no agreement(?: to start)?|not (?:yet )?(?:chosen|decided|approved|commissioned|selected)|no use case|do not have a use case|no specific request|without a specific request|no request to build|no project|no client project|not a client brief|no work yet|no direction (?:is|has been )?chosen|only discussing|only planning|if (?:the )?(?:budget|time) allows|if time permits|v2)\b/i;
 const NEG_WORDS = /\b(?:don'?t|do not|doesn'?t|does not|won'?t|will not|no need|not need(?:ed)?|isn'?t needed|skip|drop|remove|exclude|excluding|cancel|scrap|instead of|rather than|no|not|without|never|nor)\b/gi;
 const NEG_BARE = /^(?:no|not|without|never|nor)$/i; // short negators only reach a few words ("no payments"), not across a list
 
@@ -152,10 +152,14 @@ function negated(prefix) {
 }
 
 // kind of one feature mention at `index` in `text`: 'new' | 'excluded' | 'future'
-export function classifyMention(text, index) {
+export function classifyMention(text, index, quote = '') {
   const clause = clauseBoundsAt(text, index);
   if (!clause) return 'new';
   if (UNSURE.test(clause.text)) return 'future';
   const prefix = text.slice(clause.start, index);
+  const suffix = text.slice(index + quote.length, clause.start + clause.text.length);
+  if (/\bpossible\s+$/i.test(prefix)) return 'future';
+  if (/\beither\b[^.;!?]*\b(?:app|website|web app|mobile app|application|software|system|platform|game)\b[^.;!?]*\bor\b/i.test(prefix + quote)) return 'future';
+  if (/\beither\b/i.test(prefix) && /\bor\b[^.;!?]*\b(?:app|website|web app|mobile app|application|software|system|platform|game)\b/i.test(suffix)) return 'future';
   return negated(prefix) ? 'excluded' : 'new';
 }

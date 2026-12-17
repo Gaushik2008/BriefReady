@@ -26,10 +26,11 @@ describe('specificity guard: a vague quote never becomes Confirmed', () => {
     expect(row(labelRequest(t2, [L('style', 'confirmed', 'dark theme')]), 'style').status).toBe('confirmed');
   });
   it('specific timing and money stay Confirmed', () => {
-    const t = 'Delivery within three weeks, or by Friday. Budget \u20B915,000.';
+    const t = 'Delivery within three weeks. Budget \u20B915,000.';
     expect(row(labelRequest(t, [L('deadline', 'confirmed', 'within three weeks')]), 'deadline').status).toBe('confirmed');
     expect(row(labelRequest('Ship by Friday.', [L('deadline', 'confirmed', 'by Friday')]), 'deadline').status).toBe('confirmed');
     expect(row(labelRequest(t, [L('budget', 'confirmed', '\u20B915,000')]), 'budget').status).toBe('confirmed');
+    expect(labelRequest('Delivery within three weeks, or by Friday.').statuses.deadline).toBe('unclear');
   });
   it('viewing products is not purchasing: no payment or store decision is invented', () => {
     const r = labelRequest(text, [L('type', 'confirmed', 'website'), L('scope', 'confirmed', 'see our products')]);

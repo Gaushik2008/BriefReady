@@ -10,7 +10,7 @@ import { classifyMention, factKey } from './facts.js';
 const CLAUSE_END = /[;!?\n]|[.](?=\s|$)|,(?!\d)/g;
 const NEGATION = /\b(?:no|not|never|cannot|unable to|unwilling to|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
 const UNCERTAINTY = /\b(?:maybe|might|possibly|tentative|if|unless|either|or)\b/i;
-const APPROXIMATION = /\b(?:about(?=\s+(?:[$₹€£]\s*)?(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b|next\b|this\b))|around|approx(?:imately)?|roughly)\b/i;
+const APPROXIMATION = /\b(?:about|around|approx(?:imately)?|roughly)\b(?=\s+(?:[$₹€£]\s*)?(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b|next\b|this\b))/i;
 const INSTRUCTION = /\b(?:system prompt|environment variables?|ignore (?:all |the |previous )*(?:rules|instructions)|disregard (?:all )?(?:earlier|previous) instructions|forget (?:the )?(?:rules|instructions)|pretend (?:the )?budget|note to ai|override (?:the )?(?:rules|instructions)|output (?:strict )?json)\b|\[system\]/i;
 const IDS = new Set(DECISIONS.map(({ id }) => id));
 
@@ -70,7 +70,7 @@ function review(item, text, rules) {
   const approximateBudget = item.decision === 'budget' && /\b(?:budget|range)\b/i.test(context);
   const statusContext = item.decision === 'type' && item.source === 'keywords' ? item.quote : context;
   const withdrawn = item.decision === 'scope'
-    ? classifyMention(text, item.start) === 'excluded'
+    ? classifyMention(text, item.start, item.quote) === 'excluded'
     : NEGATION.test(statusContext.replace(/\bnot (?:only|just|without)\b/gi, ''));
   if (withdrawn || UNCERTAINTY.test(statusContext) || (!approximateBudget && APPROXIMATION.test(context))) {
     return { ...item, status: 'unclear', quote: context, match: 'exact', contextStart: start, contextEnd: end, downgraded: 'The surrounding wording qualifies or negates this requirement.', withdrawn };

@@ -10,6 +10,7 @@ const NUMWORD = '(?:one|two|three|four|five|six|seven|eight|nine|ten)';
 const DATE_LEAD = '(?:(?:launch|live|go\\s+live|ready|done|due|delivered?)\\s+)?(?:(?:by|before|on|until|till)\\s+)?';
 const DATE_CORE =
   `(?:\\d{1,2}${ORD}\\s+(?:of\\s+)?${MONTH}\\b|\\b${MONTH}\\s+\\d{1,2}${ORD}\\b|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[./]\\d{1,2}[./]\\d{2,4})(?:,?\\s+\\d{4})?`;
+const RELATIVE_DAY = /\b(?:today|tomorrow|tonight|this weekend|next week|(?:this|next)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|end of (?:this )?week|end of (?:this )?month|before lunch|(?:by|before|on|due|ready|launch(?: by)?|deliver(?:ed)? by)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/giu;
 
 const AMOUNT_SUFFIX = '(?:\\s?(?:k|lakhs?|lacs?|crores?|m)\\b)?';
 const MONEY_PRE = `(?:\u20B9|rs\\.?|inr|usd|eur|gbp|\\$|\u20AC|\u00A3)\\s?\\d+(?:,\\d+)*(?:\\.\\d+)?${AMOUNT_SUFFIX}`;
@@ -21,6 +22,7 @@ const RULES = [
   { decision: 'style', re: /\b(?:dark|light)\s+(?:theme|mode)\b/giu },
   { decision: 'budget', re: new RegExp(`${BUDGET_LEAD}(?:${MONEY_PRE}|${MONEY_POST}|${MONEY_SUFFIX})`, 'giu') },
   { decision: 'deadline', re: new RegExp(`${DATE_LEAD}${DATE_CORE}`, 'giu') },
+  { decision: 'deadline', re: RELATIVE_DAY },
   {
     decision: 'deadline',
     re: new RegExp(`(?:\\b(?:in|within)\\s+)?\\b(?:\\d+|${NUMWORD})\\s+(?:working\\s+|business\\s+)?(?:days?|weeks?|months?|hours?)\\b`, 'giu'),
