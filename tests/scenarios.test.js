@@ -77,6 +77,12 @@ describe('Scenario 2: detailed portfolio request', () => {
     expect(result.type.id).toBe('portfolio');
     expect(result.candidates.some(x => x.category === 'scope' && /contact form/i.test(x.quote))).toBe(true);
   });
+
+  it('keeps features explicitly waiting for a later phase out of current scope', async () => {
+    const result = await run('Build an AI assistant. User accounts can wait until phase two.');
+    expect(row(result, 'scope').status).toBe('missing');
+    expect(result.candidates.some(candidate => /phase two/i.test(candidate.quote))).toBe(true);
+  });
   it('extracts the five pages, the theme and both contact options as grounded topics', async () => {
     const r = await run(text, items);
     expect(r.type.id).toBe('portfolio');

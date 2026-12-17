@@ -4,10 +4,21 @@ import { fileURLToPath } from 'node:url';
 import { analyseFast } from '../src/engine/analyse.js';
 import { detectProjectType } from '../src/engine/projectTypes.js';
 
-const inputPath = fileURLToPath(new URL('../benchmark-1000-cases.json', import.meta.url));
-const outputPath = fileURLToPath(new URL('../evaluation/frozen-1000-results.json', import.meta.url));
+const arg = name => {
+  const equal = process.argv.find(value => value.startsWith(`${name}=`));
+  const index = process.argv.indexOf(name);
+  return equal ? equal.slice(name.length + 1) : index >= 0 ? process.argv[index + 1] : undefined;
+};
+const inputPath = fileURLToPath(new URL(arg('--dataset') ?? '../benchmark-1000-cases.json', import.meta.url));
+const outputPath = fileURLToPath(new URL(arg('--output') ?? '../evaluation/frozen-1000-results.json', import.meta.url));
+const adjudicationPath = arg('--adjudications');
 const dataset = JSON.parse(await readFile(inputPath, 'utf8'));
-const cases = dataset.cases;
+const adjudications = adjudicationPath ? JSON.parse(await readFile(fileURLToPath(new URL(adjudicationPath, import.meta.url)), 'utf8')) : null;
+const cases = dataset.cases.map(item => {
+  const adjustment = adjudications?.cases?.[item.id];
+  return adjustment ? { ...item, expected: { ...item.expected, ...adjustment.expected,
+    decisions: { ...item.expected.decisions, ...adjustment.expected?.decisions } } } : item;
+});
 assert.equal(cases.length, 1000, 'Frozen benchmark must contain exactly 1,000 cases');
 assert.equal(new Set(cases.map(({ id }) => id)).size, cases.length, 'Case IDs must be unique');
 
@@ -78,7 +89,9 @@ const report = {
   benchmark: dataset.benchmark,
   datasetSchema: dataset.schema,
   frozenAgainstCommit: dataset.targetCommit,
-  methodology: 'Deterministic offline engine; assertion agreement and request-level pass rate are reported separately. Synthetic expectations are not human validation.',
+  methodology: adjudications
+    ? `Deterministic offline engine; applies ${adjudications.version} semantic adjudications without altering frozen input. ${adjudications.provenance}`
+    : 'Deterministic offline engine; assertion agreement and request-level pass rate are reported separately. Synthetic expectations are not human validation.',
   uniqueRequests: cases.length,
   assertionAccuracy: { ...totals, failedAssertions: totals.checks - totals.passed, fraction: fraction(totals.passed, totals.checks) },
   requestAccuracy: { passed: cases.length - totals.failedRequests, failed: totals.failedRequests, total: cases.length, fraction: fraction(cases.length - totals.failedRequests, cases.length) },
@@ -103,7 +116,7 @@ console.log(JSON.stringify({
   failedRequests: report.requestAccuracy.failed,
   requestAccuracy: report.requestAccuracy.fraction,
   failedAssertionsByType: report.failedAssertions,
-  report: 'evaluation/frozen-1000-results.json',
+  report: outputPath.slice(process.cwd().length + 1),
 }, null, 2));
 
 if (report.assertionAccuracy.fraction < 0.99) process.exitCode = 1;

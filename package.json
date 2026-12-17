@@ -11,6 +11,7 @@
     "test:e2e": "playwright test",
     "evaluate:round3": "node scripts/eval3.mjs",
     "evaluate:frozen": "node scripts/evaluate-frozen-1000.mjs",
+    "evaluate:frozen:adjudicated": "node scripts/evaluate-frozen-1000.mjs --adjudications=../evaluation/adjudications-v1.json --output=../evaluation/adjudicated-v1-results.json",
     "evaluate:round2": "node scripts/evaluate-round2.mjs",
     "lint": "eslint .",
     "live-check": "node scripts/live-check.mjs"

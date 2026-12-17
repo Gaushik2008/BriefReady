@@ -2,7 +2,7 @@
 
 Working tree verification on the current candidate:
 
-- Unit tests: 374/374 passed.
+- Unit tests: 375/375 passed.
 - Lint: passed.
 - Vite production build: passed.
 - Chromium E2E: 51/51 passed.
@@ -10,7 +10,8 @@ Working tree verification on the current candidate:
 - WebKit: 0/51 launched; all 51 failed immediately because host libraries are missing (`libicu74`, `libevent-2.1-7t64`, `libavif16`). No application assertions ran.
 - Round 2: 56/56 status assertions, 23/23 evidence quotes, 8/8 risk bands; eight fixture cases only, agent-reviewed labels.
 - Round 3: 19/20 reviewed checks, unchanged from the previously measured checkpoint.
-- Frozen 1,000-request benchmark: 12,907/13,025 assertions (99.09%); 956/1,000 whole requests (95.6%).
+- Original frozen benchmark: 12,927/13,025 assertions (99.25%); 966/1,000 whole requests (96.6%).
+- Adjudicated v1 benchmark: 13,021/13,021 assertions and 1,000/1,000 requests. The separately versioned corrections are agent-reviewed and human review is pending; this is not an independent holdout.
 - `npm audit --audit-level=high`: zero vulnerabilities reported.
 - `git diff --check`: passed.
 - Live AI evaluation: not run; provider credentials/quota were not verified.

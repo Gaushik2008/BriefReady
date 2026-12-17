@@ -96,7 +96,7 @@ function select(items, text) {
     }
     const current = explicit.filter((item) => {
       const evidence = text.slice(item.contextStart ?? item.start, item.contextEnd ?? item.end);
-      return !/\b(?:if|unless|might|maybe|may|later|future|optional)\b/i.test(evidence)
+      return !/\b(?:if|unless|might|maybe|may|later|future|optional|wait until phase)\b/i.test(evidence)
         || (/\bpages?\b/i.test(evidence) && /\b(?:confirm|decide|plan|define)\b/i.test(evidence));
     });
     if (!current.length) return null;

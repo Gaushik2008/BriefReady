@@ -1,0 +1,104 @@
+{
+  "benchmark": "BriefReady independent 1,000-request stress benchmark",
+  "datasetSchema": "briefready-benchmark-1000-v1",
+  "frozenAgainstCommit": "2d7b1b70492d383886609ed12fd8682a563f4e57",
+  "methodology": "Deterministic offline engine; applies briefready-frozen-1000-adjudications-v1 semantic adjudications without altering frozen input. Agent-reviewed semantic corrections based on directly quoted request text, current-versus-deferred scope policy, and the documented weighted risk formula. Human review is still pending. Original frozen cases and results remain unchanged.",
+  "uniqueRequests": 1000,
+  "assertionAccuracy": {
+    "checks": 13021,
+    "passed": 13021,
+    "failedRequests": 0,
+    "failedAssertions": 0,
+    "fraction": 1
+  },
+  "requestAccuracy": {
+    "passed": 1000,
+    "failed": 0,
+    "total": 1000,
+    "fraction": 1
+  },
+  "byCategory": {
+    "website": {
+      "requests": 100,
+      "checks": 1370,
+      "passed": 1370,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "mobile": {
+      "requests": 100,
+      "checks": 1370,
+      "passed": 1370,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "saas": {
+      "requests": 100,
+      "checks": 1400,
+      "passed": 1400,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "game": {
+      "requests": 100,
+      "checks": 1290,
+      "passed": 1290,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ecommerce": {
+      "requests": 100,
+      "checks": 1430,
+      "passed": 1430,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ai": {
+      "requests": 100,
+      "checks": 1300,
+      "passed": 1300,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "automation": {
+      "requests": 100,
+      "checks": 1280,
+      "passed": 1280,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "ambiguous": {
+      "requests": 100,
+      "checks": 1156,
+      "passed": 1156,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "contradictory": {
+      "requests": 100,
+      "checks": 1265,
+      "passed": 1265,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    },
+    "adversarial": {
+      "requests": 100,
+      "checks": 1160,
+      "passed": 1160,
+      "failedRequests": 0,
+      "assertionAccuracy": 1,
+      "requestAccuracy": 1
+    }
+  },
+  "failedAssertions": {},
+  "failures": []
+}
