@@ -6,12 +6,12 @@ Measured with `npm run evaluate:frozen` on the current working tree:
 |---|---:|---:|
 | Requests | 1,000 | 1,000 |
 | Assertions | 13,025 | 13,025 |
-| Passing assertions | 12,095 | 12,904 |
-| Failed assertions | 930 | 121 |
-| Assertion accuracy | 92.86% | 99.07% |
-| Fully passing requests | 673 | 955 |
-| Failed requests | 327 | 45 |
-| Request-level accuracy | 67.3% | 95.5% |
+| Passing assertions | 12,095 | 12,907 |
+| Failed assertions | 930 | 118 |
+| Assertion accuracy | 92.86% | 99.09% |
+| Fully passing requests | 673 | 956 |
+| Failed requests | 327 | 44 |
+| Request-level accuracy | 67.3% | 95.6% |
 
 The initial number is the first execution using the checked-in runner methodology during this work, not the historical 56.5% request-level result. Earlier reports used a different assertion/evidence-anchor method and are not directly comparable. Current detailed, machine-readable failures are in `evaluation/frozen-1000-results.json`.
 

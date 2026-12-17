@@ -10,7 +10,7 @@ Working tree verification on the current candidate:
 - WebKit: 0/51 launched; all 51 failed immediately because host libraries are missing (`libicu74`, `libevent-2.1-7t64`, `libavif16`). No application assertions ran.
 - Round 2: 56/56 status assertions, 23/23 evidence quotes, 8/8 risk bands; eight fixture cases only, agent-reviewed labels.
 - Round 3: 19/20 reviewed checks, unchanged from the previously measured checkpoint.
-- Frozen 1,000-request benchmark: 12,904/13,025 assertions (99.07%); 955/1,000 whole requests (95.5%).
+- Frozen 1,000-request benchmark: 12,907/13,025 assertions (99.09%); 956/1,000 whole requests (95.6%).
 - `npm audit --audit-level=high`: zero vulnerabilities reported.
 - `git diff --check`: passed.
 - Live AI evaluation: not run; provider credentials/quota were not verified.

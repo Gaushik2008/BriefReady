@@ -11,7 +11,7 @@ This is a verified local development checkpoint, not a production release.
 - Vercel deployment: not triggered; the deployed remote version was not changed.
 - Validation: 374 unit tests, lint, production build, Chromium and Firefox E2E 51/51 each, audit zero vulnerabilities; see `FINAL_VERIFICATION.md`.
 - WebKit could not launch because host libraries `libicu74`, `libevent-2.1-7t64`, and `libavif16` are absent.
-- Frozen offline benchmark: 99.07% assertion accuracy, 95.5% request-level accuracy. The latter misses the 99% target.
+- Frozen offline benchmark: 99.09% assertion accuracy, 95.6% request-level accuracy. The latter misses the 99% target.
 - Round 3: 19/20; one reviewed check remains unsuccessful.
 - Live provider evaluation and independent holdout: not run.
 

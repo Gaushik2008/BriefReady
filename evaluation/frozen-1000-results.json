@@ -6,16 +6,16 @@
   "uniqueRequests": 1000,
   "assertionAccuracy": {
     "checks": 13025,
-    "passed": 12904,
-    "failedRequests": 45,
-    "failedAssertions": 121,
-    "fraction": 0.99071
+    "passed": 12907,
+    "failedRequests": 44,
+    "failedAssertions": 118,
+    "fraction": 0.99094
   },
   "requestAccuracy": {
-    "passed": 955,
-    "failed": 45,
+    "passed": 956,
+    "failed": 44,
     "total": 1000,
-    "fraction": 0.955
+    "fraction": 0.956
   },
   "byCategory": {
     "website": {
@@ -77,10 +77,10 @@
     "ambiguous": {
       "requests": 100,
       "checks": 1160,
-      "passed": 1141,
-      "failedRequests": 5,
-      "assertionAccuracy": 0.983621,
-      "requestAccuracy": 0.95
+      "passed": 1144,
+      "failedRequests": 4,
+      "assertionAccuracy": 0.986207,
+      "requestAccuracy": 0.96
     },
     "contradictory": {
       "requests": 100,
@@ -100,8 +100,8 @@
     }
   },
   "failedAssertions": {
-    "status/scope": 39,
-    "risk/score": 44,
+    "status/scope": 37,
+    "risk/score": 43,
     "risk/band": 13,
     "status/deadline": 11,
     "projectType": 4,
@@ -3397,82 +3397,6 @@
       ]
     },
     {
-      "id": "AMB-078",
-      "category": "ambiguous",
-      "text": "Build a company website, pages to be decided.",
-      "expected": {
-        "projectType": "website",
-        "decisions": {
-          "type": "confirmed",
-          "style": "missing",
-          "deadline": "missing",
-          "scope": "unclear",
-          "budget": "missing",
-          "content": "missing",
-          "audience": "missing"
-        },
-        "anchors": {
-          "type": "website"
-        },
-        "budget": null,
-        "conflicts": [],
-        "conflictIncludes": [],
-        "excludedContains": [],
-        "futureFeatures": [],
-        "additiveFeatures": [],
-        "forbiddenTopicIds": [],
-        "forbiddenQuestionRegex": null,
-        "error": null,
-        "risk": {
-          "score": 83,
-          "band": "High"
-        },
-        "readiness": {
-          "percent": 13,
-          "verdict": "Not ready",
-          "ready": false,
-          "acceptance": "missing"
-        }
-      },
-      "actual": {
-        "projectType": "website",
-        "statuses": {
-          "type": "confirmed",
-          "style": "missing",
-          "deadline": "missing",
-          "scope": "missing",
-          "budget": "missing",
-          "content": "missing",
-          "audience": "missing"
-        },
-        "risk": {
-          "score": 93,
-          "weighted": 14,
-          "total": 15,
-          "band": "High",
-          "advice": "Do not quote yet"
-        },
-        "quotes": {
-          "type": "website",
-          "style": null,
-          "deadline": null,
-          "scope": null,
-          "budget": null,
-          "content": null,
-          "audience": null
-        },
-        "evidenceQuotes": {
-          "type": [
-            "website"
-          ]
-        }
-      },
-      "failedAssertions": [
-        "status/scope",
-        "risk/score"
-      ]
-    },
-    {
       "id": "AMB-093",
       "category": "ambiguous",
       "text": "A dashboard might be useful; we are still exploring ideas.",
@@ -3590,14 +3514,14 @@
           "type": "missing",
           "style": "missing",
           "deadline": "unclear",
-          "scope": "missing",
+          "scope": "unclear",
           "budget": "missing",
           "content": "missing",
           "audience": "missing"
         },
         "risk": {
-          "score": 90,
-          "weighted": 13.5,
+          "score": 80,
+          "weighted": 12,
           "total": 15,
           "band": "High",
           "advice": "Do not quote yet"
@@ -3606,7 +3530,7 @@
           "type": null,
           "style": null,
           "deadline": "someday",
-          "scope": null,
+          "scope": "details are vague",
           "budget": null,
           "content": null,
           "audience": null
@@ -3614,13 +3538,15 @@
         "evidenceQuotes": {
           "deadline": [
             "someday"
+          ],
+          "scope": [
+            "details are vague"
           ]
         }
       },
       "failedAssertions": [
         "projectType",
         "status/type",
-        "status/scope",
         "risk/score",
         "anchor/type"
       ]

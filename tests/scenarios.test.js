@@ -65,7 +65,7 @@ describe('Scenario 2: detailed portfolio request', () => {
   });
 
   it('marks explicitly undecided scope as unclear rather than absent', async () => {
-    for (const text of ['We need a website but don’t know what pages yet.', 'Build a website. We still need to decide how many pages.', 'We want a dashboard but have not decided what it should track.']) {
+    for (const text of ['We need a website but don’t know what pages yet.', 'Build a website. We still need to decide how many pages.', 'We want a dashboard but have not decided what it should track.', 'Build a company website, pages to be decided.', 'We need a dashboard someday, but the details are vague.']) {
       expect(row(await run(text), 'scope').status).toBe('unclear');
     }
     expect(row(await run('We need a mobile app but have not decided Android or iOS.'), 'scope').status).toBe('missing');
