@@ -127,7 +127,22 @@ function select(items, text) {
 }
 
 export function labelRequest(text, llmItems = []) {
-  const proposed = [...extractRules(text), ...llmItems];
+  const rulesInText = extractRules(text);
+  // A broad AI quote can include an unrelated negation in the next sentence.
+  // Keep same-field qualifications and competing values for normal review.
+  const proposals = llmItems.filter(item => {
+    if (item?.source !== 'llm' || typeof item.quote !== 'string') return true;
+    const other = item.decision === 'budget' ? /\b(?:delivery date|deadline|launch date)\b/i
+      : item.decision === 'deadline' ? /\b(?:budget|funding)\b/i : null;
+    if (!other) return true;
+    const parts = item.quote.split(/[.!?;]\s+|\n+/);
+    if (parts.length !== 2 || !text.includes(item.quote)) return true;
+    return !parts.some((part, i) => other.test(part)
+      && !/\b(?:withdrawn|cancelled|revised|changed|instead|either|neither)\b/i.test(part)
+      && !(item.decision === 'budget' ? /\b(?:budget|funding|amount|price)\b/i : /\b(?:deadline|date|delivery|launch)\b/i).test(part)
+      && rulesInText.some(rule => rule.decision === item.decision && parts[1-i].includes(rule.quote)));
+  });
+  const proposed = [...rulesInText, ...proposals];
   const { kept, dropped } = validateItems(proposed, text);
   const rules = kept.filter(({ source }) => source === 'rules');
   const candidates = [];

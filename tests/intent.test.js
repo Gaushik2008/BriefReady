@@ -30,3 +30,13 @@ it('keeps the active request even if the model repeats the discarded example', a
   expect(result.rows.find(x=>x.id==='type').quote).toBe('website');
   expect(result.statuses.scope).toBe('confirmed');
 });
+
+it.each([
+  ['budget', 'Our confirmed budget is €1,750. No delivery date has been agreed'],
+  ['deadline', 'No budget yet. Launch by 10 April 2027'],
+])('isolates %s from adjacent negative evidence', async (decision, quote) => {
+  const result = await analyse(quote, {fetchImpl: async () => Response.json({items:[
+    {decision, quote, status:'confirmed'}, {decision:'type',quote:'unrelated',status:'confirmed'}
+  ]})});
+  expect(result.statuses[decision]).toBe('confirmed');
+});
