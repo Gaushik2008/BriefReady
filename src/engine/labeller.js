@@ -40,6 +40,11 @@ export function enforceSpecificity(item) {
 
 function review(item, text, rules) {
   if (!IDS.has(item.decision)) return null;
+  // AI quotes may include their own negation, outside the prefix checked by classifyMention.
+  if (item.decision === 'scope' && item.source === 'llm'
+      && NEGATION.test(item.quote.replace(/\bnot (?:only|just|without)\b/gi, ''))) {
+    return { reject: 'Negative or mixed evidence cannot confirm included scope.' };
+  }
   const enclosingRule = rules.find((rule) => rule.start <= item.start && rule.end >= item.end);
   if (enclosingRule && item.decision !== enclosingRule.decision) return null;
   let start = 0;

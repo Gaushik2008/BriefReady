@@ -40,3 +40,10 @@ it.each([
   ]})});
   expect(result.statuses[decision]).toBe('confirmed');
 });
+
+it.each(['No payment gateway.', 'We do not need online payments.', 'Build without login.'])('keeps negative AI scope out of deliverables: %s',async quote=>{
+  const r=await analyse('Need a website. Maybe add login later. '+quote,{fetchImpl:async()=>Response.json({items:[
+    {decision:'type',quote:'website',status:'confirmed'}, {decision:'scope',quote,status:'confirmed'}
+  ]})});
+  expect(r.statuses.scope).not.toBe('confirmed');
+});
