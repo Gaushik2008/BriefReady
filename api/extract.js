@@ -7,13 +7,14 @@ const MAX_BODY_BYTES = MAX_INPUT_CHARS * 6 + 1024;
 const MAX_PROVIDER_BYTES = 128 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_CLIENTS = 2048;
+const NEMOTRON_MODELS = new Set(['nvidia/nemotron-3.5-lightning-30b-a3b', 'nvidia/nemotron-3-ultra-550b-a55b']);
 
 function extraBody(env, model) {
   try {
     const value = JSON.parse(env.LLM_EXTRA_BODY || '{}');
     const options = value?.chat_template_kwargs;
     const supported = options && typeof options === 'object' && !Array.isArray(options) ? options : {};
-    const directAnswer = model === 'nvidia/nemotron-3.5-lightning-30b-a3b' ? { enable_thinking: false } : {};
+    const directAnswer = NEMOTRON_MODELS.has(model) ? { enable_thinking: false } : {};
     return Object.keys(directAnswer).length || Object.keys(supported).length
       ? { chat_template_kwargs: { ...directAnswer, ...supported } }
       : {};

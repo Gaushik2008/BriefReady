@@ -4,7 +4,7 @@ Candidate verification was run locally on `main` before the deadline release.
 
 | Check | Result |
 |---|---:|
-| Unit tests | 503 / 503 passed |
+| Unit tests | 504 / 504 passed |
 | Lint | Passed |
 | Production build | Passed |
 | Round 2 evaluation | 56 / 56 status matches; 23 / 23 valid evidence quotes; 8 / 8 risk matches |

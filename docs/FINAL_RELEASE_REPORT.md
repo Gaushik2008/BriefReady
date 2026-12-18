@@ -25,7 +25,7 @@
 | Firefox E2E | 51 / 51 |
 | Lint / build / dependency audit | Passed / passed / zero reported vulnerabilities |
 
-Post-release provider hardening on this engineering cycle adds a model-specific direct-answer default for Nemotron 3.5 Lightning and a single bounded output-budget recovery on a length stop. Its provider-contract regression suite passes 44/44 and the full unit suite passes 503/503. The exact historical Vercel model setting was not inspected, so the prior truncation's model-specific cause remains unconfirmed. New deployment status and live verification are recorded after this code change ships.
+Post-release provider hardening on this engineering cycle adds a model-specific direct-answer default for Nemotron 3.5 Lightning and Nemotron 3 Ultra, plus a single bounded output-budget recovery on a length stop. Its provider-contract regression suite passes 45/45 and the full unit suite passes 504/504. The exact historical Vercel model setting was not inspected, so the prior truncation's model-specific cause remains unconfirmed. New deployment status and live verification are recorded after this code change ships.
 
 The 18-request decrease from the `33991a8` frozen score is primarily due to the explicit `automation` project type: 20 cases previously labelled as generic `app` no longer match. The newer category is retained as a supported project type; frozen expectations remain unchanged. Other classifier changes reduce some mismatches. The original benchmark is synthetic and its request-level target is waived for this deadline release.
 
