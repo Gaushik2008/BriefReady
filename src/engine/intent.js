@@ -18,10 +18,23 @@ export function featureSpan(text) {
   for (const raw of activeText(text).split(/[.!?;\n]/)) {
     // Keep a trailing commercial constraint or exclusion out of feature evidence.
     const sentence = raw.split(/,\s*(?=(?:but\s+)?(?:no\b|without\b|budget\b|deadline\b|launch by\b|due by\b|excluding\b|[$₹£€]))/i)[0];
+    // Keep the leading verb and its object together in coordinated requests.
+    // A later "for" or "to" can otherwise discard the first feature.
+    const request = sentence.trim().replace(/^(?:please\s+|we\s+(?:need\s+to|must)\s+)/i, '');
+    if (request.length <= 240 && !WEAK.test(sentence) && !ADMIN.test(request)
+        && !/\b(?:excluding|except|instead|but|remove|omit|avoid|defer|skip|pending|possibly|tentative)\b/i.test(request)
+        && /^(?:add|include|require|show|display|enable|allow|let|provide|support|send|track|filter|generate|create|export|record|notify|manage)\s+/i.test(request)
+        && /\s(?:and|&)\s/i.test(request)
+        && request.split(/\s+(?:and|&)\s+/i).every(part => /[a-z]{3}/i.test(part))
+        && (ACTION.test(request) || /\b(?:calendar|reminders?|dashboard|log-?in|forms?|reports?|directory|notifications?|accounts?|checkout|faq|search|payments?|bookings?)\b/i.test(request))) {
+      return request;
+    }
     const cue = /\b(?:with|including|includes?|features?:|that|where|should|must|to|for|needs|containing)\s+/gi;
     for (const m of sentence.matchAll(cue)) {
       const span = sentence.slice(m.index + m[0].length).trim();
       if (span.length < 6 || span.length > 240 || WEAK.test(sentence) || ADMIN.test(span)) continue;
+      // "For our organisation, the deliverable is ..." is introductory context.
+      if (/^for\s/i.test(m[0]) && /,\s*(?:the |our )?(?:deliverable|project|product|goal)\s+is\b/i.test(span)) continue;
       const list = span.split(/,\s*(?:and\s+)?|\s+(?:and|&)\s+/i);
       const concrete = list.length >= 2 && list.every(part => /[a-z]{3}/i.test(part))
         && !/\b(?:with|including|that|where|needs?|should|must|we want|we need)\b/i.test(span);
