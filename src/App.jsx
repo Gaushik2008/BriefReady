@@ -250,21 +250,17 @@ export default function App() {
       <a href={loop ? '#results' : '#request'} className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">
         Skip to {loop ? 'results' : 'client request'}
       </a>
-      <main className="mx-auto max-w-5xl px-5 pb-16 pt-8 sm:px-8">
-        <header className="no-print">
-          <h1 className={`font-serif font-bold tracking-tight text-ink ${loop ? 'text-3xl' : 'text-5xl'}`}>BriefReady</h1>
-          {!loop && (
-            <>
-              <p className="mt-2 font-serif text-2xl text-accent">Most tools fill in the blanks. BriefReady refuses to.</p>
-              <p className="mt-4 max-w-2xl text-lg text-ink">
-                Paste a vague client request. See what they actually said, in their own words, what is vague, and what they never mentioned.
-              </p>
-            </>
-          )}
-        </header>
-        <div className="no-print mt-4">
+      <main className={loop ? 'workspace' : 'workspace intake'}>
+        <header className="workspace-bar no-print">
+          <h1><img src="/briefready.svg" width="23" height="23" alt="" />BriefReady</h1>
           <Projects key={projectEpoch} state={state} onLoad={loadProject} disabled={busy} onProject={onProject} />
-        </div>
+        </header>
+        {!loop && (
+          <div className="welcome no-print">
+            <h2>Turn client requests into clear briefs</h2>
+            <p>See what’s confirmed, what’s missing and what to ask before you quote.</p>
+          </div>
+        )}
 
         {loop && (
           <div className="no-print mt-4 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3 text-sm">
@@ -284,15 +280,15 @@ export default function App() {
         {analysis && !loop && <WaitingAnalysis text={analysis.text} onCancel={cancelAnalysis} />}
 
         {!loop && (
-          <ol className="no-print mt-10 grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-3">
+          <ol className="no-print guide">
             {[
-              ['Paste', 'A line or two from an email, WhatsApp message or call notes.'],
-              ['Read', 'What was stated, what is vague and what was never said, each tied to the client\'s own words.'],
-              ['Ask', 'Send the questions, paste the reply, and watch the brief firm up. Changes and conflicts are flagged, never silent.'],
+              ['Paste', 'Start with an email, message or call notes.'],
+              ['Read', 'Check each decision against the client’s words.'],
+              ['Ask', 'Send follow-up questions and add the replies to your brief.'],
             ].map(([t, d], i) => (
               <li key={t}>
-                <span className="font-serif text-4xl font-bold text-accent" aria-hidden="true">{i + 1}</span>
-                <h2 className="mt-1 font-serif text-xl font-bold text-ink">{t}</h2>
+                <span aria-hidden="true">0{i + 1}</span>
+                <h2>{t}</h2>
                 <p className="mt-1 text-sm text-slate-600">{d}</p>
               </li>
             ))}

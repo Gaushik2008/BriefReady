@@ -1,8 +1,8 @@
 import { annotateRequest } from '../engine/annotate.js';
 
 const MARK = {
-  confirmed: 'bg-transparent text-inherit underline decoration-ok decoration-2 underline-offset-4',
-  unclear: 'bg-yellow-200 text-inherit underline decoration-wavy decoration-yellow-700 decoration-2 underline-offset-4',
+  confirmed: 'bg-transparent text-inherit underline decoration-accent decoration-1 underline-offset-4',
+  unclear: 'bg-blue-50 text-inherit underline decoration-wavy decoration-accent decoration-1 underline-offset-4',
 };
 const WORD = { confirmed: 'stated', unclear: 'vague' };
 
@@ -14,8 +14,8 @@ export default function AnnotatedRequest({ text, rows, showBlanks = true }) {
 
   return (
     <section className="panel" aria-labelledby="said-title">
-      <h2 id="said-title" className="font-serif text-xl font-bold text-ink">What the client actually said</h2>
-      <blockquote className="mt-3 whitespace-pre-line font-serif text-2xl leading-relaxed text-ink">
+      <h2 id="said-title" className="text-base font-semibold text-ink">What the client actually said</h2>
+      <blockquote className="mt-3 whitespace-pre-line text-lg leading-relaxed text-ink">
         {segments.map((s, i) =>
           s.status ? (
             <mark key={i} className={MARK[s.status]}>
@@ -29,8 +29,8 @@ export default function AnnotatedRequest({ text, rows, showBlanks = true }) {
       </blockquote>
 
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
-        <span><span className="underline decoration-ok decoration-2 underline-offset-4">Underlined</span> stated</span>
-        <span><span className="bg-yellow-200 underline decoration-wavy decoration-yellow-700 decoration-2 underline-offset-4">Wavy</span> vague</span>
+        <span><span className="underline decoration-accent decoration-1 underline-offset-4">Underlined</span> stated</span>
+        <span><span className="bg-blue-50 underline decoration-wavy decoration-accent decoration-1 underline-offset-4">Wavy</span> vague</span>
         {showBlanks && <span><span className="border-b border-dashed border-slate-500 px-3" aria-hidden="true" /> not said</span>}
       </p>
 

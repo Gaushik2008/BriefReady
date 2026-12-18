@@ -1,7 +1,7 @@
 const BADGE = {
-  confirmed: { text: 'Confirmed', cls: 'bg-green-700 text-white' },
-  unclear: { text: 'Unclear', cls: 'bg-yellow-300 text-ink' },
-  missing: { text: 'Missing', cls: 'bg-red-700 text-white' },
+  confirmed: { text: 'Confirmed', cls: 'bg-blue-50 text-accent' },
+  unclear: { text: 'Unclear', cls: 'bg-white text-accent ring-1 ring-inset ring-blue-300' },
+  missing: { text: 'Missing', cls: 'bg-slate-100 text-slate-600' },
 };
 
 import { useState } from 'react';
@@ -51,12 +51,12 @@ function Row({ r, open, onToggle }) {
           <span className={`inline-block shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-bold ${BADGE[r.status].cls}`}>
             {BADGE[r.status].text}
           </span>
-          <span className="mt-1 hidden text-xs text-slate-600 sm:block">{evidenceLabel(r)}</span>
+          <span className="ml-2 hidden text-xs text-slate-600 lg:inline">{evidenceLabel(r)}</span>
         </td>
         <td className="py-3 text-ink max-w-[300px]">
           {r.quote ? (
             <>
-              <q className="block truncate" title={r.quote}>{r.quote}</q>
+              <q className="inline" title={r.quote}>{r.quote}</q>
               {r.match === 'approximate' && <span className="ml-2 text-xs text-slate-600">(approximate match)</span>}
             </>
           ) : (
@@ -68,7 +68,7 @@ function Row({ r, open, onToggle }) {
             aria-describedby={`decision-${r.id}`}
             aria-controls={`why-${r.id}`}
             onClick={onToggle}
-            className="block text-sm text-accent underline"
+            className="block text-sm text-accent hover:underline"
           >
             {open ? 'Hide evidence' : 'Why?'}
           </button>
