@@ -62,6 +62,17 @@ describe('api/extract', () => {
     expect(request.messages).toEqual(buildMessages('Build a website.'));
   });
 
+  it('disables default reasoning for the supported Nemotron Lightning extraction model', async () => {
+    let request;
+    const provider = vi.fn(async (_url, options) => {
+      request = JSON.parse(options.body);
+      return Response.json({ choices: [{ message: { content: '{"items":[]}' } }] });
+    });
+    await call(createHandler({ fetchImpl: provider, env: { ...env, LLM_MODEL: 'nvidia/nemotron-3.5-lightning-30b-a3b' } }), { body: { text: 'Build a website.' } });
+    expect(request.chat_template_kwargs).toEqual({ enable_thinking: false });
+    expect(request.max_tokens).toBe(2000);
+  });
+
   it('validates bytes, media type and shape before contacting the provider', async () => {
     const provider = llm('{"items":[]}');
     const handler = createHandler({ fetchImpl: provider, env });

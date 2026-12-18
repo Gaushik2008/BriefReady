@@ -8,12 +8,14 @@ const MAX_PROVIDER_BYTES = 128 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_CLIENTS = 2048;
 
-function extraBody(env) {
+function extraBody(env, model) {
   try {
     const value = JSON.parse(env.LLM_EXTRA_BODY || '{}');
     const options = value?.chat_template_kwargs;
-    return options && typeof options === 'object' && !Array.isArray(options)
-      ? { chat_template_kwargs: options }
+    const supported = options && typeof options === 'object' && !Array.isArray(options) ? options : {};
+    const directAnswer = model === 'nvidia/nemotron-3.5-lightning-30b-a3b' ? { enable_thinking: false } : {};
+    return Object.keys(directAnswer).length || Object.keys(supported).length
+      ? { chat_template_kwargs: { ...directAnswer, ...supported } }
       : {};
   } catch {
     return {};
@@ -113,12 +115,20 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
     const requestId = globalThis.crypto?.randomUUID?.() ?? `req-${Math.floor(random() * 1e12).toString(36)}`;
     let attempts = 0;
     const emit = (outcome, upstreamStatus = null) => {
-      try { logEvent({ event: 'nim_extraction', requestId, outcome, attempts, upstreamStatus, elapsedMs: Math.max(0, Math.round(clock() - started)) }); } catch { /* diagnostics must not affect the response */ }
+      try { logEvent({ event: 'nim_extraction', requestId, model, outcome, attempts, upstreamStatus, elapsedMs: Math.max(0, Math.round(clock() - started)) }); } catch { /* diagnostics must not affect the response */ }
     };
     const signal = AbortSignal.timeout(timeout);
     let upstreamStatus = null;
     try {
       let upstream;
+      let data;
+      const body = {
+        model,
+        messages: buildMessages(text),
+        ...extraBody(env, model),
+        temperature: 0,
+        max_tokens: positiveInt(env.LLM_MAX_TOKENS, 2000, 4000),
+      };
       for (let attempt = 1; attempt <= 2; attempt++) {
         attempts = attempt;
         upstreamStatus = null;
@@ -126,13 +136,7 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
           upstream = await fetchImpl(NIM_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-            body: JSON.stringify({
-              model,
-              messages: buildMessages(text),
-              ...extraBody(env),
-              temperature: 0,
-              max_tokens: positiveInt(env.LLM_MAX_TOKENS, 2000, 4000),
-            }),
+            body: JSON.stringify(body),
             signal,
             redirect: 'error',
           });
@@ -144,6 +148,16 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
           continue;
         }
         upstreamStatus = upstream.status;
+        if (upstream.ok) {
+          data = await readProvider(upstream);
+          if (data?.choices?.[0]?.finish_reason !== 'length' || body.max_tokens === 4000 || attempt === 2) break;
+          const wait = retryDelay(null, attempt, random);
+          if (timeout - (clock() - started) <= wait + 500) break;
+          body.max_tokens = 4000;
+          await sleepImpl(wait);
+          if (timeout - (clock() - started) <= 500) break;
+          continue;
+        }
         if (upstream.ok || !RETRYABLE_STATUS.has(upstream.status) || attempt === 2) break;
         const wait = retryDelay(upstream, attempt, random);
         if (timeout - (clock() - started) <= wait + 500) break;
@@ -155,7 +169,6 @@ export function createHandler({ fetchImpl = fetch, env = process.env, now = () =
         emit(retryable ? 'provider_unavailable' : 'provider_rejected', upstreamStatus);
         return res.status(retryable ? 503 : 502).json({ error: 'The extraction service is unavailable. Your local analysis is still available.', code: retryable ? 'provider_unavailable' : 'provider_rejected', requestId });
       }
-      const data = await readProvider(upstream);
       if (data?.choices?.[0]?.finish_reason === 'length') {
         emit('truncated', upstreamStatus);
         return res.status(502).json({ code: 'truncated', error: 'Incomplete extraction. Local analysis remains available.', requestId });

@@ -81,7 +81,36 @@ it.each(['truncated','network_failure'])('classifies %s with bounded attempts', 
   const body = await handler({ method: 'POST', headers: { 'content-type': 'application/json' }, body: { text: 'Build a site' } },
     { setHeader() {}, status() { return this; }, json: x => x });
   expect(body.code).toBe(code);
-  expect(fetchImpl).toHaveBeenCalledTimes(code === 'truncated' ? 1 : 2);
+  expect(fetchImpl).toHaveBeenCalledTimes(2);
+});
+
+it('retries one truncated completion with a larger output budget and logs the model, not input', async () => {
+  const requests = [];
+  const events = [];
+  const fetchImpl = vi.fn(async (_url, options) => {
+    requests.push(JSON.parse(options.body));
+    return requests.length === 1
+      ? Response.json({ choices: [{ finish_reason: 'length', message: { content: '{"items":' } }] })
+      : Response.json({ choices: [{ finish_reason: 'stop', message: { content: '{"items":[]}' } }] });
+  });
+  const handler = createHandler({ fetchImpl, env: { NVIDIA_API_KEY: 'mock', LLM_MODEL: 'mock-model' }, sleepImpl: async () => {}, logEvent: e => events.push(e) });
+  const body = await handler({ method: 'POST', headers: { 'content-type': 'application/json' }, body: { text: 'Confidential request' } },
+    { setHeader() {}, status() { return this; }, json: x => x });
+  expect(body.items).toEqual([]);
+  expect(requests.map(({ max_tokens }) => max_tokens)).toEqual([2000, 4000]);
+  expect(events.at(-1)).toMatchObject({ outcome: 'success', attempts: 2, model: 'mock-model' });
+  expect(JSON.stringify(events)).not.toContain('Confidential request');
+});
+
+it('skips truncated-response recovery when too little request time remains', async () => {
+  let elapsed = 0;
+  const fetchImpl = vi.fn(async () => Response.json({ choices: [{ finish_reason: 'length', message: { content: '{"items":' } }] }));
+  const handler = createHandler({ fetchImpl, env: { NVIDIA_API_KEY: 'mock', LLM_MODEL: 'mock', LLM_TIMEOUT_MS: '1000' },
+    clock: () => elapsed, random: () => 0, sleepImpl: async () => { elapsed = 500; }, logEvent: vi.fn() });
+  const body = await handler({ method: 'POST', headers: { 'content-type': 'application/json' }, body: { text: 'Build a site' } },
+    { setHeader() {}, status() { return this; }, json: x => x });
+  expect(body.code).toBe('truncated');
+  expect(fetchImpl).toHaveBeenCalledTimes(1);
 });
 
 it.each(['SaaS application', 'e-commerce platform'])('keeps the complete product phrase %s', phrase => {

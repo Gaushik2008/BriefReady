@@ -1,25 +1,20 @@
 # NVIDIA NIM reliability
 
-The [Round 2 verification record](ROUND2_VERIFICATION_REPORT.md) describes one refinement and four local fallbacks in five production requests. That small sample gives no diagnosis of the provider. No live Round 3 provider measurement was made for this report.
+## Findings
 
-## Request boundary
+The production `/api/extract` probe returned a truncated completion. The endpoint provided only the application-level `truncated` category; the past request's configured model, completion token count, and provider metadata were not available locally. No credentials were inspected. Therefore the precise historical request cause cannot be established from that response alone.
 
-[App](src/App.jsx) starts AI analysis automatically on Analyze request, with a Waiting state until it finishes, and handles reply updates locally. It sends request text to [the extraction endpoint](api/extract.js). NVIDIA_API_KEY and LLM_MODEL belong in the server environment. Keep client material out of test cases. The UI checks in-flight state, cancellation and a run token before applying a result. If AI fails, a clearly labelled local analysis is shown.
+The likely mechanism is a length stop in the bounded output budget. The documented default model is `nvidia/nemotron-3.5-lightning-30b-a3b`, whose reasoning is enabled by default and draws from the same `max_tokens` budget. The API previously used 2,000 output tokens and immediately fell back on `finish_reason: "length"`.
 
-The handler shares one abort signal across at most two attempts. LLM_TIMEOUT_MS defaults to 20,000 and caps at 25,000. Retryable statuses are 408, 429, 500, 502, 503 and 504. A transport failure can also be retried. Retry-After accepts seconds or an HTTP date. Otherwise the first retry waits 100–199 ms. The remaining budget must exceed the wait plus 500 ms. A rejected attempt's response body is cancelled before retry. Authentication rejection does not trigger a retry.
+## Changes
 
-## Diagnose a fallback
+- For the exact supported Nemotron 3.5 Lightning model ID, default `chat_template_kwargs.enable_thinking` to `false`; explicit `LLM_EXTRA_BODY.chat_template_kwargs` values still take precedence.
+- If the first completion ends with `finish_reason: "length"`, retry once with `max_tokens: 4000` if the shared request deadline has sufficient time. A second truncation or insufficient remaining time returns the existing safe fallback response; partial model text is never parsed as a complete extraction.
+- Include the configured model ID in privacy-preserving `nim_extraction` diagnostics. Client text, response bodies, and credentials are not logged.
+- Other models retain their configured behavior. Network/status retries, cancellation, rate limits, response-size limits, schema checks and deterministic fallback remain bounded.
 
-| Outcome | Interpretation and next check |
-|---|---|
-| not_configured | Verify both server settings in the intended deployment environment. |
-| provider_rejected | Check upstream status and model access. |
-| provider_unavailable or network_failure | Distinguish an upstream response from an unreachable provider. Check attempts and elapsed time. |
-| timeout | Compare the shared budget with function duration. |
-| truncated | The model reported a length stop. Even parseable partial output is discarded. Review LLM_MAX_TOKENS, default 2,000 and maximum 4,000. |
-| invalid_response or invalid_extraction | Check parsing and evidence rejection separately using synthetic fixtures. |
-| success_with_rejected_items | Inspect accepted spans and rejected counts. A successful HTTP request cannot establish semantic correctness. |
+## Verification
 
-Use request ID, outcome, attempts, upstream status and elapsed time from nim_extraction events where available. The handler clears prior attempt status so a later transport failure cannot inherit an earlier HTTP code. The in-memory limiter applies per instance. Dashboard access and matching metadata would be needed to attribute past failures.
+Mocked provider-contract tests cover first-attempt truncation followed by successful recovery, repeated truncation, model-specific thinking control, bounded token limits, timeout/deadline handling, malformed output and privacy-preserving diagnostics. These tests do not establish live model compatibility or semantic accuracy.
 
-Run `npx vitest run tests/extract.test.js tests/analyse.test.js` for local contracts. Mocked transport cannot establish live model compatibility, latency or availability.
+Production should be rechecked with `npm run live-check -- https://brief-ready-xi-teal.vercel.app` after deployment. If the Vercel model is not the documented Nemotron 3.5 Lightning identifier, this model-specific thinking optimization will not apply; the one-time 4,000-token recovery remains available. No successful live inference is claimed until measured after release.
