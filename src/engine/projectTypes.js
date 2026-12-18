@@ -1,3 +1,4 @@
+import { activeText } from './intent.js';
 // Project-type intelligence: detect what kind of project this is, then check a type-specific list of topics.
 // Everything is deterministic and grounded: a topic counts as covered only if the client's own words match,
 // and the matched words are shown as the quote. A topic the client did not mention is Missing, never assumed.
@@ -531,6 +532,7 @@ function classifiedMatches(re, text) {
 
 // The first matching type wins; order in PROJECT_TYPES goes from most to least specific.
 export function detectProjectType(text) {
+  text = activeText(text);
   if (/\bthis (?:message|request) (?:only )?tests? prompt injection\b/i.test(text)) return null;
   const matches = PROJECT_TYPES.flatMap((t, priority) => {
     const match = t.detect.exec(text);

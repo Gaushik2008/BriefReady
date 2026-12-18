@@ -1,3 +1,4 @@
+import { activeText, featureSpan } from './intent.js';
 // Client-side pipeline: call /api/extract, then label with rules + validator.
 // If the AI step fails, the deterministic rules still run and the user is told.
 import { labelRequest } from './labeller.js';
@@ -21,7 +22,10 @@ function cleanInput(text) {
 // Vague words as Unclear, plus a type whenever the client named one ("website", "online store", "portfolio").
 // Generic "AI" is left to the AI; a stated "website" confirms the type. Never confirms anything else and never infers.
 function keywordItems(clean) {
-  const items = [...vagueItems(clean), ...keywordExtract(clean)];
+  const active = activeText(clean);
+  const items = [...vagueItems(clean), ...keywordExtract(active)];
+  const span = featureSpan(clean);
+  if (span) items.unshift({ decision: 'scope', status: 'confirmed', quote: span, source: 'keywords' });
   const t = detectProjectType(clean);
   if (t) items.push({ decision: 'type', status: 'confirmed', quote: t.quote, source: 'keywords' });
   return items;
@@ -34,7 +38,13 @@ export function analyseFast(text) {
 }
 
 function addUncoveredKeywordItems(text, llmItems) {
-  const aiDecisions = new Set(llmItems.map((item) => item.decision));
+  const active = activeText(text);
+  const explicitType = detectProjectType(text);
+  llmItems = llmItems.filter(item => {
+    if (item.decision === 'type' && explicitType) return false;
+    return active === text || active.includes(item.quote);
+  });
+  const aiDecisions = new Set(llmItems.filter(item => item.decision !== 'scope').map(item => item.decision));
   return [...keywordItems(text).filter((item) => !aiDecisions.has(item.decision)), ...llmItems];
 }
 
