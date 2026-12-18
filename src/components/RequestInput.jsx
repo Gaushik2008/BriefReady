@@ -9,7 +9,7 @@ export default function RequestInput({ initialText = '', inputRef, onSubmit, bus
   const empty = text.trim().length === 0;
 
   return (
-    <section aria-labelledby="paste-title" className="request-form">
+    <section aria-label="Request editor" className="request-form">
       <div className="request-label">
         <h2 id="paste-title"><label htmlFor="request">Client request</label></h2>
         <span id="count" className={`text-sm ${over ? 'font-semibold text-red-700' : 'text-slate-600'}`}>
