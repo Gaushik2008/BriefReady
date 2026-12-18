@@ -11,7 +11,7 @@ const first = labelRequest('Build a modern website quickly.', [
   { decision: 'style', status: 'unclear', quote: 'modern', source: 'llm' },
   { decision: 'deadline', status: 'unclear', quote: 'quickly', source: 'llm' },
 ]);
-const reply = 'Live by 20 Jan, budget around ₹60,000, need a contact form and payments.';
+const reply = 'Live by 20 Jan, budget is ₹60,000, need a contact form and payments.';
 const replyRows = labelRequest(reply, [
   { decision: 'scope', status: 'unclear', quote: 'a contact form and payments', source: 'llm' },
 ]).rows;
@@ -111,4 +111,13 @@ describe('accessibility and error states', () => {
     const out = renderToStaticMarkup(<ReplyLoop trail={auditTrail(loop1)} onReply={() => {}} onToggle={() => {}} busy={false} />);
     expect(out).toContain('aria-label="Undo: Reply 1');
   });
+});
+
+it('keeps an approximate reply in the audit trail without approving the estimate', () => {
+  const text = 'Live by 20 Jan, budget around ₹60,000, need a contact form and payments.';
+  const loop = applyReply(createLoop(first.rows), text, labelRequest(text).rows);
+  expect(currentRows(loop).find(row => row.id === 'budget')).toMatchObject({
+    status: 'unclear', quote: 'budget around ₹60,000',
+  });
+  expect(auditTrail(loop).map(item => item.text)).toContain('Reply 1 · Budget: Missing → Unclear');
 });

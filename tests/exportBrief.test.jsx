@@ -14,7 +14,7 @@ const first = labelRequest(request, [
   { decision: 'style', status: 'unclear', quote: 'modern', source: 'llm' },
   { decision: 'deadline', status: 'unclear', quote: 'quickly', source: 'llm' },
 ]);
-const reply = 'Live by 20 Jan, budget around ₹60,000.';
+const reply = 'Live by 20 Jan, budget is ₹60,000.';
 
 function make({ withReply = false, undoBudget = false } = {}) {
   let loop = createLoop(first.rows);

@@ -228,14 +228,16 @@ The validator must avoid false drops while still blocking invented requirements.
 
 ## 9. Reply Loop and Audit Trail
 
+An approximate budget such as “around ₹60,000” stays unclear until the client confirms a limit. The example below uses a firm amount.
+
 When the client answers, paste the reply back. Example:
 
-> Client reply: "Live by 20 Jan, budget around ₹60,000, need a contact form and payments."
+> Client reply: "Live by 20 Jan, budget is ₹60,000, need a contact form and payments."
 
 | Decision | Before | After | Quote from the reply |
 |---|---|---|---|
 | Deadline | Unclear | Confirmed | "Live by 20 Jan" |
-| Budget | Missing | Confirmed | "budget around ₹60,000" |
+| Budget | Missing | Confirmed | "budget is ₹60,000" |
 | Scope | Missing | Unclear | "a contact form and payments" (pages still not listed) |
 | Risk score | 80 High | 40 Medium | Recalculated with the same formula |
 

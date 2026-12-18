@@ -62,6 +62,9 @@ function review(item, text, rules) {
   }
   const context = text.slice(start, end).trim();
   if (INSTRUCTION.test(context)) return null;
+  if (item.decision === 'deadline' && /^no (?:firm |fixed |specific )?(?:(?:delivery|launch|due|completion) date|deadline)(?: (?:has been |is )?(?:agreed|set|specified|decided|confirmed))?(?: yet)?$/i.test(context)) {
+    return { reject: 'The client explicitly says there is no deadline.' };
+  }
   // "Faster" often describes website performance, not a delivery date. Require a
   // delivery cue before treating performance language as deadline evidence.
   if (item.decision === 'deadline' && ( /\bfast(?:er)?\b/i.test(context) || /\bload(?:ing)? quickly\b/i.test(context) )
@@ -80,12 +83,15 @@ function review(item, text, rules) {
     return { ...item, status: 'unclear', quote: span, match: 'exact', downgraded: verdict.reason,
       withdrawn: NEGATION.test(context), contextStart: start - lead.length, contextEnd: end };
   }
-  const approximateBudget = item.decision === 'budget' && /\b(?:budget|range)\b/i.test(context);
+  // Match the modifier immediately before this amount, not a nearby page count.
+  const approximateBudget = item.decision === 'budget'
+    && /\b(?:about|around|approx(?:imately)?|roughly)\s*(?:(?:[$₹€£]|USD|GBP|INR|EUR|Rs\.?)\s*)?$/i
+      .test(text.slice(start, item.start) + item.quote.split(/\d/, 1)[0]);
   const statusContext = item.decision === 'type' && item.source === 'keywords' ? item.quote : context;
   const withdrawn = item.decision === 'scope'
     ? classifyMention(text, item.start, item.quote) === 'excluded'
     : NEGATION.test(statusContext.replace(/\bnot (?:only|just|without)\b/gi, ''));
-  if (withdrawn || UNCERTAINTY.test(statusContext) || (item.decision === 'scope' && APPROXIMATION.test(context)) || (item.decision === 'budget' && !approximateBudget && APPROXIMATION.test(context))) {
+  if (withdrawn || UNCERTAINTY.test(statusContext) || (item.decision === 'scope' && APPROXIMATION.test(context)) || approximateBudget) {
     return { ...item, status: 'unclear', quote: context, match: 'exact', contextStart: start, contextEnd: end, downgraded: 'The surrounding wording qualifies or negates this requirement.', withdrawn };
   }
   return item;

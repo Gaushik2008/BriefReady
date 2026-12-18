@@ -1,3 +1,4 @@
+import { labelRequest } from '../src/engine/labeller.js';
 import { expect, it } from 'vitest';
 import { analyseFast } from '../src/engine/analyse.js';
 import { conflicting } from '../src/engine/facts.js';
@@ -23,4 +24,17 @@ it('keeps a proposed feature open and preserves the full product name', () => {
   const result = analyseFast('Build a SaaS portal. Add a newsletter signup?');
   expect(result.rows[0].quote).toBe('SaaS portal');
   expect(result.statuses.scope).toBe('unclear');
+});
+
+it('qualifies the budget only when the approximation describes the amount', () => {
+  expect(budget('Our budget is around €7,000.').status).toBe('unclear');
+  expect(budget('Budget roughly USD 500.').status).toBe('unclear');
+  expect(budget('Around 5 pages and a budget of £700.').status).toBe('confirmed');
+});
+
+it('keeps a missing date missing even when proposed by the provider', () => {
+  const quote = 'No delivery date agreed';
+  const proposal = { decision:'deadline', status:'unclear', source:'llm', quote };
+  expect(labelRequest(quote + '.', [proposal]).statuses.deadline).toBe('missing');
+  expect(analyseFast('No delivery date agreed. Launch by 20 May 2027.').statuses.deadline).toBe('confirmed');
 });
