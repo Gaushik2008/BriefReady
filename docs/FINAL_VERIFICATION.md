@@ -17,6 +17,6 @@ Candidate verification was run locally on `main` before the deadline release.
 | `npm audit` | Zero reported vulnerabilities |
 | WebKit | Not run; required host libraries are unavailable |
 
-The prior GitHub/Vercel release baseline is recorded in `docs/FINAL_RELEASE_REPORT.md`. Provider hardening was tested against mocked NIM responses only before this candidate push. It did not change offline extraction or expected frozen benchmark outputs; the benchmark was rerun and remained unchanged.
+Provider recovery and model-specific thinking control were covered by 45 provider-contract tests. A five-request production fixture run after deployment returned five AI-backed responses with no fallback; two matched expected statuses/risk and three differed. This verifies a limited live inference sample and no observed truncation in these five requests, not general semantic accuracy. The Vercel model ID was not inspected.
 
 Frozen request accuracy below 99%, Round 3 at 19/20 (bounded-budget label disagreement), incomplete independent holdout/live NVIDIA evaluation, and unavailable WebKit were explicitly waived for the deadline release. No claim of independent validation or 100% real-world accuracy is made.
