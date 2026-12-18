@@ -1,7 +1,10 @@
+import { declaredBudget } from './facts.js';
 // Keep the client's literal evidence separate from the formatted amount.
 export function budgetHint(row) {
   if (row?.id !== 'budget' || row.status !== 'unclear' || row.withdrawn || row.evidence?.conflicts?.length) return null;
   const q = row.quote || '';
+  const bounds = declaredBudget(q);
+  if (bounds) return `Is ${bounds[1].quote} the approved spending cap for the ${bounds[0].quote} to ${bounds[1].quote} range?`;
   if (/\b(?:between|to|or)\b|[–—-]/i.test(q) && /\d.*\D+.*\d/.test(q))
     return 'What spending limit should we use for this range?';
   if (/\b(?:under|below|up to|at most|no more than)\b/i.test(q)) return 'Is this a firm spending cap?';

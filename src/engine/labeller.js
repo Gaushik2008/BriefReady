@@ -5,7 +5,7 @@ import { extractRules } from './rules.js';
 import { normalise, validateItems } from './validator.js';
 import { computeRisk } from './risk.js';
 import { assessment, candidateRecord, verifyContext } from './verification.js';
-import { classifyMention, factKey } from './facts.js';
+import { classifyMention, declaredBudget, factKey } from './facts.js';
 
 const CLAUSE_END = /[;!?\n]|[.](?=\s|$)|,(?!\d)/g;
 const NEGATION = /\b(?:no|not|never|cannot|unable to|unwilling to|without|exclude|excluded|neither|removed?|cancel(?:led)?)\b|n['’]t\b/i;
@@ -68,6 +68,10 @@ function review(item, text, rules) {
       && /\b(?:site|website|page|load(?:ing)?|performance|response time|speed)\b/i.test(context)
       && !/\b(?:finish|complete|deliver|launch|deadline|by\s|within\s|turnaround|timeline)\b/i.test(context)) return null;
   const prefix = text.slice(0, start);
+  if (item.decision === 'scope' && text[end] === '?' && /^(?:please\s+)?(?:add|include|enable|allow|offer|support|require|provide)\b/i.test(context)) {
+    return { ...item, status: 'unclear', quote: context, contextStart: start, contextEnd: end,
+      downgraded: 'The client asked whether to include this feature.' };
+  }
   const verdict = verifyContext(item, context, prefix);
   if (verdict.reject) return { reject: verdict.reject };
   if (verdict.reason) {
@@ -90,6 +94,12 @@ function review(item, text, rules) {
 function select(items, text) {
   const rules = items.filter(({ source }) => source === 'rules');
   const explicit = rules.length ? rules : items;
+  // A quoted range establishes the endpoints, not permission to spend the maximum.
+  if (rules.length === 2 && rules[0].decision === 'budget' && declaredBudget(rules[0].quote)
+      && rules[0].contextEnd >= rules[1].end) {
+    return { ...rules[0], status: 'unclear', conflicts: [],
+      downgraded: 'The client stated a range. The spending cap still needs approval.' };
+  }
   const distinct = new Set(explicit.map((item) => {
     const evidence = text.slice(item.start, item.end);
     return item.source === 'rules' ? factKey(evidence) || normalise(evidence) : normalise(evidence);

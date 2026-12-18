@@ -42,7 +42,21 @@ function parse(quote) {
   return out;
 }
 
+// A declared spending interval is one constraint. Keep both endpoints
+// in the fact key so a change to the ceiling is visible in revisions.
+export function declaredBudget(quote) {
+  const parts = /^(?:(?:our|my|the) )?(?:project )?budget (?:is|will be|is set at|is approved at) (?:between )?(.+?)\s*(and|to|[-–—])\s*(.+)$/i.exec(quote.trim());
+  if (!parts || (/\bbetween\b/i.test(quote) !== /^and$/i.test(parts[2]))) return null;
+  const amount = /^(?:[$₹€£]|USD|INR|EUR|GBP)\s*\d[\d,]*(?:\.\d+)?(?:k| thousand| lakh)?$/i;
+  if (!amount.test(parts[1]) || !amount.test(parts[3])) return null;
+  const low = money(parts[1]), high = money(parts[3]);
+  if (!low || !high || low.currency !== high.currency || low.amount >= high.amount) return null;
+  return [{ ...low, quote:parts[1] }, { ...high, quote:parts[3] }];
+}
+
 export function factKey(quote) {
+  const bounds = declaredBudget(quote ?? '');
+  if (bounds) return bounds.map(p => p.currency + p.amount).join('..');
   const price = money(quote ?? '');
   if (price) return price.currency + price.amount;
   const p = parse(quote);
@@ -66,6 +80,7 @@ export function conflicting(decision, before, after) {
 
 // "+2 pages", "+4 weeks", "-₹5,000". Only for one number each, with the same unit; otherwise null.
 export function delta(before, after) {
+  if (declaredBudget(before ?? '') || declaredBudget(after ?? '')) return null;
   const previous = money(before);
   const incoming = money(after);
   if (previous || incoming) {
