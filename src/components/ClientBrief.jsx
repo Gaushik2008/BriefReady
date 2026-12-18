@@ -1,19 +1,8 @@
-import { useState } from 'react';
-
 // The client-facing brief as a printable page. "Save as PDF" uses the browser's print dialog, which handles
 // every currency symbol and font correctly and adds no library. Only this block is printed.
 const Q = ({ children }) => <q>{children}</q>;
 
-export default function ClientBrief({ doc, onMarkdown }) {
-  const [error, setError] = useState(null);
-  function saveMarkdown() {
-    setError(null);
-    try {
-      onMarkdown();
-    } catch {
-      setError('Could not start the download. Try again or save as PDF.');
-    }
-  }
+export default function ClientBrief({ doc }) {
   const List = ({ items, empty, render }) => (items.length ? <ul className="list-disc pl-5">{items.map(render)}</ul> : <p className="italic text-slate-600">{empty}</p>);
   return (
     <section className="panel" aria-labelledby="client-brief-title">
@@ -24,10 +13,8 @@ export default function ClientBrief({ doc, onMarkdown }) {
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => window.print()} className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white">Save as PDF</button>
-          <button type="button" onClick={saveMarkdown} className="rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-ink">Download client Markdown</button>
         </div>
       </div>
-      {error && <p role="alert" className="no-print mt-3 text-sm text-red-800">{error}</p>}
 
       <article id="client-brief" className="mt-4 space-y-4 rounded border border-slate-200 bg-white p-6 text-ink">
         <header>

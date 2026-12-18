@@ -85,8 +85,9 @@ describe('client-ready brief', () => {
   });
   it('renders as text with a print button, and escapes HTML', () => {
     const { doc } = make('Build a site <img src=x onerror=alert(1)>');
-    const out = renderToStaticMarkup(<ClientBrief doc={doc} onMarkdown={() => {}} />);
+    const out = renderToStaticMarkup(<ClientBrief doc={doc} />);
     expect(out).toContain('Save as PDF');
+    expect(out).not.toContain("Download client Markdown");
     expect(out).toContain('12. Client approval');
     expect(out).not.toContain('<img');
   });

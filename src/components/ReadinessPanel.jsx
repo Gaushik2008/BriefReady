@@ -19,8 +19,8 @@ export default function ReadinessPanel({ readiness }) {
 
       <ul className="mt-3 divide-y divide-slate-100 text-sm">
         {r.dimensions.map((d) => (
-          <li key={d.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
-            <span className="w-auto min-w-[120px] max-w-[40%] shrink-0 font-semibold text-ink">{d.label}</span>
+          <li key={d.id} className="readiness-row">
+            <span className="font-semibold text-ink">{d.label}</span>
             <span className={`rounded px-2 py-0.5 text-xs font-bold uppercase ${STATE[d.state].cls}`}>{STATE[d.state].text}</span>
             <span className="min-w-0 flex-1 text-ink">
               {d.evidence.length ? d.evidence.map((e, i) => <span key={i}>{i > 0 && ', '}<q>{e}</q></span>) : <em className="text-slate-600">not stated</em>}
@@ -33,7 +33,7 @@ export default function ReadinessPanel({ readiness }) {
       {r.nextActions.length > 0 && (
         <>
           <h3 className="mt-4 text-sm font-semibold text-ink">Next actions</h3>
-          <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-ink">
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm text-ink">
             {r.nextActions.map((a) => <li key={a.label}><strong>{a.label}:</strong> {a.action}</li>)}
           </ol>
         </>

@@ -91,10 +91,15 @@ export default function Changes({rows,loop,state,project,setAnswers}) {
           <button type="button" key={id} className="subtle-button" onClick={()=>send(id)}>{label}</button>)}
       </div>
       <p role="status">{message}</p>
-      <article className="space-y-4 border-t pt-4">
-        <h3 className="text-xl font-semibold">{title}</h3><p>{heading}</p>
-        {sections.map(([label,lines])=><div key={label}><h4 className="font-semibold">{label}</h4>
-          {lines.length ? lines.map((line,i)=><p key={i}>{line}</p>) : 'None recorded'}</div>)}
+      <article className="report-preview">
+        <header><h3>{title}</h3><p>{heading}</p></header>
+        {sections.map(([label,lines]) => (
+          <section key={label}>
+            <h4>{label === title ? 'Summary' : label}</h4>
+            {lines.length ? <ul>{lines.map((line,i) => <li key={i}>{line}</li>)}</ul>
+              : <p className="text-slate-500">None recorded</p>}
+          </section>
+        ))}
       </article>
     </section>
   </div>;

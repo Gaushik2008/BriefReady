@@ -14,10 +14,11 @@ const fields = [
   ['maintenance', 'Maintenance hours', 0],
 ];
 
-function Summary({ title, result: p }) {
+function Summary({ title, description, result: p }) {
   return (
     <article className="panel space-y-2">
       <h3 className="font-semibold text-accent">{title}</h3>
+      <p className="text-sm text-slate-600">{description}</p>
       <p className="text-xl font-bold">
         {p.currency} {p.cost.join('–')}
       </p>
@@ -25,12 +26,12 @@ function Summary({ title, result: p }) {
         {p.hours.join('–')} hours · {p.days.join('–')} working days
       </p>
       <p>
-        Budget · {p.budgetFit}
+        Budget · {p.budgetFit === 'Unknown' ? 'Set a spending limit to check' : p.budgetFit}
         <br />
-        Timeline · {p.timelineFit}
+        Timeline · {p.timelineFit === 'Unknown' ? 'Enter available working days to check' : p.timelineFit}
       </p>
       <p>
-        {p.complexity} complexity · Risk {p.planningRisk}/100
+        {p.complexity} complexity · Planning risk {p.planningRisk}/100
       </p>
       <p className="font-semibold">
         {p.quoteReady ? 'Ready to review' : 'Review required'} · {p.blockers.length} blockers
@@ -49,6 +50,9 @@ function Summary({ title, result: p }) {
 export default function Plan({ rows, loop, settings = {}, setSettings }) {
   const s = settings ?? {};
   const p = estimate(rows, loop, s);
+  const full = estimate(rows, loop, { ...s, scenario: 'full', include: {}, budget: '', deadline: '' });
+  const sameWork = full.work.length === p.work.length && full.work.every((w,i) =>
+    w.id === p.work[i].id && w.included === p.work[i].included);
   const patch = (changes) => setSettings({ ...s, ...changes });
   const update = (key, id, value) => patch({ [key]: { ...s[key], [id]: value } });
   function input(key, label, fallback) {
@@ -90,8 +94,7 @@ export default function Plan({ rows, loop, settings = {}, setSettings }) {
       <header className="space-y-2">
         <h2 className="text-2xl font-bold">Quotation readiness</h2>
         <p>
-          Planning estimates only. These assumptions never edit client decisions. Review the work list for
-          missing deliverables.
+          Compare likely costs and delivery times before you give a price. These are planning estimates only. Changing the simulation leaves the client’s brief unchanged.
         </p>
         <p>
           {7 - p.open.length}/7 confirmed · Brief readiness {p.readiness.percent}% · Brief risk {p.risk}/100
@@ -113,13 +116,17 @@ export default function Plan({ rows, loop, settings = {}, setSettings }) {
       <div className="grid gap-4 md:grid-cols-2">
         <Summary
           title="Full scope reference"
-          result={estimate(rows, loop, { ...s, scenario: 'full', include: {}, budget: '', deadline: '' })}
+          description="All planned work, checked against the client’s budget and deadline."
+          result={full}
         />
-        <Summary title={'Simulation · ' + (presets[s.scenario] || presets.full)} result={p} />
+        <Summary title={'Simulation · ' + (presets[s.scenario] || presets.full)} description="Your selected work and limits. Change the settings below to test another plan." result={p} />
       </div>
       <div className="panel space-y-4">
         <h3 className="font-bold">Compare delivery options</h3>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="plan-tip">{sameWork ? 'Both plans currently include the same tasks, so their time and price estimates match. ' : 'The simulation uses a different set of tasks. '}
+          Try a smaller release or open a task below to change what’s included. Rate and team settings apply to both plans.
+        </p>
+        <div className="estimate-fields grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {select('scenario', 'Starting scope', presets, s.scenario ?? 'full', (scenario) =>
             patch({ scenario, include: {} }),
           )}
@@ -134,23 +141,22 @@ export default function Plan({ rows, loop, settings = {}, setSettings }) {
           {fields.map(([key, label, fallback]) => input(key, label, p[key] ?? fallback))}
         </div>
         <p className="text-sm">
-          Blank fields use the displayed defaults. The reference shares rates and capacity but uses client
-          limits. No exchange conversion. Weeks count as five working days. Enter a working-day allowance for
-          calendar dates.
+          Blank fields use the values shown. Testing and integration add time for checks and connecting systems. Contingency adds a buffer for unexpected work. Count five working days per week. Changing currency does not convert prices.
         </p>
         <p>
           Client ceiling · {p.client.budget == null ? 'Unknown' : p.client.currency + ' ' + p.client.budget} ·
           Working days {p.client.days ?? 'unknown'}
         </p>
         <button className="subtle-button" onClick={() => patch({ include: {} })}>
-          Reset inclusion overrides
+          Reset task selection
         </button>
       </div>
       <div className="panel">
         <h3 className="font-bold">Work and dependencies</h3>
         <p className="my-2 text-sm">
-          Minimum release keeps essentials. Phase one follows phase assignments. Manual inclusion overrides
-          these filters until reset. Check inferred prerequisites after review.
+          Open each task to check the hours and what must be ready first. “Inferred” means BriefReady suggested the task.
+          For example, publishing a website may require hosting. Confirm who provides it before quoting.
+          Minimum release keeps essentials. Phase one keeps tasks assigned to the first release. Manual choices take priority until reset.
         </p>
         {p.work.map((w) => (
           <details key={w.id} className="border-t border-slate-200">
@@ -230,10 +236,13 @@ export default function Plan({ rows, loop, settings = {}, setSettings }) {
       </div>
       <div className="panel space-y-2">
         <h3 className="font-bold">Before quoting</h3>
-        <p role="status">{p.blockers.join(' · ') || p.readiness.verdict}</p>
-        {p.recommendations.map((a) => (
-          <p key={a}>{a}</p>
-        ))}
+        <p role="status">{p.blockers.length ? 'Blockers are unresolved details that could change your price or delivery date. Each adds five points to the brief risk score, up to 100. This is a planning guide, not a probability.' : p.readiness.verdict}</p>
+        <div className="quote-checks">
+          {p.blockers.length > 0 && <div><h4>Still unresolved</h4>
+            <ul>{p.blockers.map(a => <li key={a}>{a}</li>)}</ul></div>}
+          {p.recommendations.length > 0 && <div><h4>What to do next</h4>
+            <ol>{p.recommendations.map(a => <li key={a}>{a}</li>)}</ol></div>}
+        </div>
         <details>
           <summary className="cursor-pointer py-3">How this estimate works</summary>
           {Object.keys(p.breakdown[0]).map((key) => (

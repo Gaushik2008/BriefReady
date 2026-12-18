@@ -15,7 +15,7 @@ import RiskFactors from './components/RiskFactors.jsx';
 import { detectProjectType, coverTopics, topicQuestions } from './engine/projectTypes.js';
 import { riskFactors } from './engine/evidence.js';
 import { assessReadiness } from './engine/readiness.js';
-import { buildClientBrief, toClientMarkdown } from './engine/clientBrief.js';
+import { buildClientBrief } from './engine/clientBrief.js';
 import Tabs from './components/Tabs.jsx';
 import SummaryStrip from './components/SummaryStrip.jsx';
 import ReadinessPanel from './components/ReadinessPanel.jsx';
@@ -34,7 +34,6 @@ import { acceptanceCriteria } from './engine/acceptance.js';
 import ScopePanel from './components/ScopePanel.jsx';
 import { conflictQuestions, internalConflicts } from './engine/conflicts.js';
 import { computeRisk } from './engine/risk.js';
-import { download } from './download.js';
 
 function summarise(rows) {
   const counts = { confirmed: 0, unclear: 0, missing: 0 };
@@ -347,7 +346,7 @@ export default function App() {
               </div>
 
               <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden={tab !== 'brief'} className="space-y-8 pt-8">
-                {clientDoc && <ClientBrief doc={clientDoc} onMarkdown={() => download('briefready-client-brief.md', toClientMarkdown(clientDoc))} />}
+                {clientDoc && <ClientBrief doc={clientDoc} />}
                 <DownloadBrief
                   data={buildExport({
                     request: result?.text ?? '',
@@ -370,7 +369,7 @@ export default function App() {
               </div>
 
               <div role="tabpanel" id="panel-details" aria-labelledby="tab-details" hidden={tab !== 'details'} className="space-y-8 pt-8">
-                <div className="grid gap-8 lg:grid-cols-[2fr_3fr]">
+                <div className="grid items-start gap-5 lg:grid-cols-[2fr_3fr]">
                   <RiskMeter counts={counts} risk={risk} />
                   <ReadinessPanel readiness={readiness} />
                 </div>

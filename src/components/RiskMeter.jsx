@@ -9,8 +9,8 @@ export default function RiskMeter({ counts, risk }) {
   const tone = BAND_TONE[risk.band];
   return (
     <section className="panel" aria-labelledby="risk-title" aria-live="polite">
-      <h2 id="risk-title" className="font-serif text-xl font-bold text-ink">Safe to quote?</h2>
-      <p className={`mt-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-none ${tone.text} whitespace-nowrap tabular-nums`}>
+      <h2 id="risk-title" className="text-lg font-semibold text-ink">Safe to quote?</h2>
+      <p className={`mt-2 font-serif text-4xl sm:text-5xl font-bold leading-none ${tone.text} whitespace-nowrap tabular-nums`}>
         {risk.score}
         <span className="ml-2 text-lg font-normal text-slate-600">out of 100</span>
       </p>

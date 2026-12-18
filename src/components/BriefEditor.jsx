@@ -61,7 +61,7 @@ export default function BriefEditor({ brief, onChange }) {
     <section className="panel" aria-labelledby="brief-title">
       <h2 id="brief-title" className="text-lg font-semibold text-ink">Draft brief and checklist</h2>
       <p className="mt-1 text-sm text-slate-600">
-        Confirmed points only, in the client's own words. Anything unclear or missing is in the questions, not here.
+        Review each item against the client’s message and tick it when checked. Add a line for anything missed. Your edits are working notes, not client approval.
       </p>
 
       {brief.length === 0 ? (

@@ -105,7 +105,6 @@
 .workspace .panel {box-shadow:none;border-radius:8px}
 .workspace [role=tab] {font-size:14px;font-weight:500;padding:10px 12px}
 .workspace [role=tab][aria-selected=true] {color:#164edb;font-weight:600}
-.workspace [aria-label=Summary] .tabular-nums.font-bold {font-size:25px;font-weight:500}
 .workspace [role=tabpanel] {padding-top:20px}
 .workspace [role=tabpanel]>.panel+.panel {margin-top:16px}
 .workspace :is(button,input,select,textarea):not(#request) {border-radius:6px}
@@ -137,9 +136,6 @@
  .workspace [role=tablist] {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
  .workspace [role=tab] {padding:6px 2px;min-width:0;line-height:1.35;text-wrap:balance}
  .workspace [role=tab][aria-selected=true] {background:#eff5ff;border-radius:5px 5px 0 0}
- .workspace [aria-label=Summary]>div {display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .workspace [aria-label=Summary] p:last-child {grid-column:1/-1}
- .workspace [aria-label=Summary] p:nth-child(2) {border-left:1px solid #e4e7ec;padding-left:14px}
  .workspace :is(input,select,textarea):not([type=checkbox],[type=radio]) {font-size:16px}
 }
 @media screen and (max-width:639px) {
@@ -171,8 +167,6 @@
  .workspace {padding-inline:clamp(22px,4vw,36px)}
  .workspace .guide {gap:20px}
  .workspace .panel {padding:18px}
- .workspace [aria-label=Summary]>div {grid-template-columns:1fr 1fr 1.25fr}
- .workspace [aria-label=Summary] p:last-child {grid-column:auto}
 }
 @media screen and (min-width:960px) and (max-height:820px) {
  .welcome {padding-top:30px}
@@ -196,4 +190,50 @@
  #panel-overview .decision-table td:nth-child(2)>span+span {display:block;margin:2px 0 0}
  #panel-overview .decision-table col:nth-child(2) {width:27%}
  #panel-overview .decision-table col:first-child {width:23%}
+}
+
+/* Results use the same columns for a label, a decision and its supporting detail. */
+.brief-summary {display:grid;grid-template-columns:1fr 1fr 1.25fr;margin:18px 0 10px;padding:18px 0;border-block:1px solid #e2e8f0;font-variant-numeric:tabular-nums}
+.brief-summary>div {min-width:0;padding-inline:clamp(14px,2vw,34px);border-left:1px solid #e2e8f0}
+.brief-summary>div:first-child {padding-left:0;border:0}
+.brief-summary h2,.brief-summary p {color:#475569;font-size:clamp(14px,1vw,16px)}
+.brief-summary strong {display:block;font-size:clamp(18px,1.4vw,23px);margin:3px 0;line-height:1.35}
+.workspace [role=tablist] {justify-content:space-between}
+.workspace [role=tab][aria-selected=true] {border-radius:0}
+.scope-lists,.quote-checks {display:grid;gap:16px 28px;margin-top:18px}
+.scope-lists>div,.quote-checks>div {border-top:1px solid #dce3ef;padding-top:12px}
+.scope-lists h3,.quote-checks h4 {font-weight:600;color:#164edb}
+.scope-lists li,.quote-checks li {padding:3px 0}
+.quote-checks :is(ul,ol) {padding-left:20px;margin-top:6px}
+.quote-checks ul {list-style:disc}
+.quote-checks ol {list-style:decimal}
+.estimate-fields label {display:flex;flex-direction:column;justify-content:end;gap:6px}
+#panel-plan :is(h3,h4) {font-weight:600}
+#panel-plan h3 {font-size:18px}
+.plan-tip,#panel-plan header>p:first-of-type {max-width:90ch;color:#475569;line-height:1.6}
+.report-preview {border-top:1px solid #dae1eb}
+.report-preview header {padding:20px 0 16px}
+.report-preview h3 {font-size:23px;font-weight:600}
+.report-preview header p {margin-top:4px;color:#526076}
+.report-preview section {display:grid;gap:6px 24px;border-top:1px solid #e5e9ef;padding:16px 0;line-height:1.55}
+.report-preview h4 {font-weight:600;color:#193863}
+.report-preview li+li {margin-top:6px}
+.report-preview li {overflow-wrap:anywhere;white-space:pre-wrap}
+.readiness-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;padding:10px 0}
+.readiness-row>span:nth-child(2) {justify-self:start}
+.readiness-row>span:last-child {grid-column:1/-1;color:#475569}
+#panel-details ol li {padding-left:4px}
+@media(min-width:720px) {
+ .report-preview section {grid-template-columns:minmax(195px,26%) minmax(0,1fr)}
+ .scope-lists {grid-template-columns:1fr 1fr 1.35fr}
+ .quote-checks {grid-template-columns:1fr 1.4fr}
+ .readiness-row {grid-template-columns:minmax(0,1.1fr) 86px minmax(0,1fr)}
+ .readiness-row>span:last-child {grid-column:auto}
+}
+@media(max-width:719px) {
+ .brief-summary {grid-template-columns:1fr 1fr;row-gap:12px;padding-block:12px}
+ .brief-summary>div:nth-child(2) {padding-right:0}
+ .brief-summary>div:last-child {grid-column:1/-1;border-left:0;border-top:1px solid #e2e8f0;padding:10px 0 0}
+ .brief-summary strong {font-size:16px}
+ .report-preview section {padding:12px 0}
 }

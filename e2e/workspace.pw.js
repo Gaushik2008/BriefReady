@@ -75,11 +75,8 @@ for (const width of [390, 1280]) test('complete brief workflow at ' + width + 'p
     expect(contents).toContain('£1,250');
     expect(contents).toContain('Reply 1');
   }
-  const [clientBrief] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Download client Markdown' }).click(),
-  ]);
-  expect(clientBrief.suggestedFilename()).toBe('briefready-client-brief.md');
+  await expect(page.getByRole('button', { name: 'Download client Markdown' })).toHaveCount(0);
+  await expect(page.locator('#client-brief')).toContainText('Project brief');
   await page.evaluate(() => {
     window.print = () => { window.printed = Boolean(document.querySelector('#client-brief')); };
     URL.createObjectURL = () => { throw new Error('Browser rejected blob'); };
