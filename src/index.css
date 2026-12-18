@@ -63,10 +63,26 @@
 .workspace-bar:has(details[open]) {padding-top:20px}
 .workspace-bar>details>summary {color:#354052;font-weight:500;line-height:44px}
 .workspace-bar summary::marker {color:#164edb}
-.intake>:is(.welcome,#request-box,.guide,[role=alert],.space-y-3) {max-width:800px;margin-inline:auto}
-.welcome {padding-top:clamp(36px,7vh,74px)}
-.welcome h2 {font-size:clamp(26px,3.2vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
-.welcome p {margin-top:10px;color:#536075;font-size:16px;line-height:1.55}
+/* One shared measure keeps the header, editor and guide aligned. */
+.workspace.intake {max-width:clamp(1080px,80vw,1440px);padding-bottom:32px}
+.intake {--body-size:clamp(16px,1.05vw,19px);--small-size:clamp(14px,.94vw,17px)}
+.intake .workspace-bar h1 {font-size:clamp(20px,1.4vw,25px)}
+.intake .workspace-bar img {width:1.22em;height:auto}
+.intake .workspace-bar>details>summary {font-size:var(--small-size)}
+.intake :is(#privacy,#count,.submit-row,.guide li>span) {font-size:var(--small-size)}
+.intake :is(.sample-links,.guide p,.submit-row button) {font-size:var(--body-size)}
+.intake :is(.request-label,.guide h2,#request) {font-size:clamp(17px,1.15vw,21px)}
+.intake .submit-row button {padding:11px 22px}
+@media screen and (min-width:1280px) {
+ .intake .workspace-bar {min-height:clamp(70px,4.5vw,84px)}
+ .intake .sample-links {column-gap:clamp(20px,1.8vw,34px)}
+ .intake .guide {gap:clamp(36px,4vw,72px)}
+ .intake .guide p {margin-top:8px}
+ .intake .guide li>span {font-weight:500}
+}
+.welcome {padding-top:clamp(30px,4.8vh,52px)}
+.welcome h2 {font-size:clamp(28px,2.8vw,48px);line-height:1.2;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+.welcome p {margin-top:10px;color:#425069;font-size:clamp(17px,1.22vw,22px);line-height:1.55}
 .intake #request-box {margin-top:32px}
 .request-label,.submit-row {display:flex;align-items:center;justify-content:space-between;gap:10px}
 .request-label {margin-bottom:9px;font-size:15px;font-weight:600}
@@ -100,7 +116,7 @@
  .workspace-bar h1 {font-size:17px;gap:5px}
  .workspace-bar>details>summary {font-size:12px}
  .welcome {padding-top:28px}
- .welcome p {font-size:15px}
+ .welcome p {font-size:16px}
  .intake #request-box {margin-top:22px}
  .submit-row {padding:10px;flex-wrap:wrap;font-size:12px}
  .submit-row button {gap:6px;padding-inline:10px;margin-left:auto}
@@ -168,8 +184,11 @@
  .workspace [role=tabpanel] {padding-top:14px}
 }
 @media screen and (min-width:1280px) {
- .workspace {max-width:clamp(1180px,86vw,1350px)}
- .intake #request-box,.intake .welcome,.intake .guide {max-width:clamp(840px,63vw,960px)}
+ .workspace:not(.intake) {max-width:clamp(1180px,86vw,1500px)}
+ .workspace:not(.intake) :is(.text-sm,[role=tab],.decision-table,.decision-table th,.workspace-bar>details>summary) {font-size:clamp(15px,1vw,17px)}
+ .workspace .decision-table :is(.text-xs,button[aria-controls]) {font-size:clamp(13px,.88vw,15px)}
+ .workspace:not(.intake) .workspace-bar h1 {font-size:22px}
+
  #panel-overview:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px;align-items:start}
  .workspace #panel-overview>* {grid-column:1/-1;margin:0}
  .workspace #panel-overview>[aria-labelledby=said-title] {grid-column:1}
