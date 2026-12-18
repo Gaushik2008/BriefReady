@@ -91,12 +91,12 @@ function limits(rows, conflicts) {
       ? ''
       : (rows.find((r) => r.id === id && r.status === 'confirmed')?.quote ?? '');
   const money = quote('budget').replace(/,/g, '');
-  const codes = [...money.matchAll(/₹|\$|€|£|\b(?:USD|EUR|INR|GBP|Rs)\b/gi)].map(
+  const codes = [...money.matchAll(/₹|\$|€|£|\b(?:USD|EUR|INR|GBP|Rs|rupees|pounds|dollars|euros)\b/gi)].map(
     ([s]) =>
-      ({ '₹': 'INR', $: 'USD', '€': 'EUR', '£': 'GBP', RS: 'INR' })[s.toUpperCase()] ?? s.toUpperCase(),
+      ({ '₹': 'INR', $: 'USD', '€': 'EUR', '£': 'GBP', RS: 'INR', RUPEES: 'INR', POUNDS: 'GBP', DOLLARS: 'USD', EUROS: 'EUR' })[s.toUpperCase()] ?? s.toUpperCase(),
   );
-  const amounts = [...money.matchAll(/\d+(?:\.\d+)?\s*(k|lakh|million)?/gi)].map(
-    (m) => parseFloat(m[0]) * ({ k: 1000, lakh: 100000, million: 1000000 }[m[1]?.toLowerCase()] ?? 1),
+  const amounts = [...money.matchAll(/\d+(?:\.\d+)?\s*(k|thousands?|lakhs?|lacs?|million)?/gi)].map(
+    (m) => parseFloat(m[0]) * ({ k: 1000, thousand: 1000, thousands: 1000, lac: 100000, lacs: 100000, lakhs: 100000, lakh: 100000, million: 1000000 }[m[1]?.toLowerCase()] ?? 1),
   );
   const deadline = quote('deadline');
   const duration = deadline.match(

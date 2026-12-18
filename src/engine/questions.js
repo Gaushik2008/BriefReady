@@ -1,3 +1,4 @@
+import { budgetHint } from './budgetHint.js';
 // Phase 2, steps 4 and 5: one client question per Unclear or Missing decision (README section 10),
 // ordered P1 > P2 > P3 (Type, which has no priority, last), plus copy-ready text.
 import { DECISIONS, PRIORITY_ORDER } from './checklist.js';
@@ -39,7 +40,7 @@ export function buildQuestions(rows, extra = []) {
     label: d.label,
     priority: d.priority,
     status: byId[d.id]?.status ?? 'missing',
-    text: d.id === 'style' ? styleQuestion(byId.style?.quote) : TEXT[d.id],
+    text: d.id === 'style' ? styleQuestion(byId.style?.quote) : budgetHint(byId[d.id]) ?? TEXT[d.id],
     why: WHY[d.id] ?? null,
   }));
   return [...core, ...extra]

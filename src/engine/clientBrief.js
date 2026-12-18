@@ -1,6 +1,20 @@
+import { budgetHint } from './budgetHint.js';
 // The client-facing brief. Built only from what the client said and what is still open:
 // every statement quotes the client, or says "To be confirmed". Nothing is assumed or filled in.
 import { markdownLine, markdownQuote } from './markdown.js';
+
+function clarification(row) {
+  if (row.evidence?.conflicts?.length) return 'Which of the conflicting values should we use?';
+  return budgetHint(row) ?? ({
+    budget: 'What amount and currency should we plan for?',
+    type: 'What should we build?',
+    style: 'Can you share a visual reference and what you like about it?',
+    scope: 'Which features belong in the first release?',
+    deadline: 'What is the target delivery date, and is it flexible?',
+    audience: 'Who will use this, and what should they be able to do?',
+    content: 'Who will provide the content and assets, and when?',
+  })[row.id];
+}
 
 const TBC = 'To be confirmed';
 
@@ -19,7 +33,7 @@ export function buildClientBrief({ request, rows, boundaries, criteria = [], top
     preparedBy,
     overview: { request, type: type ?? TBC },
     confirmed: confirmed.map((r) => ({ label: r.label, quote: r.quote })),
-    unclear: unclear.map((r) => ({ label: r.label, quote: r.quote ?? null })),
+    unclear: unclear.map((r) => ({ hint: clarification(r), label: r.label, quote: r.quote ?? null })),
     missing: missing.map((r) => r.label),
     included: [
       ...boundaries.included.map((i) => ({ label: i.label, quote: i.quote })),
@@ -46,7 +60,7 @@ export function toClientMarkdown(d) {
   if (d.preparedBy) out.push(`Prepared by: ${markdownLine(d.preparedBy)}`);
   out.push('', '## 1. Project overview', '', ...markdownQuote(d.overview.request), '', `**Project type:** ${markdownLine(d.overview.type)}`, '');
   out.push('## 2. Confirmed requirements', '', ...(d.confirmed.length ? d.confirmed.map((c) => `- **${c.label}:** ${q(c.quote)}`) : ['- _Nothing confirmed yet._']), '');
-  out.push('## 3. Unclear requirements', '', ...(d.unclear.length ? d.unclear.map((u) => `- **${u.label}:** ${u.quote ? `the client said ${q(u.quote)}, which needs a precise answer` : TBC}`) : ['- _None._']), '');
+  out.push('## 3. Unclear requirements', '', ...(d.unclear.length ? d.unclear.map((u) => `- **${u.label}:** ${u.quote ? `the client said ${q(u.quote)}. ${u.hint ?? "Please clarify what you mean."}` : TBC}`) : ['- _None._']), '');
   out.push('## 4. Missing information', '', ...(d.missing.length ? d.missing.map((m) => `- ${m}: not stated`) : ['- _None._']), '');
   out.push('## 5. Included scope', '', ...(d.included.length ? d.included.map((i) => `- ${i.label}: ${q(i.quote)}`) : [`- ${TBC}`]), '');
   out.push('## 6. Excluded scope', '', ...(d.excluded.length ? d.excluded.map((e) => `- ${q(e)}`) : ['- Nothing excluded by the client so far.']), ...((d.later ?? []).length ? ['', 'Deferred to a later phase, not part of this scope:', ...d.later.map((l) => `- ${l}`)] : []), '');

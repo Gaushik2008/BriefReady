@@ -1,3 +1,4 @@
+import { budgetHint } from './budgetHint.js';
 // Reply loop, audit trail, undo, contradictions and new-scope flags (README section 9).
 //
 // Rules:
@@ -26,7 +27,14 @@ function applyChanges(base, changes, upToReply = Infinity) {
   for (const c of changes) {
     if (c.undone || c.reply > upToReply) continue;
     const i = rows.findIndex((r) => r.id === c.decision);
-    if (i >= 0) rows[i] = { ...c.after };
+    if (i >= 0) {
+      rows[i] = { ...c.after };
+      // Compose two literal fragments only in the view. The saved reply retains its own exact quote.
+      if (c.decision === 'budget' && budgetHint(c.before)?.startsWith('Which currency')
+          && /^(INR|USD|EUR|GBP|rupees|dollars|euros|pounds|₹|\$|€|£)$/i.test(c.after.quote)) {
+        rows[i].quote = c.before.quote + ' … ' + c.after.quote;
+      }
+    }
   }
   return rows;
 }
@@ -49,6 +57,14 @@ export function applyReply(loop, replyText, replyRows) {
   const scope = classifyScope(replyText, earlier);
   const featureWords = scope.map((x) => x.quote);
 
+  const amount = now.find(r => r.id === 'budget');
+  const currency = replyText.trim().match(/^(?:(?:the )?currency is |in )?(INR|USD|EUR|GBP|rupees|dollars|euros|pounds|₹|\$|€|£)[.!]?$/i);
+  if (currency && budgetHint(amount)?.startsWith('Which currency')) {
+    replyRows = replyRows.map(r => r.id !== 'budget' ? r : {
+      id:'budget', label:amount.label, status:'confirmed', quote:currency[1],
+      source:'reply', match:'exact', evidence:{strength:'Strong evidence',reason:'The client supplied the currency for the earlier amount.',conflicts:[]}
+    });
+  }
   for (const rr of replyRows) {
     if (rr.status === 'missing' || !rr.quote) continue;
     const before = now.find((r) => r.id === rr.id);

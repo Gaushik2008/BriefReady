@@ -20,10 +20,10 @@ const CURRENCY = [
 
 function money(quote) {
   const currency = CURRENCY.find(([, pattern]) => pattern.test(quote))?.[0];
-  const value = /([+\-−]?)\s*(?:\p{Sc}\s*)?(\d+(?:,\d+)*(?:\.\d+)?)\s*(k|lakhs?|lacs?|crores?|m)?\b/iu.exec(quote);
+  const value = /([+\-−]?)\s*(?:\p{Sc}\s*)?(\d+(?:,\d+)*(?:\.\d+)?)\s*(k|thousands?|million|lakhs?|lacs?|crores?|m)?\b/iu.exec(quote);
   if (!currency || !value) return null;
   const unit = value[3]?.toLowerCase() ?? '';
-  const factor = unit === 'k' ? 1_000 : /^la/.test(unit) ? 100_000 : /^crore/.test(unit) ? 10_000_000 : unit === 'm' ? 1_000_000 : 1;
+  const factor = unit === 'k' || unit.startsWith('thousand') ? 1_000 : /^la/.test(unit) ? 100_000 : /^crore/.test(unit) ? 10_000_000 : unit === 'm' || unit === 'million' ? 1_000_000 : 1;
   const amount = Number(value[2].replaceAll(',', '')) * factor * (/[−-]/.test(value[1]) ? -1 : 1);
   return Number.isFinite(amount) ? { currency, amount } : null;
 }

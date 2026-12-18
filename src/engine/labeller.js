@@ -45,6 +45,10 @@ function review(item, text, rules) {
       && NEGATION.test(item.quote.replace(/\bnot (?:only|just|without)\b/gi, ''))) {
     return { reject: 'Negative or mixed evidence cannot confirm included scope.' };
   }
+  if (item.decision === 'budget' && !/[₹$£€]|\b(?:inr|usd|gbp|eur|rs|ruppees|rupes|rupees?|dollars?|pounds?|euros?)\b/i.test(item.quote)
+      && /\d/.test(item.quote)) {
+    item = {...item, status:'unclear', downgraded:'Currency not specified.'};
+  }
   const enclosingRule = rules.find((rule) => rule.start <= item.start && rule.end >= item.end);
   if (enclosingRule && item.decision !== enclosingRule.decision) return null;
   let start = 0;
