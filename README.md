@@ -1,4 +1,46 @@
-# BriefReady · Round 3 development
+# BriefReady
+
+> Most tools fill in the blanks. BriefReady refuses to.
+
+Evidence-grounded requirement intelligence, feasibility planning and scope management for freelancers and small software teams.
+
+**Developer:** Gaushik Kumar G · **Team:** SoloLeveling
+
+[Live product](https://brief-ready-xi-teal.vercel.app/) · [Demo guide](ROUND3_DEMO_GUIDE.md) · [Feature matrix](ROUND3_FEATURE_MATRIX.md) · [Verification](ROUND3_VERIFICATION_REPORT.md)
+
+## Product capabilities
+
+- Automatic NVIDIA NIM analysis with a clearly labelled deterministic fallback.
+- Source-linked evidence verification, contextual requirement classification and unsupported assumption rejection.
+- Explainable risk scoring (0–100), quotation readiness and prioritized adaptive clarification.
+- Dependency-aware effort, cost and timeline estimation with configurable assumptions and full-scope, MVP and phased scenarios.
+- Local project persistence, version comparison, scope-change impact analysis and structured client documentation.
+
+## Evaluation and engineering evidence
+
+| Evaluation | Result |
+|---|---:|
+| Distinct frozen synthetic client requests | 1,000 |
+| Mandatory frozen validation assertions | 13,025 |
+| Frozen complete-request pass rate | 948/1,000 (94.8%) |
+| Frozen assertion agreement | 12,907/13,025 (99.09%) |
+| Separately adjudicated v3 request agreement | 1,000/1,000 (100%) |
+| Separately adjudicated v3 assertion agreement | 13,011/13,011 (100%) |
+| Cycle-5 development classification checks | 598/598 |
+
+The benchmark uses the deterministic offline engine, not live NVIDIA inference. Adjudicated labels are agent-reviewed, not independently human-validated; the adjudicated score does not replace the original frozen result. The development set was used for tuning and is not an independent holdout. These are over 13,000 validation assertions, not 10,000 distinct client requests.
+
+See [benchmark results](docs/BENCHMARK_RESULTS.md), [methodology](docs/BENCHMARK_METHODOLOGY.md), [frozen results](evaluation/frozen-1000-results.json) and [adjudicated v3 results](evaluation/adjudicated-v3-results.json).
+
+A previously verified Round 3 release passed 363 unit tests and 153 browser tests across Chromium, Firefox and WebKit. See the [verification report](ROUND3_VERIFICATION_REPORT.md) for release-specific evidence. These historical results are not a fresh production test.
+
+## Architecture and limitations
+
+React, Vite and Tailwind CSS provide the browser interface. A Vercel serverless API calls NVIDIA NIM with server-only credentials. Deterministic engines validate evidence and calculate risk, readiness and feasibility. IndexedDB stores explicitly saved projects locally.
+
+Risk and effort estimates are advisory heuristics. Independent freelancer validation, fresh holdout evaluation and current live NVIDIA performance measurement remain outstanding. See [known limitations](ROUND3_LIMITATIONS.md).
+
+## Getting started
 
 Use Node 22.13+ and run `npm ci` then `npm run dev`. Analyze a request, inspect Evidence, compare Feasibility options and use Projects to save versions. Changes & reports compares proposed scope against an internal approval. See [judge walkthrough](ROUND3_DEMO_GUIDE.md), [verification](ROUND3_VERIFICATION_REPORT.md) and [limitations](ROUND3_LIMITATIONS.md).
 
